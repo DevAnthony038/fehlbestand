@@ -6,7 +6,7 @@ Ein deutschsprachiges Erkundungs- und Rätselspiel in einem fiktiven Bunker im A
 
 1. Auf der [Releases-Seite](https://github.com/DevAnthony038/fehlbestand/releases) das **Windows-ZIP** herunterladen. Nicht „Source code (zip)“ wählen.
 2. Das ZIP vollständig entpacken. Die Unterordner und DLLs neben der EXE lassen.
-3. Im entpackten Ordner **FEHLBESTAND.exe** per Doppelklick starten. **Unity ist zum Spielen nicht nötig.**
+3. Im entpackten Ordner **FEHLBESTAND.exe** per Doppelklick starten. **Unity ist zum Spielen nicht nötig.** Beim Start erscheint kurz „Fehlbestand / Preview / Testversion“, danach öffnet sich das Hauptmenü.
 
 Die Windows-Vorschau ist ein Entwicklungsstand, kein fertiges Spiel. Das blockierte Fundsachen-Buch in der Meldestelle wurde korrigiert und das Öffnen des Geheimgangs getestet. Ein vollständiger neuer Durchlauf ist noch nicht freigegeben: Der automatische Test hängt später bei Trage 0 an der Transportstelle.
 

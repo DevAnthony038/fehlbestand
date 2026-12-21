@@ -22,12 +22,13 @@ public partial class Survey {
  void Curtain(){Wash25(false,.916f);}
  Vector2 lastMouse;
  void OnGUI(){
-  try{ReadFrame19();}finally{if(style!=null&&!clean)Pointer19();}
+  try{ReadFrame19();}finally{if(style!=null&&!clean&&!preview26)Pointer19();}
  }
  void ReadFrame19(){
   if(style==null)style=new GUIStyle(GUI.skin.label){font=printFace,padding=new RectOffset()};
   float k=Mathf.Min(Screen.width/1280f,Screen.height/720f);
   GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-k*1280)/2,(Screen.height-k*720)/2,0),Quaternion.identity,new Vector3(k,k,1));
+  if(preview26){DrawPreview26();return;}
   if(page==""&&dusk19>.01f)
    Box(-3000,-3000,8000,8000,new Color(0,0,0,dusk19*(flicker?1:.27f)));
   if(blackout>0&&page==""){Box(-3000,-3000,8000,8000,Color.black);return;}if(clean)return;

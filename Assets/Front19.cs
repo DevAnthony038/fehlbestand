@@ -5,6 +5,30 @@ public partial class Survey{
  public Font blackletter;
  public Material frakturInk;
  bool newConfirm19;
+ bool preview26;
+ float previewStart26=-1;
+ void OpenPreview26(){
+  if(!running&&!Application.isBatchMode)preview26=true;
+ }
+ void UpdatePreview26(){
+  if(previewStart26<0)return;
+  float elapsed=Time.realtimeSinceStartup-previewStart26;
+  if(elapsed>=3.2f||elapsed>=.5f&&(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.Escape)||Input.GetMouseButtonDown(0))){
+   preview26=false;
+   Debug.Log("FB26 preview card finished; main title ready");
+  }
+ }
+ void DrawPreview26(){
+  if(previewStart26<0&&Event.current.type==EventType.Repaint){
+   previewStart26=Time.realtimeSinceStartup;
+   Debug.Log("FB26 preview card shown");
+  }
+  Box(-4000,-4000,9280,8720,new Color(.047f,.045f,.030f));
+  Wash25(true,.65f);
+  var gold=new Color(.843f,.639f,.389f);
+  Letterhead19("Fehlbestand",640,327,102,840,new Color(.962f,.871f,.708f),true);
+  Text("Preview / Testversion",640,409,28,gold,false,true,640);
+ }
  int FrontCount19=>newConfirm19?2:hasSave19?4:3;
  int MenuAction19(int i)=>newConfirm19?(i==0?4:5):hasSave19?(i==0?3:i-1):i;
  void TitlePose19(){

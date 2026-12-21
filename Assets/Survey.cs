@@ -42,7 +42,7 @@ public partial class Survey:MonoBehaviour {
    rend.SetPropertyBlock(variation);
   }
   if(Array.IndexOf(Environment.GetCommandLineArgs(),"-surveyQA")<0)Prefs(false);
-  Light19();FitLamp();InstallSelectors();PrepareEscape();InitAudio();Capture();ResetGame();Open("Title");BeginRun();hasSave19=Read19()!=null;
+  Light19();FitLamp();InstallSelectors();PrepareEscape();InitAudio();Capture();ResetGame();Open("Title");BeginRun();hasSave19=Read19()!=null;OpenPreview26();
  }
  void Capture(){
   var rig=new GameObject("Wartungsaufnahme 1943");
@@ -268,6 +268,7 @@ public partial class Survey:MonoBehaviour {
  string sealTag;
  float slide;
  void Update(){
+  if(preview26){UpdatePreview26();return;}
   float dt=Mathf.Min(.05f,Paused26&&!running?Time.unscaledDeltaTime:Time.deltaTime);
   Mix(dt);
   if(Paused26){
