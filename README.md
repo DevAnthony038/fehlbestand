@@ -16,4 +16,4 @@ Die Windows-Vorschau ist ein Entwicklungsstand, kein fertiges Spiel. Ein vollst�
 
 Das Repository klonen oder über **Code → Download ZIP** herunterladen und entpacken. In Unity Hub den Ordner mit den Unterordnern `Assets`, `Packages` und `ProjectSettings` als Projekt hinzufügen. Editor-Version: **Unity 6000.4.0f1**. Nach dem Import `Assets/Schicht26.unity` öffnen und **Play** drücken. Für die Auflösung von Projektpaketen kann Git und eine Internetverbindung erforderlich sein.
 
-Die [Credits](Credits.md) und [Materialquellen](Materialquellen.csv) dokumentieren Drittmaterial. Bilder mit nicht geklärten Weiterveröffentlichungsrechten wurden in der öffentlichen Fassung durch eigene neutrale Beschriftungen ersetzt. Öffentlicher Zugriff auf den Quellcode ist keine pauschale Lizenz zur Weiterverwendung.
+Die [Credits](Credits.md) und [Materialquellen](Materialquellen.csv) dokumentieren Drittmaterial. Die drei projekt­eigenen Wandbilder sind enthalten. Das separate historische Archivmotiv wurde in der öffentlichen Fassung durch eine neutrale Tafel ersetzt. Öffentlicher Zugriff auf den Quellcode ist keine pauschale Lizenz zur Weiterverwendung.

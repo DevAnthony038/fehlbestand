@@ -30,4 +30,4 @@ The 28 surface maps listed in [Materialquellen.csv](Materialquellen.csv) come fr
 
 The setting, story, documents, shaders and new room fixtures were created for FEHLBESTAND. The in-world maintenance photograph was rendered from the game scene. A privately supplied reference informed the geometry of the historical wall relief. The reference photograph is excluded from the build. The relief appears in its historical context within a fictional civilian shelter. No political endorsement is intended.
 
-Öffentliche Vorschau Schicht 26: Die vier JPEG-Wandmotive unter Assets/H (Blackout, Coal, Luftschutz, Words) wurden durch eigens erstellte Texttafeln ersetzt.
+Öffentliche Vorschau Schicht 26: Blackout.jpg, Coal.jpg und Words.jpg sind vom Projektinhaber zur Veröffentlichung freigegebene Projektbilder. Das historische Archivmotiv Luftschutz.jpg wurde für diese Ausgabe durch eine eigene Texttafel ersetzt.
