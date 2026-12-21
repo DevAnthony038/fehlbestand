@@ -61,8 +61,8 @@ public partial class Survey {
         drawerBusy24=true;
         if(Unlatched24(i)&&i!=4)QueueWords19(new[]{
             "Die Umschläge sind leer. Alle Marken sind fort.",
-            "Nur leere Vordrucke. Kein Feld für ein Kind.",
-            "Auf dem Boden sind Abdrücke von kleinen Schuhen.",
+            "Auf jedem Blatt steht »unbelegt«.",
+            "Kohlepapier. Die Namen sind noch zu lesen.",
             "Eingegangen, geprüft, abgelegt. Immer dieselbe Hand.",
             "","Am Brett fehlt der Schlüssel zur Hofstiege."
         }[i],3);

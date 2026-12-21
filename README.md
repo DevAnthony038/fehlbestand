@@ -8,9 +8,9 @@ Ein deutschsprachiges Erkundungs- und Rätselspiel in einem fiktiven Bunker im A
 2. Das ZIP vollständig entpacken. Die Unterordner und DLLs neben der EXE lassen.
 3. Im entpackten Ordner **FEHLBESTAND.exe** per Doppelklick starten. **Unity ist zum Spielen nicht nötig.** Beim Start erscheint kurz „Fehlbestand / Preview / Testversion“, danach öffnet sich das Hauptmenü.
 
-Die Windows-Vorschau ist ein Entwicklungsstand, kein fertiges Spiel. Das blockierte Fundsachen-Buch in der Meldestelle wurde korrigiert und das Öffnen des Geheimgangs getestet. Ein vollständiger neuer Durchlauf ist noch nicht freigegeben: Der automatische Test hängt später bei Trage 0 an der Transportstelle.
+Die aktuelle Windows-Vorschau ist **Bau 17, Korrektur 48**. Sie ist ein Entwicklungsstand. Der vollständige automatische Spieltest lief bis zum Ende.
 
-**Steuerung:** WASD und Maus zum Bewegen und Umschauen, E zum Benutzen, Umschalt zum Laufen, Strg oder C zum Ducken, H für einen Hinweis und Esc für die Pause. Mit dem Mausrad wechselst du zwischen freien Händen und den verfügbaren Lampen.
+**Steuerung:** WASD und Maus zum Bewegen und Umschauen, E zum Benutzen, Umschalt zum Laufen, Strg oder C zum Ducken und Esc für die Pause. Mit dem Mausrad wechselst du zwischen freien Händen und den gefundenen Werkzeugen; **3** wählt den Spiegel. In der Buchansicht bewegen WASD oder die Pfeiltasten die Ansicht, Leertaste zeigt die Abschrift und E schließt das Buch.
 
 ## Quellprojekt öffnen (optional)
 

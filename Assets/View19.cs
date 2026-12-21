@@ -49,10 +49,11 @@ public partial class Survey {
     cam.transform.SetPositionAndRotation(a,Quaternion.LookRotation(b-a));
     if(a.y>4.5&&a.z>29.9)SetUpperSky23(8);
     Shader.SetGlobalVector("_Beam",Num(7)==1?cam.transform.forward:V.zero);
+     string kind=vals.Length>9?vals[9]:"none";
     {
      patrol.gameObject.SetActive(false);
      Shader.SetGlobalVector("_UVLamp",V.zero);
-     string kind=vals.Length>9?vals[9]:"none";
+
      if(kind=="ober"||kind=="unten"||kind=="fahrt"){
       PoseLift25(kind=="ober"?1:kind=="fahrt"?.5f:0);
       liftScreen.position=screenHome+V.left*1.74f;
@@ -67,25 +68,81 @@ public partial class Survey {
       torch=Num(7)==1;
      }
      if(kind=="filter"){CollectLamp();uvOn=true;inspect19=0;}
-     if(kind=="titel"||kind=="optik"){
+     if(kind=="waeschemangel47"){hem24=2;arc24=0;PoseLaundry37();}
+     if(kind=="flackern"){
+      var on=HallGlow26(34.058f,6,true);
+      if(on.x!=8||on.y<.25f||HallGlow26(34.058f,6,false)!=Vector4.zero||
+         HallGlow26(33.9f,6,true)!=Vector4.zero||HallGlow26(34.5f,6,true)!=Vector4.zero)
+        throw new InvalidOperationException("Hall lamp flicker timing or opt-out");
+      Shader.SetGlobalVector(hallGlow26,on);
+     }else Shader.SetGlobalVector(hallGlow26,Vector4.zero);
+     if(kind=="titel"||kind=="optik"||kind.StartsWith("titelLampe")){
+      if(kind=="titelLampeWeiss"){torch=true;uvOn=false;}
+      if(kind=="titelLampeUV"){CollectLamp();uvOn=true;torch=false;}
       Open("Title");Shader.SetGlobalFloat("_Title19",1);
       if(kind=="optik")cam.transform.SetPositionAndRotation(a,Quaternion.LookRotation(b-a));
      }
      else if(kind.StartsWith("auge")){
       ResetGame();wake=float.Parse(kind.Substring(4),CultureInfo.InvariantCulture)-.001f;
-      Wake(.001f,false);Shader.SetGlobalFloat("_PowerStage",0);Shader.SetGlobalFloat("_Switch",1);
+      Wake(.001f);Shader.SetGlobalFloat("_PowerStage",0);Shader.SetGlobalFloat("_Switch",1);
      }else{
       wake=5;page="";Shader.SetGlobalFloat("_Title19",0);
-      if(kind=="guard"){patrol.gameObject.SetActive(true);WalkGuard(3.2f,new V(.229f,0,19),-90,1.12f);}
-      if(kind=="dienst"){patrol.gameObject.SetActive(true);WalkGuard(4.31f,new V(19.51f,-3,13.2f),90,.49f);}
      }
+     mirrorEquipped19=false;
+     if(kind=="spiegelHand"){hasMirror19=true;EquipMirror19();}
      DrawHands19(1);DrawHands19(1);
+     if(kind=="spiegelHand"){
+      if(!handMirror19||!handMirror19.gameObject.activeSelf||!glove.gameObject.activeSelf||torchBody.gameObject.activeSelf||
+         V.Distance(glove.TransformPoint(MirrorPalmSocket19),handMirror19.TransformPoint(MirrorHandleCenter19))>.004f)
+       throw new InvalidOperationException("Mirror handle missing or not seated in the palm");
+      Debug.Log("FB39 mirror grip seated in palm");
+     }
      if(kind.StartsWith("griff")){
       float angle=float.Parse(kind.Substring(5),CultureInfo.InvariantCulture);
       glove.localRotation=torchBody.localRotation=Quaternion.Euler(1,-11,angle);
      }
      if(uvOn)Shader.SetGlobalVector("_UVLamp",cam.transform.forward);
     }
+    bool off=kind=="netzAus"||kind=="netzLampe";
+    if(kind.StartsWith("wartung")){
+     phase=kind=="wartungVerborgen"?0:2;
+     locker.position=phase==0?V.zero:Stroke(locker);
+     door.position=kind=="wartungOffen"?Stroke(door):V.zero;
+     WartungSicht27();
+     if(!wartungSchild27||wartungSchild27.activeSelf!=(phase>=2)||wartungSchild27.transform.IsChildOf(door)||
+        Mathf.Abs(wartungSchild27.transform.position.y-2.55f)>.005f)
+      throw new InvalidOperationException("Room 04 fixed plate or reveal");
+    }
+    if(kind.StartsWith("auge")&&wake>=1.74f&&wake<4.15f){
+     if(!torchBody.gameObject.activeSelf||!wakeLeft27.gameObject.activeSelf||!jacket24.gameObject.activeSelf||
+        !sleeve25[0].gameObject.activeSelf||!sleeve25[1].gameObject.activeSelf||
+        wakeGrip27.gameObject.activeSelf!=(wake>=grasp27)||wakeFinger27.gameObject.activeSelf!=(wake<grasp27))
+      throw new InvalidOperationException("Wake pose missing hand or shoulder connection");
+     var leftWrist=cuff25[0].TransformPoint(0,-.24f,0);
+     if((leftWrist-wakeLeft27.position).sqrMagnitude>.00004f)
+      throw new InvalidOperationException("Left sleeve is detached from the wrist");
+     if(wake>=grasp27&&(torchBody.position-wakeGrip27.position).sqrMagnitude>.0001f)
+      throw new InvalidOperationException("Wake grip detached");
+    }
+    if(kind.StartsWith("wasser")){
+     float t=float.Parse(kind.Substring(6),CultureInfo.InvariantCulture);
+     InitImpact28(0);fallPoint28=fallOffset28=V.zero;dropScale28=.0065f;
+     DrawDrop28(t<0?fallDuration28+t:-1,t);
+     if((t<0)!=drop.gameObject.activeSelf||t>=0&&!ripple28.gameObject.activeSelf)
+      throw new InvalidOperationException("Water drop and splash phases overlap or are missing");
+    }
+    film.amount=kind.StartsWith("korn")?filmGrain28[int.Parse(kind.Substring(4))]:filmGrain28[2];
+    TorchOrigin27();
+    if(kind.StartsWith("titelLampe")&&
+       (Shader.GetGlobalVector("_Beam")!=Vector4.zero||Shader.GetGlobalVector("_UVLamp")!=Vector4.zero||
+        torchBody.gameObject.activeSelf||glove.gameObject.activeSelf||kind=="titelLampeUV"&&uvLamp.gameObject.activeSelf))
+     throw new InvalidOperationException("Gameplay lamp leaked into title");
+    if(Num(7)==1&&!kind.StartsWith("auge")&&!InTitle)Shader.SetGlobalVector("_Beam",cam.transform.forward);
+    int stage=kind.StartsWith("strom")?int.Parse(kind.Substring(5)):off?0:6;
+    if(kind.StartsWith("auge"))stage=0;
+    Shader.SetGlobalFloat("_NetzStufe27",stage);
+    Shader.SetGlobalFloat("_BunkerAus27",stage==0?1:0);
+    Shader.SetGlobalFloat("_BunkerTorch27",kind.StartsWith("auge")?2:!InTitle&&(kind=="netzLampe"||uvOn)?1:0);
     Still19(Path.Combine(folder,id+".png"),vals.Length>=9?Mathf.Clamp((int)Num(8),640,3840):1600);
     Debug.Log("FB19 field "+row);
    }

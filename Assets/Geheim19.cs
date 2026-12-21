@@ -10,10 +10,15 @@ public partial class Survey {
  bool latch19;
  const float Travel19=1.87f;
  bool ShelfInMotion19=>Mathf.Abs(shelfH.position.z-(bookOpen19?Travel19:0))>.0005f;
+ void SeatPin29(int i,float angle){
+  // Der Rücken muss vor dem Kippen unter dem Fachboden hervor.
+  bookPins19[i].localPosition=V.forward*(.043f*Mathf.Clamp01(angle/9f));
+  bookPins19[i].localRotation=Quaternion.Euler(angle,0,0);
+ }
  void SeatBooks19(){
   latch19=bookOpen19;pin19=-1;pull19=0;
   if(bails26!=null)foreach(var t in bails26)if(t)t.localRotation=Quaternion.identity;
-  if(bookPins19!=null)for(int i=0;i<bookPins19.Length;i++)bookPins19[i].localRotation=Quaternion.Euler(i==2&&bookOpen19?28:0,0,0);
+  if(bookPins19!=null)for(int i=0;i<bookPins19.Length;i++)SeatPin29(i,i==2&&bookOpen19?22:0);
   shelfH.position=V.forward*(bookOpen19?Travel19:0);
  }
  string BookPrompt19(){
@@ -50,8 +55,8 @@ public partial class Survey {
    if(bail)bail.localRotation=Quaternion.Euler(-68*tug+6*Mathf.Sin(2*Mathf.PI*Ease24(pull19,.608f,.78f)),0,0);
    bool release=assigned&&pin19==2;
    if(!release)k*=Mathf.SmoothStep(1,0,Mathf.Clamp01((pull19-.43f)/.32f));
-   float angle=latch19?28*(1-k):(release?28:assigned?11:3)*k;
-   bookPins19[pin19].localRotation=Quaternion.Euler(angle,0,0);
+   float angle=latch19?22*(1-k):(release?22:assigned?11:3)*k;
+   SeatPin29(pin19,angle);
    if(pull19>=.78f){
     if(bail)bail.localRotation=Quaternion.identity;
     Foley26("Marke",bail?bail.position:bookPins19[pin19].position,.379f);

@@ -32,7 +32,7 @@ public partial class Survey {
   if(page==""&&dusk19>.01f)
    Box(-3000,-3000,8000,8000,new Color(0,0,0,dusk19*(flicker?1:.27f)));
   if(blackout>0&&page==""){Box(-3000,-3000,8000,8000,Color.black);return;}if(clean)return;
-  if(BookHud26()||TouchPage26)return;
+  if(BookHud26()||TouchPage26||EvidenceHud39()||WallHud37())return;
   if(page=="Saum24"){HemCard24();return;}
   if(Paper22())return;
   if(page=="Title"){Front();return;}
@@ -47,7 +47,7 @@ public partial class Survey {
    if(search19){MirrorOverlay19();return;}
    if(comparing){GUI.color=new Color(1,1,1,.46f);GUI.DrawTexture(new Rect(0,0,1280,720),photoTex,ScaleMode.ScaleAndCrop);GUI.color=Color.white;Text("E    Fugen vergleichen        P    Foto senken",640,655,21,Color.white,false,true);}
    if(saveBadge19>0)Text("Gesichert",1183,51,17,new Color(.87f,.82f,.7f,Mathf.Min(.86f,saveBadge19*2)),false,true,146);
-   if(lampBadge25>0)InkLamp19();
+   InkLamp19();
    AimDot19();
    if(ttl>0){
     style.fontSize=29;style.fontStyle=FontStyle.Normal;style.wordWrap=true;style.alignment=TextAnchor.UpperCenter;
@@ -64,9 +64,9 @@ public partial class Survey {
    Curtain();
    Letterhead19("Im Freien",104,132,67,485,ivory);
    Box(107,201,393,1.3f,new Color(.787f,.669f,.456f,.619f));
-   Text("Der Morgen riecht nach nasser Kohle.\nAm Drahtzaun steht die Pforte offen.",107,241,24,ivory,false,false,477);
-   Text(found24?"Ein kleiner Schuh. Der andere lag bei der Wäsche.\nOb Emilie es bis hierher geschafft hat?":"Vor der Treppe liegt ein einzelner Kinderschuh.\nVon Emilie ist nichts zu sehen.",107,331,23,ivory,false,false,494);
-   Text("Unter meinem Mantel knistert das Buch.\nZwölf Namen. Diesmal fehlt keiner.",107,419,24,ivory,false,false,473);
+   Text("Die Luft riecht nach nasser Kohle.\nÜber dem Hof wird es hell.",107,241,24,ivory,false,false,477);
+   Text(found24?"Zwölf Gefangene. Elf Marken.\n»Bett 7« stand noch im Saum der Decke.":"Zwölf Gefangene. Elf Marken.\nUnd amtlich war Bau 17 leer.",107,331,23,ivory,false,false,494);
+   Text("Bestandsbuch und Durchschlag sind bei mir.\nZurück zur Einheit.",107,419,24,ivory,false,false,473);
    if(Button("Neu beginnen",107,561,209))ResetGame();
    if(Button("Beenden",331,561,152))Quit();
    return;
@@ -77,7 +77,7 @@ public partial class Survey {
   if(page=="Section")Schnittblatt19();
   if(!map){
    Box(210,119,853,2,ink);
-   Text(page=="Brief"?"07    /    FELDPOST":page=="Field"?"13    /    FELDNOTIZ":page=="Tag"?"13    /    NACHTWACHE":page=="Carbon"?"13    /    DURCHSCHLAG":"17   /   "+(page=="Stores"||page=="Filter"||page=="Pump"?page=="Stores"?"AUSGABESCHEIN":"SPERRZETTEL":page=="Record"?"WACHBUCH    /    01":page=="Plant"?"PRÜFKARTE    /    06":page=="Photo"?"WARTUNG    /    14. JUNI 1943":page=="Note"?"ÜBERGABE    /    18. APRIL 1945":"BELEGUNG    /    U1"),217,79,24,ink,true);
+   Text(page=="Brief"?"07    /    WÄSCHEKAMMER":page=="Field"?"13    /    FELDNOTIZ":page=="Tag"?"13    /    NACHTWACHE":page=="Carbon"?"13    /    DURCHSCHLAG":"17   /   "+(page=="Stores"||page=="Filter"||page=="Pump"?page=="Stores"?"AUSGABESCHEIN":"SPERRZETTEL":page=="Record"?"WACHBUCH    /    01":page=="Plant"?"PRÜFKARTE    /    06":page=="Photo"?"WARTUNG    /    14. JUNI 1943":page=="Note"?"ÜBERGABE    /    18. APRIL 1945":"BELEGUNG    /    U1"),217,79,24,ink,true);
   }
   if(map){
    if(page=="Plan"&&aligned){
@@ -89,22 +89,22 @@ public partial class Survey {
   }else if(page=="Stores"||page=="Filter"||page=="Pump"){
    Text(page=="Stores"?"02    /    Gerätelager":page=="Filter"?"03    /    Krankenstube":"05    /    Mannschaft",220,167,34,ink,true);
    Text(page=="Stores"?
-    "14. April 1945     Ausgabe an die Krankenstube\n\n12 Wolldecken, gestempelt. Eine Kinderdecke ohne Nummer,\nblau eingefasst. Privatbesitz der E. Winter.\n\nÜbernommen am 14. IV. um 8 Uhr.\n\nSchwester Johanna Reuter":
+    "14. April 1945     Ausgabe an die Krankenstube\n\nZwölf Wolldecken, gestempelt. Rückgabe nur gegen Marke.\nEine Decke mit blauem Saum für Bett 7. Marke fehlt.\n\nDie Nummer steht im Stoff.\n\nSchwester Johanna Reuter":
     page=="Filter"?
     "19. April 1945     Druckprobe\n\nIm zweiten Rücklauf zieht es noch. Habe einen Papierstreifen\nvor das Gitter gehalten. Er hob sich in kurzen Abständen.\n\nDie Leitung aus dem Untergeschoss ist also noch offen.":
-    "19. April 1945     Nachtrag\n\nDie Pumpe wurde gestern ausgebaut. Klopfen ist nach wie vor\nzu hören. Der Schacht mündet unter der alten Treppe.\nIm neuen Plan fehlt sie.",220,245,22,ink);
+    "19. April 1945     Nachtrag\n\nDie Pumpe wurde gestern ausgebaut. Der Schacht mündet\nunter der alten Treppe. Im neuen Plan fehlt sie.",220,245,22,ink);
    Text("PLOMBE UNVERSEHRT",221,559,19,new Color(.325f,.248f,.158f),true);
   }else if(page=="Field"||page=="Tag"||page=="Carbon"){
    Text(page=="Tag"?"Behandlungsschein     /     20. April 1945":page=="Field"?"Montagezettel     /     21. April 1945":"Zweite Liste     /     Durchschlag",222,164,32,ink,true);
-   Text(page=="Tag"?"Winter, Emilie     /     Raum 13     /     Bett 7\n\nFuß neu verbunden, Fieber gesunken. Kann mit Stütze gehen.\nDie Decke liegt im Spind bei den Briefen.\n\nNicht noch einmal auf die Sammelstelle schicken!\nSie haben dort ihren Namen gestrichen.    J. R.":
-    page=="Field"?"Die Abluft ist seit dem Umbau verschweißt.\nDas Seil des Schiebers läuft auf der Spindel RÜCKLUFT.\n\nDie zweite Liste habe ich am Luftverteiler gelassen.\n\nDer Wachposten hört jeden Schlag an der Leitung.\nDie Kurbel nicht mit Gewalt ansetzen.":
-    "21. April 1945     04.05 Uhr     Versorgungsschacht\nWinter, Emilie   /   zur Lastenbühne begleitet.\nDie blaue Decke mitgegeben.   J. R.\n\nPrüfung R 17     /     Vermerk des Maschinisten\nZULUFT     Fünf Zweige, zwei gesperrt. Nur offene einstellen.\nRESERVE     Je gesperrtem Zweig eine Stellung. Bügel ziehen.\n\nErst Kupplung einrücken, dann Motor anlassen, Bremse lösen.",222,234,22,ink);
+   Text(page=="Tag"?"Raum 13     /     Bett 7     /     ohne Marke\n\nVerband gewechselt. Die Tür bleibt von außen verschlossen.\nFür die Behandlung ist der Schlüssel in der Wache zu holen.\n\nKein Eintrag im öffentlichen Belegungsbuch.\nDie zweite Liste führt die Nachtwache.    J. R.":
+    page=="Field"?"Die Abluft ist seit dem Umbau verschweißt.\nDas Seil des Schiebers läuft auf der Spindel RÜCKLUFT.\n\nDie zweite Liste habe ich am Luftverteiler gelassen.\n\nDie Leitung sitzt unter Spannung.\nDie Kurbel nicht mit Gewalt ansetzen.":
+    "21. April 1945     04.05 Uhr     Versorgungsschacht\nGefangene aus Raum 13 zur Lastenbühne gebracht.\nBett 7 ohne Marke. Original zur Vernichtung.    J. R.\n\nPrüfung R 17     /     Vermerk des Maschinisten\nZULUFT     Fünf Zweige, zwei gesperrt. Nur offene einstellen.\nRESERVE     Je gesperrtem Zweig eine Stellung. Bügel ziehen.\n\nErst Kupplung einrücken, dann Motor anlassen, Bremse lösen.",222,234,22,ink);
   }else if(page=="Brief"){
-   Text("Für Emilie     /     9. April 1945",222,170,32,ink,true);
-   Text("Liebe Milli,\n\nich habe Dir die kleine Decke geschickt. An der blauen Kante\nfehlen zwei Stiche. Genau dort hat Paul seinen ersten Zahn\nausprobiert. Lass die Stelle bitte so.\n\nFalls Du wieder laufen kannst, komm zum alten Stellwerk.\nIch warte jeden Morgen beim ersten Licht.\n\nDeine Lotte\n\n[Am Rand]   Gleiche Naht am Rost von Bett 7. Nur im Spiegel zu sehen.   J.",222,217,21,ink);
+   Text("Spind 7     /     20. April 1945",222,170,32,ink,true);
+   Text("Johanna,\n\nzu jedem Bett gehört ein nummerierter Halter.\nDer Ersatzschlüssel der Wäschekammer hängt am Halter für Bett 7.\n\nDie Nummern stehen auf der Unterseite. Nimm den Spiegel\nvom Verbandtisch, wenn du sie vom Gang aus nicht siehst.\n\nDie Ausgabeliste liegt im Fach mit dem Wäschestempel.\n\nRoth",222,217,21,ink);
   }else if(page=="Record"){
    Text("Wachablösung     /     Nacht zum 21. April 1945",222,170,32,ink,true);
-   Text("18.00     Schlüsselbund und Dienstbuch übernommen.\n\n22.00     SS-Unterscharführer Merten zur Bewachung von\n             Raum 13 abgestellt. Ablösung nur auf Befehl.\n\n02.00     Die Schwester verlangt zum dritten Mal den Schlüssel.\n             Sie hat die Namen einzeln abgeschrieben.\n\n03.30     Keine Ablösung erschienen.",222,247,22,ink);
+   Text("18.00     Bau 17. Öffentlicher Luftschutzraum.\n             Keine Belegung gemeldet.\n\n22.00     Raum 13 unter Verschluss. Die Gefangenen\n             werden auf einer gesonderten Liste geführt.\n\n04.15     Letzter Transport abgefertigt. Wache abgezogen.\n\n04.20     Haupteingang versiegelt. Dienstbuch vernichten.",222,247,22,ink);
   }else if(page=="Plant"){
    Text("Schaltfolge bei Notbetrieb     /     06",222,173,32,ink,true);
    Text("Tür 04 offen halten. Das Gegengewicht muss entlastet sein.\n\nZuerst Licht auf die Treppe geben. Bevor die Lüftung anläuft,\ndas Wasser aus dem Schacht pumpen. Der Aufzug kommt zuletzt.\n\nBei Überlast fallen alle vier Schalter zurück.\nErst wenn alle Zeiger ausschlagen, den Riegel an V / 2 ziehen.",222,249,23,ink);
@@ -123,6 +123,6 @@ public partial class Survey {
    Text("20. April 1945     Verbandszeug an Bett 7 ausgegeben.\n                          Ausgabe auf gesondertem Blatt geführt.\n                          Durchschrift in Fach 13.     J. R.",222,393,23,ink);
    Text("Nordwand   /   Fach 13 mit der Rückenklammer ziehen.",222,544,23,new Color(.325f,.248f,.158f),true);
   }
-  if(!map)Text(page=="Carbon"?"E    Durchschlag mitnehmen       Esc    Liegen lassen":page=="Photo"?"E    Schließen       Rechte Maustaste    Näher ansehen       P    Im Gang hochhalten":page=="Ledger"?"E    Bestandsbuch mitnehmen":"E    /    Schließen",640,678,18,ivory,true,true);
+  if(!map)Text(page=="Carbon"&&!copy?"E    Durchschlag mitnehmen       Esc    Liegen lassen":page=="Photo"?"E    Schließen       Rechte Maustaste    Näher ansehen       P    Im Gang hochhalten":page=="Ledger"?"E    Bestandsbuch mitnehmen":"E    /    Schließen",640,678,18,ivory,true,true);
  }
 }

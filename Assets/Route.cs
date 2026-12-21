@@ -61,6 +61,7 @@ public partial class Survey{
   }
  }
  bool midTaken;
+ V entryStartQa38;float entryYawQa38,entryPitchQa38;
  string folder;
  Queue<(string,V)> route=new();
  float elapsed;int frames;float started;
@@ -87,30 +88,37 @@ public partial class Survey{
   void Aim(string s,float x=0,float y=0,float z=0)=>route.Enqueue((s,new V(x,y,z)));
   void Pair(string id,float x,float y,float z){Aim("#"+id,x,y,z);Aim("#"+id+"Lit",x,y,z);}
   void FinalChoice(){
-   Go(20.12f,39);Aim("#choice22",20.12f,6.4f,40.8f);Go(20.12f,40.16f);Aim("TorA22",20.12f,6.4f,40.8f);Aim("retry22");
+   Go(20.12f,39);Aim("#choice22",21.2f,6.4f,40.8f);Go(20.12f,40.16f);Aim("sealed22");
    Go(21.58f,39);Go(21.58f,40.16f);Aim("TorB22",21.58f,6.4f,40.8f);Aim("hof26");Go(21.58f,45.55f);Aim("finish");
   }
   if(System.Array.IndexOf(args,"-resume23")>=0){Aim("resume23");FinalChoice();return;}
-  Aim("settings");Aim("start");Aim("wake");
+  Aim("settings");Aim("start");Aim("wake");Aim("entry38");
   if(System.Array.IndexOf(args,"-pace26")>=0){Aim("pace26");return;}
   if(System.Array.IndexOf(args,"-klang26")>=0){Aim("klang26");return;}
   Aim("taster19");if(glance19){Aim("#stift",-.91f,1.38f,6.18f);Aim("#stiftLit",-.91f,1.38f,6.18f);Aim("lichttest");return;}if(folder.EndsWith("bench")){Aim("#spawnBench",-.95186f,1.4605f,5.62152f);return;}Aim("#spawn",-.95186f,1.4605f,5.62152f);Aim("#intake",-1,1.55f,4);Go(0,2);Pair("planFrame",-1.85f,1.56f,2.77f);Aim("Plan",-1.85f,1.55f,2.77f);
-  Go(0,5);Pair("01hall",-2,1.3f,5.17f);Pair("02seal",2,1.3f,5);Aim("auf26",2.08f,1.12f,5.42f);Go(3.21f,5);Go(4.32f,5);Aim("shutStore",2.73f,1.12f,4.19f);Aim("#closedStore",2,1.24f,5);Aim("openStore",2,1.1f,5);Go(3.21f,5);Aim("#storesWide",6,1.2f,5);Go(4.84f,5);Aim("#stores",6.34f,1.05f,4.2f);Aim("Stores",6.94f,1.56f,5.78f);Aim("Lampenfach",6.23f,1.43f,4.087f);Aim("fach26");Aim("#lamp",6.418f,1.09f,3.86f);Aim("Prueflampe",6.418f,1.09f,3.86f);Go(0,5);Aim("#sign",-1.82f,1.74f,6.53f);Aim("#tag",2,1.44f,5);Aim("auf26",-2.08f,1.12f,5.39f);Go(-4.84f,5);Aim("#watch",-7,1.54f,5);Aim("#frame",-6.94f,1.8f,5.27f);Aim("Photo",-7,1.56f,5);Aim("Record",-6.94f,1.55f,6.94f);
+  Go(0,5);Pair("01hall",-2,1.3f,5.17f);Pair("02seal",2,1.3f,5);Aim("auf26",2.08f,1.12f,5.42f);Go(3.21f,5);Go(4.32f,5);Aim("shutStore",2.73f,1.12f,4.19f);Aim("#closedStore",2,1.24f,5);Aim("openStore",2,1.1f,5);Go(3.21f,5);Aim("#storesWide",6,1.2f,5);Go(4.84f,5);Aim("#stores",6.34f,1.05f,4.2f);Aim("Stores",6.94f,1.56f,5.78f);Aim("Lampenfach",6.23f,1.43f,4.087f);Aim("fach26");Aim("#lamp",6.418f,1.09f,3.86f);Aim("Prueflampe",6.418f,1.09f,3.86f);Go(0,5);Aim("#sign",-1.82f,1.74f,6.53f);Aim("#tag",2,1.44f,5);Aim("auf26",-2.08f,1.12f,5.39f);Go(-4.84f,5);Aim("#watch",-7,1.54f,5);Aim("#frame",-6.94f,1.8f,5.27f);Aim("Photo",-7,1.56f,5);Aim("Record",-6.94f,1.55f,6.94f);Aim("Record",-5.62f,.878f,5.04f);
+  Go(-4.84f,6.62f);Go(-6.51f,6.62f);Go(-6.51f,5.97f);Aim("watchLamp29");
+  Aim("Record",-5.62f,.878f,5.04f);
+  if(System.Array.IndexOf(args,"-watchCases29")>=0){
+   Aim("watchUv29");Aim("abortRear29",-5.62f,.878f,5.04f);
+   Aim("watchOff29");Aim("down26");Aim("deskEdge29",-5.62f,.878f,5.04f);Aim("up26");
+   Aim("darkRear29",-5.62f,.878f,5.04f);Aim("watchLamp29");
+  }
+  Go(-6.51f,6.62f);Go(-4.84f,6.62f);Go(-4.84f,5);
   Aim("#wood",-6.5f,.84f,5);Aim("#rack",-4.6f,1.2f,2.7f);
   Go(-4.23f,3.83f);Aim("#watchSide",-6.35f,1.17f,5.25f);Go(-4.23f,5);Pair("01room",-2,1.29f,5.16f);
-  Go(0,3.8f);Aim("Toggle",1.687f,1.19f,3.81f);Aim("#fuse",1.687f,1.34f,3.81f);Aim("Toggle",1.687f,1.19f,3.81f);Go(0,5);if(grain==0){Go(0,19);Aim("auf26",2.08f,1.12f,18.6f);Go(4.84f,19);Aim("early",6.292f,1.2f,18.48f);Go(0,19);Go(0,5);}Aim("pause");Aim("english");Aim("long");Aim("caption");Aim("#wall",-1.92f,1.23f,6.72f);Aim("#hall",.17f,1.3f,13);Aim("blick");Go(0,8.5f);Aim("#bucket",-1.47f,.27f,8.32f);Aim("#bucketLit",-1.47f,.27f,8.32f);Aim("#splashLit",-1.47f,.27f,8.32f);Aim("#leak",-1.47f,2.54f,8.32f);Aim("#surface",-1.91f,1.19f,8.6f);Go(-1.25f,11.55f);Aim("align",2,1.4f,12);Aim("#comparison",2,1.4f,12);Aim("#lockersLit",1.24f,1.32f,12);Go(0,11.67f);Go(0,12);Aim("auf26",-2.08f,1.12f,12.41f);Go(-3.21f,12);Aim("#wardWide",-6,1.2f,12);Go(-4.84f,12);Aim("#infirmary",-6.32f,1.2f,12);Aim("Tag",-6.94f,1.56f,12);Aim("Spiegel",-6.29f,1.009f,12.51f);Go(0,12);Go(0,19);Aim("auf26",-2.08f,1.12f,19.41f);Go(-3.21f,19);Aim("#bunksWide",-6,1.2f,19);Go(-4.84f,19);Aim("#barracks",-6.34f,1.22f,19);Aim("Feldpost",-6.34f,1.24f,19);Aim("stand19");Pair("schrank7",-6.63f,1.13f,19);Aim("Brief",-6.81f,1.22f,19);Aim("Naht",-6.51f,.597f,19);
+  Go(0,3.8f);Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOn46");Aim("#fuse",1.687f,1.34f,3.81f);Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOff46");Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOn46");Go(0,5);if(grain==0){Go(0,19);Aim("auf26",2.08f,1.12f,18.6f);Go(4.84f,19);Aim("early",6.292f,1.2f,18.48f);Go(0,19);Go(0,5);}Aim("pause");Aim("english");Aim("long");Aim("caption");Aim("#wall",-1.92f,1.23f,6.72f);Aim("#hall",.17f,1.3f,13);Aim("blick");Go(0,8.5f);Aim("#bucket",-1.47f,.27f,8.32f);Aim("#bucketLit",-1.47f,.27f,8.32f);Aim("#splashLit",-1.47f,.27f,8.32f);Aim("#leak",-1.47f,2.54f,8.32f);Aim("#surface",-1.91f,1.19f,8.6f);Go(-1.25f,11.55f);Aim("align",2,1.4f,12);Aim("#comparison",2,1.4f,12);Aim("#lockersLit",1.24f,1.32f,12);Go(0,11.67f);Go(0,12);Aim("auf26",-2.08f,1.12f,12.41f);Go(-3.21f,12);Aim("#wardWide",-6,1.2f,12);Go(-4.84f,12);Aim("#infirmary",-6.32f,1.2f,12);Aim("Tag",-6.94f,1.56f,12);Aim("Spiegel",-6.29f,1.009f,12.51f);Go(0,12);Go(0,19);Aim("auf26",-2.08f,1.12f,19.41f);Go(-3.21f,19);Aim("#bunksWide",-6,1.2f,19);Go(-4.84f,19);Aim("#barracks",-6.34f,1.22f,19);Aim("Feldpost",-6.34f,1.24f,19);Aim("stand19");Pair("schrank7",-6.63f,1.13f,19);Aim("Brief",-6.81f,1.22f,19);Aim("Naht",-6.51f,.597f,19);
   Go(-4.624f,18.55f);Pair("bett7",-4.624f,.54f,17.42f);Aim("Bettrost",-4.624f,.484f,17.49f);
   Aim("suchen");Aim("stand19");Go(-5.96f,19.86f);Go(-5.94f,20.44f);
   Aim("Türblatt",-7.23f,1.12f,20.43f);Aim("tuerwest");Go(-9.92f,20.45f);Go(-9.92f,19);Aim("#waesche",-12.23f,1.16f,19);
   Aim("Wäschekarte",-12.63f,1.71f,20.102f);Aim("Mangeltuch",-11.67f,1.132f,18.863f);
   Go(-9.92f,12);Go(-10.97f,12);
   Aim("Hahn0",-12.369f,1.298f,12.647f);Aim("tapBad26");Aim("Hahn1",-12.369f,1.298f,11.894f);Aim("tapGood26");
-  Go(-11.337f,11.91f);Aim("#washed26",-12.18f,.712f,11.894f);Aim("stand19");
+  Go(-11.337f,11.91f);Pair("washed26",-12.18f,.691f,11.894f);Aim("stand19");
   Go(-9.92f,12);Go(-9.92f,18.87f);
-  for(int turn=0;turn<2;turn++){
-   Go(-9.92f,18.12f);Aim("Mangelrad",-11.917f,.995f,18.123f);Aim("mangelstill");
-   Go(-9.92f,18.87f);Aim("Mangeltuch",-11.67f,1.132f,18.863f);
-  }
+  Go(-9.92f,18.12f);Aim("Mangelrad",-11.917f,.995f,18.123f);Aim("mangelstill");
+  Go(-9.92f,18.87f);Aim("Mangeltuch",-11.67f,1.132f,18.863f);
+  Go(-10.02f,19.86f);Aim("Leinen37",-10.018f,.721f,21.070f);
   Aim("stand19");Aim("saumtest");
   Go(-9.92f,12);Aim("#wannen",-11.61f,1.1f,12);Go(-9.76f,13.87f);Aim("Türblatt",-7.29f,1.14f,13.87f);Aim("tuerost");Aim("stand19");
   Go(-5.95f,13.83f);Go(-5.73f,12);Go(0,12);Go(0,19);Go(0,11.67f);Aim("#marks",.38f,0,11.86f);Aim("#before",1.6f,1.5f,12);Pair("03seal",-2,1.3f,12);
@@ -123,11 +131,9 @@ public partial class Survey{
   Aim("Druckblatt",5.41f,1.58f,14.62f);
   Go(3.66f,12.76f);Pair("druck",3.66f,1.51f,14.2f);
   void Tank(int j)=>Aim("Druck"+j,3.12f+.54f*j,1.36f,14.098f);
-  Tank(1);Tank(0);Tank(0);Tank(0);Tank(1);Aim("fluss");Tank(0);Tank(1);Tank(0);Tank(1);Tank(0);Aim("fluss");
-  Tank(0);Tank(2);Aim("fluss");Aim("Rueckstellen",5.41f,.786f,14.536f);Aim("pumpeNull");
-  foreach(var pair in new[]{1,12,20}){
-   Tank(pair/10);Tank(pair%10);Aim("fluss");
-  }
+  Tank(1);Tank(0);Aim("fluss");
+  Aim("Rueckstellen",5.41f,.786f,14.536f);Aim("pumpeNull");
+  for(int j=0;j<3;j++){Tank(j);Aim("fluss");}
   Aim("#gleichLit",3.66f,1.532f,14.2f);Aim("waage");Go(3.66f,12);
   Go(0,12);Go(0,19);Go(0,20.72f);Aim("#relief",0,1.6f,22.9f);Go(0,22.03f);Pair("beak",-.08f,2.2f,22.77f);Go(0,20.72f);Go(0,19);Pair("05seal",-2,1.3f,19);Pair("06hall",2,1.3f,19);Aim("auf26",2.08f,1.12f,18.6f);Go(4.84f,19);Pair("06room",2,1.3f,19);Go(3.91f,19.5f);Aim("#bank",6.4f,1.44f,19);Go(4.84f,19);Aim("#switch",4.4f,1.5f,17.3f);Aim("Plant",5.478f,1.56f,21.644f);Aim("Fixed",7,1.44f,20.68f);
   Aim("gridBlock26",6.292f,1.2f,18.48f);Aim("gridInterlock26");
@@ -137,7 +143,7 @@ public partial class Survey{
    Aim("gridStill26");
    if(i==2){Aim("stand19");Aim("#gridHalf26",4.135f,1.4f,17.12f);}
   }
-  Aim("gridCheck26");Aim("#gridFull26",4.135f,1.4f,17.12f);Go(4.84f,19);Aim("#closedSide",6.41f,1.4f,18.47f);Aim("Cover",7,1.45f,19);Aim("Catch",6.292f,1.2f,18.48f);
+  Aim("gridCheck26");Aim("#gridFull26",4.135f,1.4f,17.12f);Go(4.84f,19);Aim("#closedSide",6.41f,1.4f,18.47f);Aim("Cover",7,1.45f,19);Aim("noRead38");Aim("Catch",6.292f,1.2f,18.48f);
   Aim("#stairs",10,.24f,19);Pair("E2hall",7,1,19);Go(8.35f,19);Pair("E2room",6.6f,1.42f,19);Go(8.35f,19.5f);Aim("shut06",7.088f,1.34f,18.19f);Aim("stand19");Aim("#low06",6.48f,.57f,19);Aim("#jamb06Lit",6.48f,1.11f,18.16f);Aim("#fromStairs",6.48f,1.33f,19);Aim("again06",6.48f,1.34f,19);Aim("stand19");Go(8.35f,19);Aim("#blackoutWide",10,.067f,19.9f);Go(9.92f,19);Aim("#blackoutNear",10,.067f,19.9f);Pair("stairWall",10.25f,.18f,19.94f);Aim("#landing",14.95f,-1.62f,19);Go(14.55f,19);Pair("register",16.77f,-1.34f,19);Aim("#book",16,-1.82f,19);
   Go(4.5f,19);Go(0,19);Go(4.5f,19);Go(14.55f,19);
   Aim("#portal",14.8f,-1,17.08f);Go(14.77f,14.15f);Aim("#dispatch",14.77f,-1.64f,12);Aim("#museumWide",12.62f,-1.42f,14.25f);Go(13.58f,14.25f);Aim("#museumNear",12.62f,-1.42f,14.25f);
@@ -145,21 +151,21 @@ public partial class Survey{
   Aim("Band2",16.26f,-1.55f,14.666f);Aim("bandfest");
   Aim("Posten0",14.23f,-1.91f,12.59f);Aim("Posten1",14.77f,-1.91f,12.59f);Aim("stand19");
   Go(15.27f,14.15f);Pair("band",16.26f,-1.57f,14.15f);
-  Aim("Band0",16.26f,-1.55f,13.634f);Aim("bandfest");Aim("Band2",16.26f,-1.55f,14.666f);Aim("#buchzugLit",16.26f,-1.57f,14.666f);Aim("slide1");Aim("stand19");Aim("#phoneOpen",19,-1.4f,14);
+  Aim("Band0",16.26f,-1.55f,13.634f);Aim("bandfest");Aim("Band1",16.26f,-1.55f,14.15f);Aim("bandfest");Aim("Band2",16.26f,-1.55f,14.666f);Aim("#buchzugLit",16.26f,-1.57f,14.666f);Aim("slide1");Aim("stand19");Aim("#phoneOpen",19,-1.4f,14);
   Go(18.47f,14.15f);Aim("Regalzug",17.16f,-1.62f,13.191f);Aim("bandfest");Aim("stand19");Pair("buchrueck",16.87f,-1.57f,14.15f);Aim("Regalzug",17.16f,-1.62f,13.191f);Aim("slide1");Go(14.77f,14.15f);
   Go(19.55f,14.1f);Aim("#wordsWide",21.88f,-1.43f,14.1f);Go(20.9f,14.1f);Aim("#wordsNear",21.88f,-1.43f,14.1f);Go(19.55f,14.1f);
   Aim("#phone",19.55f,-1.7f,16.35f);Aim("Leitung0",19,-1.42f,16.64f);Aim("Stecker",19,-1.99f,16.09f);Aim("Leitung0",19,-1.42f,16.64f);Aim("Ruf",19.55f,-1.82f,16.04f);Aim("wrongline");Aim("Leitung1",19.55f,-1.42f,16.64f);Aim("Ruf",19.55f,-1.82f,16.04f);Aim("localtest");Aim("#melderLit",19.55f,-1.135f,16.72f);Aim("Melder",19.55f,-1.105f,16.72f);
-  Go(19.55f,14.65f);Aim("Bestand",17.98f,-1.43f,16.92f);Aim("Abzug",21.12f,-1.43f,16.92f);Aim("#lowDrawer",19.26f,-1.7f,11.94f);
+  Go(19.55f,14.65f);Aim("Bestand",17.98f,-1.43f,16.92f);Aim("#lowDrawer",19.26f,-1.7f,11.94f);
   Aim("#drawer",19.26f,-1.86f,12);Go(19.15f,13.61f);Pair("siegel",18.90f,-1.841f,12.21f);Aim("Vermerk",18.90f,-1.841f,12.21f);
   Go(19.26f,13.037f);Aim("Fach1",19.26f,-2.17f,12.53f);Aim("eingerastet");Aim("Fach2",19.81f,-2.17f,12.53f);Aim("#schubLit",19.81f,-2.17f,12.64f);Aim("slide2");Aim("stand19");Aim("#storeOpen",19.55f,-1.5f,8);
   Go(19.26f,11.25f);Go(19.26f,9.81f);Aim("Kistenzug",18.367f,-1.62f,11.1f);Aim("eingerastet");Aim("stand19");Pair("fachRueck",19.26f,-1.64f,11.49f);
-  Aim("Kistenzug",18.367f,-1.62f,11.1f);Aim("slide2");Go(19.26f,13.86f);Go(19.26f,11.25f);Go(19.55f,8.45f);Aim("#socketLit",21.01f,-2.94f,6.42f);Aim("#valveLit",21.01f,-.75f,6.42f);Aim("#utility",20,-1.44f,6.23f);Aim("#coalWide",17.12f,-1.43f,8.45f);Go(18.1f,8.45f);Aim("#coalNear",17.12f,-1.43f,8.45f);Go(19.55f,8.45f);Aim("Schein",18.1f,-1.45f,6.04f);
-  foreach(int i in new[]{0,1,2})Aim("Trage"+i,20.25f-i*.17f,-1.48f,6.27f);
+  Aim("Kistenzug",18.367f,-1.62f,11.1f);Aim("slide2");Go(19.26f,13.86f);Go(19.26f,11.25f);Go(19.55f,8.45f);Aim("#socketLit",21.01f,-2.94f,6.42f);Aim("#valveLit",21.01f,-.75f,6.42f);Aim("#utility",20,-1.44f,6.23f);Aim("#coalWide",17.12f,-1.43f,8.45f);Go(18.1f,8.45f);Aim("#coalNear",17.12f,-1.43f,8.45f);Go(19.55f,8.45f);
+  foreach(int i in new[]{0,1,2}){var tag=tagsI[i].position;Aim("Trage"+i,tag.x,tag.y,tag.z);}
   Aim("tagsWait26");Aim("#marksWrong26",19.519f,-1.455f,6.305f);
   Aim("Freigabe",19,-1.5f,6.36f);Aim("reject");
-  foreach(int i in new[]{1,3})Aim("Trage"+i,20.25f-i*.17f,-1.48f,6.27f);
+  foreach(int i in new[]{1,3}){var tag=tagsI[i].position;Aim("Trage"+i,tag.x,tag.y,tag.z);}
   Aim("tagsWait26");Aim("#marksRight26",19.519f,-1.455f,6.305f);Aim("Freigabe",19,-1.5f,6.36f);
-  Aim("#patrol",19.55f,-1.4f,13.2f);Aim("watch");Aim("stand19");Go(19.26f,11.25f);Go(19.55f,14.15f);Go(14.77f,14.15f);Go(14.55f,19);Aim("Ledger",16.13f,-2.04f,19);Aim("echo");Aim("#files",14.8f,-1.7f,20.35f);Aim("Index",14.52f,-1.775f,20.32f);Aim("File",14.96f,-1.775f,20.32f);Aim("filing");Go(14.8f,23.72f);Aim("#annex",13.1f,-1.66f,24.5f);Aim("#deskLit",13.21f,-2.11f,23.75f);Aim("Tag",13.18f,-2.059f,23.07f);Aim("Field",13.21f,-2.11f,23.87f);Aim("Gate",16.7f,-1.39f,23.75f);Aim("Exhaust",16.101f,-1.64f,22.17f);Aim("Return",16.101f,-1.64f,25.28f);Aim("venting");Aim("#chamber",19.65f,-1.55f,23.75f);Go(19.34f,23.75f);Aim("#plantRoom",19.22f,-1.48f,21.81f);Aim("#coveredLit",19.94f,-1.58f,25.3f);Aim("Vent",19.13f,-.94f,25.3f);Go(14.8f,23.75f);Go(14.8f,19);Go(14.8f,23.75f);Go(19.34f,23.75f);Aim("cancel",21.12f,-2.057f,23.75f);Aim("Carbon",21.12f,-2.057f,23.75f);Go(19.13f,24.12f);
+  Aim("#patrol",19.55f,-1.4f,13.2f);Aim("watch");Aim("stand19");Go(19.26f,11.25f);Go(19.55f,14.15f);Go(14.77f,14.15f);Go(14.55f,19);Aim("Ledger",16.13f,-2.04f,19);Aim("#files",14.8f,-1.7f,20.35f);Aim("Index",14.52f,-1.775f,20.32f);Aim("File",14.96f,-1.775f,20.32f);Aim("filing");Go(14.8f,23.72f);Aim("#annex",13.1f,-1.66f,24.5f);Aim("#deskLit",13.21f,-2.11f,23.75f);Aim("Tag",13.18f,-2.059f,23.07f);Aim("Field",13.21f,-2.11f,23.87f);Aim("Gate",16.7f,-1.39f,23.75f);Aim("Exhaust",16.101f,-1.64f,22.17f);Aim("Return",16.101f,-1.64f,25.28f);Aim("venting");Aim("#chamber",19.65f,-1.55f,23.75f);Go(19.34f,23.75f);Aim("#plantRoom",19.22f,-1.48f,21.81f);Aim("#coveredLit",19.94f,-1.58f,25.3f);Aim("Vent",19.13f,-.94f,25.3f);Go(14.8f,23.75f);Go(14.8f,19);Go(14.8f,23.75f);Go(19.34f,23.75f);Aim("cancel",21.12f,-2.057f,23.75f);Aim("Carbon",21.12f,-2.057f,23.75f);Aim("carbonAgain39",21.12f,-2.057f,23.75f);Go(19.13f,24.12f);
   void Dial(bool left)=>Aim(left?"Supply":"Spare",left?18.8f:19.46f,-1.33f,25.26f);
   void Pull()=>Aim("Blind",19.13f,-1.985f,25.14f);
   void Switch(int i)=>Aim("Lift"+i,19.13f+.39f*(i-1),-1.99f,25.25f);
@@ -246,6 +252,24 @@ public partial class Survey{
    if(!ascending&&ride==1){Debug.Log("FB25 arrived "+transform.position+" controller="+motor.enabled);Next();}
    return;
   }
+  if(s is "lightOn46" or "lightOff46"){
+   bool off=s=="lightOff46";
+   if(elapsed<.20f&&(dimmed==off||!reaching26))
+       throw new System.InvalidOperationException("Switch changed before visible hand reached the detent");
+   Control(dt,Vector2.zero,Vector2.zero,false,false);
+   if(switchTime26>0||!off&&powerStage<6)return;
+   if(dimmed!=off||Shader.GetGlobalFloat("_NetzStufe27")!=(off?0:6))
+       throw new System.InvalidOperationException("Wall switch did not change illumination");
+   if(off){
+    bool heldTorch=torch,wasAligned=aligned;int oldPhase=phase;
+    if(!Save19(true))throw new System.InvalidOperationException("Could not save with lights off");
+    Load19();
+    if(!dimmed||torch!=heldTorch||phase!=oldPhase||aligned!=wasAligned||Shader.GetGlobalFloat("_NetzStufe27")!=0)
+        throw new System.InvalidOperationException("Wall switch lost state on reload");
+    Debug.Log("FB46 wall switch dark state survived reload, torch and puzzle unchanged");
+   }
+   Next();return;
+  }
   if(s=="taster19"){
    int shut=System.Array.FindAll(leaves,t=>!t.open&&!t.Busy).Length;
    if(shut!=7||lockerOpen26||hatchOpen||panelOpen||stair22)Debug.LogError("FB26 fresh doors failed");
@@ -255,7 +279,7 @@ public partial class Survey{
    Control(dt,Vector2.zero,Vector2.zero,false,false);
    if(s=="tapGood26"&&elapsed>=.58f&&elapsed-dt<.58f)Shot19(folder+"/water26.png");
    if(ServiceBusy26)return;
-   if(s.StartsWith("tap")&&washed26!=(s=="tapGood26")||s=="gridCheck26"&&gridStep26!=4||s=="gridInterlock26"&&phase!=4)
+   if(s.StartsWith("tap")&&washed26!=(!laundryCloth37&&s=="tapGood26")||s=="gridCheck26"&&gridStep26!=4||s=="gridInterlock26"&&phase!=4)
       Debug.LogError("FB26 "+s+" failed");
    Next();return;
   }
@@ -312,6 +336,27 @@ public partial class Survey{
    Control(dt,Vector2.zero,Vector2.zero,false,false);
    if(arc24==0&&!drawerBusy24)Next();return;
   }
+  if(s=="noRead38"){
+   section=note=false;Next();return;
+  }
+  if(s=="entry38"){
+   if(elapsed<=dt){
+    entryStartQa38=transform.position;entryYawQa38=yaw;entryPitchQa38=pitch;
+    motor.enabled=false;transform.position=new V(0,.01f,1.17f);motor.enabled=true;
+    yaw=180;pitch=0;Look();
+    Control(dt,V.zero,Vector2.zero,true,false);
+    if(!EntryActive38)throw new System.InvalidOperationException("Entry ladder did not respond");
+    return;
+   }
+   if(elapsed>8.85f){
+    if(EntryActive38)throw new System.InvalidOperationException("Entry ladder did not return");
+    motor.enabled=false;transform.position=entryStartQa38;motor.enabled=true;
+    yaw=entryYawQa38;pitch=entryPitchQa38;Look();Next();return;
+   }
+   bool tryHatch=elapsed>=3.75f&&elapsed-dt<3.75f;
+   Control(dt,elapsed>=5.2f?Vector2.down:Vector2.zero,Vector2.zero,tryHatch,false);
+   return;
+  }
   if(s=="saumtest"){
    if(found24&&hem24==2&&stamp24.gameObject.activeSelf)Next();return;
   }
@@ -325,15 +370,35 @@ public partial class Survey{
    return;
   }
   if(s=="blick"){
-   float prior=pass19;
    Control(dt,Vector2.zero,Vector2.zero,false,false);
-   if(prior<4.508f&&pass19>=4.508f)Shot19(folder+"/Schatten.png");
-   if(crossed&&pass19==0)Next();return;
+   if(patrol.gameObject.activeSelf||dusk19!=0||pass19!=0)throw new System.InvalidOperationException("The upper corridor is not empty");
+   if(elapsed>1.3f){Debug.Log("FB28 empty corridor 05/06");Next();}
+   return;
   }
   if(s=="align"){comparing=true;Control(dt,Vector2.zero,new Vector2(Mathf.DeltaAngle(yaw,80),Mathf.DeltaAngle(4,pitch)),true,false);if(aligned){Next();}return;}
   if(s=="settings"){
    if(page=="Title"){Choose(1);return;}
-   if(elapsed>.75f){Shot19(folder+"/settings.png");Next();}return;
+   if(elapsed>.75f){
+    float savedVolume35=volume;
+    FocusAudio35(false,.125f);
+    if(!(focusGain35<1&&focusGain35>.25f))
+      throw new System.InvalidOperationException("Background audio did not fade");
+    FocusAudio35(false,.25f);
+    if(Mathf.Abs(focusGain35-.25f)>.001f)
+      throw new System.InvalidOperationException("Background audio did not reach quarter volume");
+    FocusAudio35(true,.25f);
+    if(Mathf.Abs(focusGain35-1)>.001f||volume!=savedVolume35||Application.isBatchMode&&AudioListener.volume!=0)
+      throw new System.InvalidOperationException("Background audio changed the volume setting");
+    Debug.Log("FB35 master audio focus fade and recovery passed");
+    int stored=grain;grain=0;
+    for(int i=1;i<=4;i++){
+     SelectSetting25(6);
+     if(grain!=i%4)throw new System.InvalidOperationException("Film grain setting cycle");
+    }
+    grain=stored;
+    Debug.Log("FB28 four grain settings");
+    Shot19(folder+"/settings.png");Next();
+   }return;
   }
   if(s=="start"&&page=="Settings"){Open(back);return;}
   if(s=="reject"||s=="tagsWait26"){
@@ -343,25 +408,39 @@ public partial class Survey{
    return;
   }
   if(s=="watch"){
-   if(patrolTime>4&&patrolTime<=4+dt)Shot19(folder+"/guard.png");
-   bool challenge=folder.EndsWith("caught");
-   Control(dt,challenge&&patrolTime>4.1f?Vector2.up:Vector2.zero,Vector2.zero,false,false);
-   if(releasedH&&patrolTime==0&&blackout==0&&carriers==13&&unlockedH&&lineLatched&&assigned)Next();return;
-  }
-  if(s=="echo"||s=="filing"||s=="venting"){
+   foreach(var line in orders26)if(!events19.Contains(line))throw new System.InvalidOperationException("Missing order: "+line);
    Control(dt,Vector2.zero,Vector2.zero,false,false);
-   if(s=="echo"?shadowSteps==3&&echo>4:s=="filing"?fileTime==1:gateTime==1){
+   if(patrol.gameObject.activeSelf||patrolTime!=0||blackout!=0)throw new System.InvalidOperationException("The lower corridor is not empty");
+   if(releasedH&&carriers==13&&unlockedH&&lineLatched&&assigned){Debug.Log("FB28 transport cleared without patrol");Next();}
+   return;
+  }
+  if(s=="filing"||s=="venting"){
+   Control(dt,Vector2.zero,Vector2.zero,false,false);
+   if(s=="filing"?fileTime==1:gateTime==1){
     Shot19(folder+"/"+s+".png");Next();
    }
    return;
   }
   if(s=="start"){
    if(elapsed<1.6f)return;
+   if(proof24&&System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-quitProof27")>=0){Choose(2);return;}
    if(proof24&&flicker&&!reduced19&&elapsed<5.29f){
     if(sinceSpark25>=.045f&&sinceSpark25-dt<.045f){
      Shot19(folder+"/lichtAus25.png");Debug.Log("FB25 title dip "+Dip25(sinceSpark25)+" sound="+lampNoise25.isPlaying);
     }
     return;
+   }
+   if(!shotTitle&&proof24){
+    if(Mathf.Abs(TitleFocusWeight27(0,1,.07f,false)-.5f)>.001f||
+       Mathf.Abs(TitleFocusWeight27(1,0,.07f,false)-.5f)>.001f||TitleFocusWeight27(0,1,0,true)!=1)
+     throw new System.InvalidOperationException("Title marker fade or reduced motion");
+    Debug.Log("FB27 title text and stamp fade, including reduced motion, passed");
+    var saved=hasSave19;var previous=focusIndex;
+    hasSave19=true;
+    for(int row=0;row<4;row++){
+     focusIndex=row;titleFocusReady27=false;Shot19(folder+"/messing"+row+".png");
+    }
+    hasSave19=saved;focusIndex=previous;titleFocusReady27=false;
    }
    if(!shotTitle){Debug.Log("Menu peak="+meter.peak+" samples="+score.timeSamples);meter.peak=0;Shot19(folder+"/menu.png");shotTitle=true;return;}
    Control(0,Vector2.zero,Vector2.zero,false,false,false,true);Shot19(folder+"/controls.png");Next();return;
@@ -372,7 +451,7 @@ public partial class Survey{
    if(elapsed>.28f){Shot19(folder+"/english.png");Next();}return;
   }
   if(s=="long"){
-   if(elapsed<=dt){ttl=0;pending.Clear();}if(elapsed<.08f)Say("Hinter der RÃƒÂ¼ckluftleitung hÃƒÂ¶re ich Schritte. Die TÃƒÂ¼r zum Raum 13 war doch seit der SchlieÃƒÅ¸ung im November 1991 versiegelt.");
+   if(elapsed<=dt){ttl=0;pending.Clear();}if(elapsed<.08f)Say("Der Haupteingang ist versiegelt. Im Belegungsbuch steht, dass alle Räume leer sind. Warum fehlt dann eine der zwölf Marken?");
    TypeLog(dt,true);
    if(elapsed>.28f){Shot19(folder+"/long.png");Next();}return;
   }
@@ -395,6 +474,10 @@ public partial class Survey{
     var e=eye;var f=cam.transform.forward;
     Shot19(folder+"/prePause.png");
     Control(dt,Vector2.zero,Vector2.zero,false,false,true);
+    if(pauses25.Length!=4||pauses25[3]!="Hauptmenü")throw new System.InvalidOperationException("Pause menu entries");
+    if(!bucket28||bucket28.isTrigger||!bucket28.Raycast(new Ray(water28+new V(0,.026f,-.51f),V.forward),out _,1))
+     throw new System.InvalidOperationException("Bucket has no solid collision at ankle height");
+    Debug.Log("FB37 four pause entries and solid bucket");
     Shot19(folder+"/pause25.png");
     ChoosePause25(2);Shot19(folder+"/regler25.png");
     Control(dt,Vector2.zero,Vector2.zero,false,false,true);
@@ -434,48 +517,91 @@ public partial class Survey{
    }
    return;
   }
-  if(s=="retry22"){
-   if(page=="Wache22"){
-     if(shot22<.7f&&shot22+dt>=.7f)Still19(folder+"/guard22.png",1280);
-     if(shot22<.35f&&shot22+dt>=.35f)Still19(folder+"/tritt24.png",1280);
-     if(shot22<1.278f&&shot22+dt>=1.278f)Still19(folder+"/wendung24.png",1280);
-    }
-   bool retry=page=="Verloren";
-   if(retry&&defeat26<2.11f){
-    float prev=defeat26;
-    Control(dt,Vector2.zero,Vector2.zero,false,false);
-    if(prev<.49f&&defeat26>=.49f)Shot19(folder+"/verlorenFade.png");
-    if(prev<1.88f&&defeat26>=1.88f)Shot19(folder+"/verloren.png");
-    return;
-   }
-   Control(dt,Vector2.zero,Vector2.zero,false,false,false,true);
-   if(retry&&page==""&&records22==7)Next();return;
+  if(page=="TorA22"||page=="TorB22"){
+   if(TouchPage26){Control(dt,Vector2.zero,Vector2.zero,false,false);return;}
+   if(proof24)Shot19(folder+"/doc"+page+".png");
+  }
+  if(s=="sealed22"){
+   if(!Physics.Raycast(new V(20.12f,6.4f,40.16f),V.forward,out var sealedWall,1.5f)||
+      sealedWall.collider.name!="Stillgelegter Einlass")throw new System.InvalidOperationException("Old exit side is still usable");
+   if(!collected||!copy||records22!=7||count22!=12)
+    throw new System.InvalidOperationException("Missing evidence at the airlock");
+   if(page!=""||stair22||guard22.gameObject.activeSelf)
+    throw new System.InvalidOperationException("Sealed Door A triggered the old guard");
+   Debug.Log("FB35 old inlet replaced by solid wall");
+   Debug.Log("FB26 evidence secured: ledger, carbon, 12 departures and exit plan");Next();return;
   }
   if(s=="TorB22"&&page=="TorB22"){Control(dt,Vector2.zero,Vector2.zero,false,false,false,true);if(stair22)Next();return;}
   if(s=="finish"){if(page=="End"&&elapsed>.5f&&elapsed<=.5f+dt)Shot19(folder+"/ending.png");if(page!="End"||elapsed<1)return;Debug.Log("Before reset splashes="+splashes+" boot events="+boots+" peak dip="+maxDip);Control(dt,Vector2.zero,Vector2.zero,false,false,false,true);if(!stair22&&records22==0&&count22==0&&exit22.gameObject.activeSelf&&false22.gameObject.activeSelf&&!guard22.gameObject.activeSelf&&!hasPlug&&carriers==0&&!slipRead&&!carbonRead&&!assigned&&!lineLatched&&!releasedH&&!unlockedH&&jackH==-1&&shelfH.position==V.zero&&drawerH.position==V.zero&&!acquired&&!uvOn&&phase==0&&locker.position==V.zero&&panel.position==V.zero&&!collected&&fileRack.position==V.zero&&shutter.position==V.zero&&contacts==0&&opening==0&&ride==0&&reveal==0&&!copy&&liftScreen.position==screenHome&&car.position==V.zero)Next();return;}
-  if(s=="cancel"&&page=="Carbon"){
+  if(s=="watchLamp29"||s=="watchUv29"||s=="watchOff29"){
+   torch=s=="watchLamp29";uvOn=selectedUV19=s=="watchUv29";inspect19=0;
+   Control(dt,Vector2.zero,Vector2.zero,false,false);
+   if(drawn19==(torch?1:uvOn?2:0)&&raise==(drawn19==0?0:1)&&torchBody.gameObject.activeSelf==torch&&uvLamp.gameObject.activeSelf==uvOn)Next();
+   return;
+  }
+  if(s=="cancel"&&page=="Carbon"&&!InBook26){
    Control(dt,Vector2.zero,Vector2.zero,false,false,true);if(page=="")Next();return;
   }
   if(page=="End"&&s=="walk"){Next();return;}
   if(InBook26){
-   bool list=page=="Liste22";
+   string bookId=page;
+   bool rear=bookId=="Record"&&transform.position.x< -6;
+   int expected=s=="darkRear29"?0:s=="abortRear29"?2:1;
+   if(bookId=="Record"&&(reverse29!=rear||rear&&setAside29!=(expected==0?null:expected==1?torchBody:uvLamp)))
+    throw new System.InvalidOperationException("Record approach or lamp state changed");
+   var body=transform.position;
+   float startedAt=deskTime29;
+   bool cancel=s=="cancel";
    float b=book24;
-   bool retreat=withdraw26>0;
-   Control(dt,Vector2.zero,Vector2.zero,false,false);
+   float oldClose=withdraw26;
+   bool retreat=oldClose>0;
+   var desk=Cover26.parent;
+   Control(dt,Vector2.zero,Vector2.zero,false,false,s=="abortRear29"&&startedAt>=1.39f&&!retreat);
+   if(!takeBook26&&oldClose>0&&oldClose<1.6f){
+    if(!InBook26)throw new System.InvalidOperationException("Book left reading view before closing");
+    if(bookId=="Record"&&!rear&&oldClose<1.18f&&withdraw26>=1.18f){
+     float coverAngle=Quaternion.Angle(Cover26.localRotation,Quaternion.identity);
+     if(coverAngle<10||coverAngle>170)throw new System.InvalidOperationException("Book cover did not move smoothly through mid-close");
+     Debug.Log("FB47 book cover mid-close; camera still held");
+     if(proof24){DrawHands19(0);Shot19(folder+"/BuchSchliessen47.png");}
+    }
+   }
+   if(rear){
+    if(body!=transform.position||torch!=(expected==1)||drawn19!=expected||uvOn!=(expected==2))throw new System.InvalidOperationException("Rear read moved player or lost lamp");
+    if(!InBook26&&(desk.position!=bookHome29||Quaternion.Angle(desk.rotation,bookDir29)>.1f||torchBody.gameObject.activeSelf!=torch||uvLamp.gameObject.activeSelf!=uvOn))
+     throw new System.InvalidOperationException("Watch reset failed");
+    if(InBook26&&deskTime29<watchReady29&&(book24!=0&&withdraw26==0||Quaternion.Angle(Cover26.localRotation,Quaternion.identity)>1f))
+     throw new System.InvalidOperationException("Cover opened before turn");
+    void Stage(float at,string name){
+     if(retreat||startedAt>=at||deskTime29<at)return;
+     DrawHands19(0);Shot19(folder+"/"+(s=="Record"?"":s)+name+".png");
+    }
+    Stage(.32f,"lampMoving29");Stage(.68f,"lampDown29");Stage(1.37f,"turnDesk29");Stage(2.06f,"readyDesk29");
+   }
    if(!InBook26){
-    if(!list&&(!collected||ledger26.gameObject.activeSelf)||V.Distance(cam.transform.localPosition,oldEye24)>.004f)Debug.LogError("FB26 book close failed");
-    Debug.Log("FB26 "+s+" open, turn, read and return");
+    if(bookId=="Record")Debug.Log("FB29 Record "+(rear?"rear "+s+" lamp "+expected:"front direct")+" restored");
+    if(bookId=="Ledger"&&(!collected||ledger26.gameObject.activeSelf)||bookId=="Carbon"&&copy==cancel||
+       V.Distance(cam.transform.localPosition,oldEye24)>.004f||Quaternion.Angle(cam.transform.localRotation,oldLook24)>.1f)
+     throw new System.InvalidOperationException("Book return failed "+bookId);
+    if(s!="abortRear29")Debug.Log("FB26 "+s+" open, turn, read and return");
     Next();return;
    }
    void Frame(float at,string id){
     if(b>=at||book24<at)return;
-    DrawHands19(0);Still19(folder+"/"+(list?"":"unten")+id+".png",1440);
+    DrawHands19(0);
+    if(bookId=="Liste22"||bookId=="Ledger")Still19(folder+"/"+(bookId=="Liste22"?"":"unten")+id+".png",1440);
+    else if(proof24&&!cancel)Shot19(folder+"/"+(rear?s=="Record"?"Back":s:"")+bookId+id+".png");
    }
    Frame(.746f,"buch24");Frame(1.397f,"vorsatz26");Frame(1.853f,"blatt24");Frame(2.449f,"offen24");
+   if(proof24&&bookId=="Liste22"&&!retreat&&!BookTurning24)Still19(folder+"/Sammelstelle45.png",1440);
    if(!retreat&&!BookTurning24){
-    Shot19(folder+"/doc"+page+".png");
+    if(s=="carbonAgain39"){
+     if(!copy||carbonSlip26&&carbonSlip26.gameObject.activeSelf)throw new System.InvalidOperationException("Carbon available twice");
+     Debug.Log("FB39 reopened Carbon without a second slip");
+    }
+    Shot19(folder+(rear?s=="Record"?"/rear":"/"+s:"/doc")+page+".png");
     copyPage26=true;Shot19(folder+"/copy"+page+".png");copyPage26=false;
-    Control(dt,Vector2.zero,Vector2.zero,true,false);
+    Control(dt,Vector2.zero,Vector2.zero,!cancel,false,cancel);
    }
    return;
   }
@@ -499,13 +625,20 @@ public partial class Survey{
   if(s=="Prueflampe"&&elapsed<=dt){ToggleUV();if(uvOn||acquired)Debug.LogError("Early UV");}
   if(s=="lichttest"){torch=true;Control(dt,Vector2.zero,Vector2.zero,false,false);if(elapsed>.72f){Shot19(folder+"/Licht.png");Next();}return;}
   if(s=="wake"){
-   float before=wake;Control(dt,Vector2.zero,Vector2.zero,false,false);
+   float before=wake;Control(dt,Vector2.zero,Vector2.zero,false,false);StartPowerLight27();
    if(before<1.817f&&wake>=1.817f)Shot19(folder+"/eyes.png");
    if(before<2.147f&&wake>=2.147f)Shot19(folder+"/closedeyes.png");
    if(before<2.61f&&wake>=2.61f)Shot19(folder+"/reopeneyes.png");
    if(before<3.12f&&wake>=3.12f)Shot19(folder+"/push.png");
    if(before<3.48f&&wake>=3.48f)Shot19(folder+"/rise.png");
-   if(wake>=5)Next();return;
+   if(wake>=5){
+    if(Eyelid()!=0)throw new System.InvalidOperationException("Wake ended with closed eyelids");
+    if(wakeScrapes27!=2||clock<6.4f||clock>8.5f)throw new System.InvalidOperationException("Wake beats missing or pace changed: "+clock);
+    Debug.Log("FB27 two wake scrapes, intro seconds "+clock);
+    if(!torch||drawn19!=1)throw new System.InvalidOperationException("Wake pickup left the torch off");
+    if(caption!="Wo bin ich?"||(pending.Count==0||pending.Peek().text!="Ich muss den Lichtschalter finden."))throw new System.InvalidOperationException("Wake captions missing or reordered");
+    Next();
+   }return;
   }
   if(s=="rail"){Control(dt,Vector2.zero,Vector2.zero,false,false);if(phase==2)Next();return;}
   if(s=="#rejected"&&phase!=0)Debug.LogError("Incorrect selector accepted");
@@ -514,10 +647,20 @@ public partial class Survey{
     if(elapsed>.94f&&activeBin19<0&&!drawerOpen19&&drawerH.position.x==0)Next();
     return;
   }
+  if(pin19>=0){
+   var joint=bookPins19[pin19];
+   var bail=BookBail26(pin19);
+   if(!bail||!bail.IsChildOf(joint))throw new System.InvalidOperationException("Detached book ring");
+   var bounds=joint.Find("Zugband").GetComponent<Renderer>().bounds;
+   float floor=joint.parent.position.y;
+   if(bounds.min.y<=floor||bounds.max.y>=floor+.337f||bail.GetComponent<Renderer>().bounds.min.x>=bounds.center.x)
+    throw new System.InvalidOperationException("Book outside shelf opening "+pin19);
+  }
   if(s=="bandfest"){
     Control(dt,Vector2.zero,Vector2.zero,false,false);
     if(elapsed>.84f&&pin19<0&&!bookOpen19&&shelfH.position.z==0){
-      if(bookPins19[2].localRotation!=Quaternion.identity)Debug.LogError("Band reset failed");
+      for(int i=0;i<3;i++)if(bookPins19[i].localRotation!=Quaternion.identity||bookPins19[i].localPosition!=V.zero||
+     !BookBail26(i)||BookBail26(i).localRotation!=Quaternion.identity)throw new System.InvalidOperationException("Band reset failed "+i);
       Next();
     }
     return;
@@ -533,6 +676,11 @@ public partial class Survey{
    Control(dt,Vector2.zero,look,hit,hit);
    if(elapsed>=.426f&&elapsed-dt<.426f)Shot19(folder+"/griff"+(p.x>0?"R":"L")+Mathf.RoundToInt(p.z)+".png");
    if(leaf&&leaf.open&&!leaf.Busy)Next();
+   return;
+  }
+  if(s=="deskEdge29"){
+   Control(dt,Vector2.zero,look,false,false);
+   if(elapsed>.33f&&target!="Record"){Debug.Log("FB29 crouching sight line blocked by "+target);Next();}
    return;
   }
   if(s=="shutStore"||s=="openStore"){
@@ -585,7 +733,7 @@ public partial class Survey{
    bool act=!moving&&target==(first?"Hatch":"Cover")&&elapsed>.15f;
    Control(dt,Vector2.zero,look,act,act);return;
   }
-  bool use=!moving&&!walk&&target==(s=="cancel"?"Carbon":s=="early"||s=="gridBlock26"?"Catch":s=="obstruction"?"Locker":s)&&elapsed>.16f;
+  bool use=!moving&&!walk&&target==(s=="cancel"||s=="carbonAgain39"?"Carbon":s=="darkRear29"||s=="abortRear29"?"Record":s=="early"||s=="gridBlock26"?"Catch":s=="obstruction"?"Locker":s)&&elapsed>.16f;
   if(use&&(s=="Photo"||s=="Record"||s=="Dial0"||s=="Test"||s=="Catch"||s=="Liste22")){
    if(Prompt()=="")Debug.LogError("FB25 missing use target "+s);
    else Debug.Log("FB25 red reticle "+s);
@@ -593,6 +741,18 @@ public partial class Survey{
   }
   Control(dt,walk?Vector2.up:Vector2.zero,look,use,use);
   if(Stepping26)return;
+  if(s=="Bestand"&&use&&page=="Bestand"){
+   OpenProof39();CompareProof39();
+   if(events19.Contains("aktenvergleich39"))throw new System.InvalidOperationException("Misaligned evidence accepted");
+   proofOffset39=0;CompareProof39();
+   if(!events19.Contains("aktenvergleich39"))throw new System.InvalidOperationException("Aligned evidence failed");
+   comparingProof39=false;
+   Debug.Log("FB39 comparison requires aligned sheets");
+  }
+  if(s=="Note"&&use&&page=="Note"){
+   if(wallPage37!=page||!wallTexture37||!wallCaption37.Contains("MERTEN"))throw new System.InvalidOperationException("Note preview is not the selected wall document");
+   Debug.Log("FB37 Note uses original signs, including MERTEN");
+  }
   if(page!=""){
    if(!TouchPage26)Shot19(folder+"/doc"+page+".png");
    if(!TouchPage26&&proof24&&page=="Photo"){photoFocus25=1;Shot19(folder+"/nahFoto25.png");photoFocus25=0;}

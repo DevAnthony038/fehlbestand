@@ -3266,7 +3266,7 @@ GameObject:
   - component: {fileID: 2410968667172130619}
   - component: {fileID: 4220702498306038252}
   m_Layer: 0
-  m_Name: "Schrift \xB7 +    E. Winter"
+  m_Name: "Schrift \xB7 +    Bett 7"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3344,7 +3344,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4317704821381671716}
-  m_Text: +    E. Winter
+  m_Text: +    Bett 7
   m_OffsetZ: 0
   m_CharacterSize: 0.0021166666
   m_LineSpacing: 0.93
@@ -4003,7 +4003,7 @@ GameObject:
   - component: {fileID: 5200952262111501381}
   - component: {fileID: 5541176817824630114}
   m_Layer: 0
-  m_Name: "Schrift \xB7 11    Erwachsene"
+  m_Name: "Schrift \xB7 11    Gefangene"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4081,7 +4081,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5539740274521657711}
-  m_Text: 11    Erwachsene
+  m_Text: 11    Gefangene
   m_OffsetZ: 0
   m_CharacterSize: 0.0021666668
   m_LineSpacing: 0.93

@@ -87,7 +87,6 @@ public static partial class Production19 {
        float yaw=i<0?90:-90;
        var grip=Model(game.door,"Laufgriff",P(2.4f+i*.07f,1.17f,11.51f),yaw);
        Hit(grip,"Hatch",P(0,0,-.043f),P(.051f,.347f,.086f));
-       Druckschrift19(game.door,i<0?"04    Wartung":"04    Gang",P(2.4f+i*.099f,1.68f,12),.09f,.593f,"E1D5B1",yaw);
     }
     foreach(var c in game.locker.GetComponentsInChildren<Collider>()){
       var p=c.bounds.center;

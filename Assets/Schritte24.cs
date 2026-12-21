@@ -10,7 +10,7 @@ public partial class Survey {
     float StepLength26=>Mathf.Lerp(.754f,.435f,duck19)+.182f*dash26;
     float StepSpeed26=>Mathf.Lerp(2.06f,1.19f,duck19)+1.582f*dash26;
     void Sleeve25(int i,bool show){
-        if(!sleeve25[i]||sleeve25[i].gameObject.activeSelf==show)return;
+        if(!sleeve25[i])return;
         sleeve25[i].gameObject.SetActive(show);cuff25[i].gameObject.SetActive(show);rest25[i].gameObject.SetActive(show);
     }
     void RestingArm25(int i,float low,float gait){
@@ -38,6 +38,21 @@ public partial class Survey {
         cuff25[i].localPosition=elbow;cuff25[i].localRotation=Quaternion.FromToRotation(V.down,wrist-elbow);
         rest25[i].localPosition=wrist;
         rest25[i].localRotation=Quaternion.Euler(-15-51*low-52*shift-46*dash26,-side*(14+low*5),side*(2+low*19));
+    }
+    void WakeSleeve27(int i,V center,V wrist){
+        Sleeve25(i,true);rest25[i].gameObject.SetActive(false);
+        float side=i==0?-1:1;
+        V shoulder=center+V.right*(side*.19f),delta=wrist-shoulder;
+        float d=delta.magnitude;
+        V axis=delta/Mathf.Max(.001f,d);
+        float upper=Mathf.Max(.282f,(d+.014f)*.529f),forearm=Mathf.Max(.25f,(d+.014f)*.471f);
+        V pole=V.ProjectOnPlane(new V(side*.84f,-.36f,-.26f),axis).normalized;
+        float u=(upper*upper-forearm*forearm+d*d)/(2*Mathf.Max(.001f,d));
+        V elbow=shoulder+axis*u+pole*Mathf.Sqrt(Mathf.Max(.000001f,upper*upper-u*u));
+        sleeve25[i].localPosition=shoulder;sleeve25[i].localRotation=Quaternion.FromToRotation(V.down,elbow-shoulder);
+        cuff25[i].localPosition=elbow;cuff25[i].localRotation=Quaternion.FromToRotation(V.down,wrist-elbow);
+        sleeve25[i].localScale=new V(1,(elbow-shoulder).magnitude/.317f,1);
+        cuff25[i].localScale=new V(1,(wrist-elbow).magnitude/(i==0?.24f:.281f),1);
     }
     V stride24;
     int foot24;

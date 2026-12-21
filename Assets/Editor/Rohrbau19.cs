@@ -111,9 +111,9 @@ public static partial class Production19 {
   Line("GEGENGEWICHT   /   E 2",.428f,.073f);
   Line("Vorrat 5 l    ·    Kolben 5 l",.28f,.055f);
   Line("Rücklauf vollständig leeren.",.193f,.055f);
-  Line("Erst die abgebende Leitung öffnen,",.016f,.047f);
-  Line("dann den Empfänger. Der Übertritt",-.062f,.047f);
-  Line("endet am Anschlag.",-.14f,.047f);
+  Line("Vorrat > Kolben",.016f,.047f);
+  Line("Kolben > Rücklauf",-.062f,.047f);
+  Line("Rücklauf > Vorrat",-.14f,.047f);
   Line("NUR BEI OFFENER TÜR 04 PRÜFEN",-.391f,.046f,"822B1E");
   Box(t,"Kasten",P(0,-.763f,-.003f),P(.565f,.251f,.077f));
   game.resetPump19=Model(t,"Zuggriff",P(0,-.813f,.083f));

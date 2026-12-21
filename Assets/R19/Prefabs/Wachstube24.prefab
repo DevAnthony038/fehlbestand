@@ -3141,7 +3141,7 @@ GameObject:
   - component: {fileID: 8947627864657441505}
   - component: {fileID: 6713740403874914590}
   m_Layer: 0
-  m_Name: "Schrift \xB7 Kind ohne Marke"
+  m_Name: "Schrift \xB7 Bett 7 ohne Marke"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3219,7 +3219,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4059995996247180763}
-  m_Text: Kind ohne Marke
+  m_Text: Bett 7 ohne Marke
   m_OffsetZ: 0
   m_CharacterSize: 0.0026666669
   m_LineSpacing: 0.93

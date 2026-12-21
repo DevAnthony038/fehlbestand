@@ -31,3 +31,7 @@ The 28 surface maps listed in [Materialquellen.csv](Materialquellen.csv) come fr
 The setting, story, documents, shaders and new room fixtures were created for FEHLBESTAND. The in-world maintenance photograph was rendered from the game scene. A privately supplied reference informed the geometry of the historical wall relief. The reference photograph is excluded from the build. The relief appears in its historical context within a fictional civilian shelter. No political endorsement is intended.
 
 Öffentliche Vorschau Schicht 26: Blackout.jpg, Coal.jpg und Words.jpg sind vom Projektinhaber zur Veröffentlichung freigegebene Projektbilder. Luftschutz.jpg: Ludwig Hohlwein, Hermann Sonntag & Co., *Luftschutz!*, um 1935, Museum für Kunst und Gewerbe Hamburg, [Objekt E1971.60, Public Domain](https://www.mkg-hamburg.de/en/sammlung/objekt/luftschutz/E1971.60/mkg-e00163124). Das Motiv erscheint als historisches Objekt im fiktiven Bunker.
+
+## Bau 17
+
+Die neu modellierten Kessel-Unterbauten, die Tür zu Raum 13 und die Schleusentür sind projekteigene Modelle. Die Blender-Dateien und die für Unity exportierten Geometriedaten liegen in `ArtSource~`. Das FB-Monogramm ist das vom Projektinhaber bereitgestellte Programmsymbol. Die bestehende Zuordnung der Audiomaterialien, Schriften und Oberflächen bleibt unverändert.

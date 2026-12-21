@@ -5,7 +5,7 @@ CGPROGRAM
 #pragma vertex vert_img
 #pragma fragment frag
 #include "UnityCG.cginc"
-sampler2D _MainTex;float4 _MainTex_TexelSize; float _Amount, _Loss26;
+sampler2D _MainTex;float4 _MainTex_TexelSize; float _Amount, _Loss26, _BunkerAus27, _BunkerTorch27;
 UNITY_DECLARE_DEPTH_TEXTURE(_CameraDepthTexture);
 float zview(float2 uv){return LinearEyeDepth(SAMPLE_DEPTH_TEXTURE(_CameraDepthTexture,uv));}
 float3 viewPoint(float2 uv,float z,float2 invScale){
@@ -52,7 +52,11 @@ fixed4 frag(v2f_img i):SV_Target{
     col=lerp(col,grey*float3(.88,.696,.49),_Loss26*.94);
     col*=1-_Loss26*saturate(.31+1.87*dot(d,d));
  }
- return float4(col+(g-.5)*_Amount*.65,1);
+ // Apply the mains blackout to the 3D view only; the journal and HUD remain readable.
+ float2 wallBeam=d*float2(abs(_MainTex_TexelSize.z/_MainTex_TexelSize.w),1);
+ float beam=(1-smoothstep(.105,.47,length(wallBeam)))*_BunkerTorch27;
+ float exposed=lerp(1,_BunkerTorch27>1.5?1:beam,_BunkerAus27);
+ return float4(col*exposed+(g-.5)*_Amount*.65*(1-_BunkerAus27),1);
 }
 ENDCG
 } } }

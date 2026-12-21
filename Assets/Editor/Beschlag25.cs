@@ -40,15 +40,14 @@ public static partial class Production19 {
             Box(unit,"Eisen",P(1.788f,1.156f,12+d*.865f),P(.048f,2.311f,.011f));
         }
         Box(unit,"Schwarz",P(1.793f,2.3f,12),P(.062f,.019f,1.728f));
-        // The fixed returns start behind the travelling gasket. The tag hangs under the lintel behind the closed bank.
+        // The fixed returns start behind the travelling gasket. The fixed room plate matches the neighboring corridor signs.
         foreach(var r in inherited)if(r&&r.name=="Graphite"&&(r.bounds.center-P(1.803f,2.32f,12)).sqrMagnitude<.00001f)Hide(r);
         var jamb=Node("Wartungsfalz",null,P(1.866f,0,12));
         foreach(float side in new[]{-1f,1f}){
             Box(jamb,"Schwarz",P(0,1.123f,side*.828f),P(.077f,2.246f,.051f));
             Box(jamb,"Eisen",P(.008f,1.121f,side*.803f),P(.061f,2.242f,.01f));
         }
-        var plate=Sign24(jamb,"04    Wartung",P(.006f,2.189f,0),90,.694f,.078f);
-        plate.localScale=P(1,.572f,1);
+        Sign24(jamb,"04    Wartung",P(.006f,2.55f,0),90,1.376f,.1f);
         Kit24(jamb);
         Kit24(unit);
     }

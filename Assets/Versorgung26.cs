@@ -25,13 +25,13 @@ public partial class Survey {
     }
     void StoreService26(Stand19 s,bool restore){
         if(!restore){s.rinsed=washed26;s.switchCount=gridStep26;return;}
-        washed26=s.rinsed||s.mangle;
+        washed26=s.rinsed||!laundryCloth37&&s.mangle;
         gridStep26=s.phase>=6?4:Mathf.Clamp(s.switchCount,0,4);
         PoseService26(1);
     }
     void PoseService26(float dt){
         if(!washMark26)return;
-        washMark26.gameObject.SetActive(washed26);
+        washMark26.gameObject.SetActive(washed26&&!laundryCloth37);
         for(int i=0;i<3;i++){
             float u=runningTap26==i?Ease24(washTime26,0,.24f)*(1-Ease24(washTime26,.72f,1.016f)):0;
             taps26[i].localRotation=Quaternion.Euler(0,83*u,0);
@@ -59,11 +59,11 @@ public partial class Survey {
         if(!ServiceBusy26)return;
         if(runningTap26>=0){
             washTime26+=dt;
-            if(washTime26>=.62f&&washTime26-dt<.62f){
+            if(!laundryCloth37&&washTime26>=.62f&&washTime26-dt<.62f){
                 if(runningTap26==1){
                     washed26=true;
-                    QueueWords19("Unter der Seife steht ihr Name. Zwei Striche im blauen Saum. Zurück zur Mangel.",4);
-                }else QueueWords19("Nur klares Wasser. Die Nummer muss zu Emilies Bett passen.",3);
+                    QueueWords19("Bett 7. Zwei Striche im blauen Saum. Zurück zur Mangel.",4);
+                }else QueueWords19("Nur klares Wasser. Welches Bett hatte den blauen Saum?",3);
             }
             if(washTime26>=1.05f){runningTap26=-1;RequestStand();}
         }

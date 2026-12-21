@@ -10,6 +10,7 @@ public partial class Survey {
  bool ChestMoving19=>Mathf.Abs(drawerH.position.x-(drawerOpen19?ArchRun19:0))>.0005f;
  void SeatBins19(){
   activeBin19=-1;handover19=0;
+  SetupClueUV38();
   if(bins19!=null)for(int j=0;j<bins19.Length;j++)bins19[j].localPosition=new V((j-1)*.55f,.841f,.496f);
   drawerH.position=V.right*(drawerOpen19?ArchRun19:0);
  }
@@ -18,7 +19,7 @@ public partial class Survey {
    if(target=="Kistenzug")return drawerOpen19?"Durchgang schließen":"Schrank zurückschieben";
    if(!target.StartsWith("Fach")||target.Length!=5)return "";
    if(drawerOpen19)return target=="Fach2"?"Durchgang schließen":"";
-   return new[]{"Mull","Schienen","Decken"}[target[4]-48]+" · Fach ziehen";
+   return "Fach "+binNumbers38[target[4]-48]+" ziehen";
  }
  void PullBin19(){
   var p=transform.position;

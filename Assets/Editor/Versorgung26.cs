@@ -49,9 +49,9 @@ public static partial class Production19 {
             Hit(basin,"Hahn"+i,P(x,1.157f,.248f),P(.354f,.467f,.34f));
         }
         var cloth=Model(basin,"Waschstreifen26",V.zero);
-        game.washMark26=Node("Wäschestempel",cloth,P(0,.711f,.413f),180);
-        Printed(game.washMark26,"E. Winter    /    7",P(0,0,.035f),.048f,.41f,"22344A",true);
-        Printed(game.washMark26,"Blauer Saum    II",P(0,0,-.047f),.031f,.374f,"263955");
+        game.washMark26=Node("Wäschestempel",cloth,P(0,.6914f,.413f),180);
+        Printed(game.washMark26,"U 1    /    Bett 7",P(0,0,.027f),.048f,.41f,"A9B6AB",true);
+        Printed(game.washMark26,"Blauer Saum    II",P(0,0,-.047f),.031f,.374f,"A7BFC6");
         game.washMark26.gameObject.SetActive(false);
         foreach(var sign in UTexts26(game.crank24.root)){
             if(sign.text.StartsWith("Blauer Saum"))sign.text="Erst auswaschen.\nHahn nach Bettnummer.\n\nDann den Saum\nnach vorn drehen,\nzwei Stiche fehlen.";

@@ -54,6 +54,6 @@ public partial class Survey {
             return;
         }
         if(running)Debug.Log("FB26 step clear "+key+" "+transform.position+" moved="+Mathf.Abs(transform.position.z-stepFrom26));
-        target=key;RequestStand();AimReach26(stepHit26);Use();
+        target=key;RequestStand();AimReach26(stepHit26);Use(stepHit26.collider);
     }
 }

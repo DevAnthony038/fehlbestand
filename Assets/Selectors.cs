@@ -61,7 +61,12 @@ public partial class Survey {
   stroke=.5f;
   if(powerStage<6){Say("Kein Strom am Relais. Der Schalter hängt am Eingang gegenüber der Wache.");return;}
   if(stops[0]!=pruefung25[0]||stops[1]!=pruefung25[1]||stops[2]!=pruefung25[2]){
-   Sound(21,probe.position);Say("Der Hebel springt zurück. Die Sperre greift noch.",2);return;
+   int seated=0;
+   for(int i=0;i<stops.Length;i++)if(stops[i]==pruefung25[i])seated++;
+   Sound(21,probe.position);
+   Say(seated==0?"Keiner der drei Riegel greift. Die Stellmarken neben den Rädern prüfen.":
+    seated==1?"Ein Riegel greift, zwei noch nicht.":"Zwei Riegel greifen. Eine Stellung fehlt.",2.7f);
+   return;
   }
   Sound(22,probe.position);BeginMove(locker);
  }

@@ -5,7 +5,7 @@ using UnityEditor;
 using U=UnityEngine.Object;
 public static partial class Production19 {
  // Bake only fixed objects. A moving cupboard must leave no ghost when its track opens.
- static void Shadows(){
+ static void Shadows(params int[] slices){
   Vector4 L(float x,float y,float z,float extent=3.1f)=>new Vector4(x,y,z,extent);
   var lights=new[]{
    L(0,2.65f,2),L(0,2.65f,8),L(0,2.65f,14),L(0,2.65f,20),
@@ -38,6 +38,7 @@ public static partial class Production19 {
   try{
    foreach(var r in disabled)r.enabled=false;
    for(int i=0;i<lights.Length;i++){
+    if(!newTex&&slices.Length>0&&!slices.Contains(i))continue;
     var pos=lights[i];cam.transform.position=pos;cam.nearClipPlane=i==21||i==22?.035f:.31f;
     cam.fieldOfView=Mathf.Rad2Deg*2*Mathf.Atan(pos.w);
     cam.RenderWithShader(sh,"");

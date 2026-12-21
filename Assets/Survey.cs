@@ -21,7 +21,13 @@ public partial class Survey:MonoBehaviour {
  V eye=>cam.transform.position;
  Fluegel[] leaves;
  Fluegel facing;
+ GameObject wartungSchild27;
+ void WartungSicht27(){
+  // Room 04 stays unidentified until the player has moved the concealing cabinet.
+  if(wartungSchild27&&wartungSchild27.activeSelf!=(phase>=2))wartungSchild27.SetActive(phase>=2);
+ }
  void Start(){
+  if(Application.isBatchMode)AudioListener.volume=0;
   leaves=UnityEngine.Object.FindObjectsByType<Fluegel>(FindObjectsInactive.Exclude);
   Font.textureRebuilt+=RefreshType;RefreshType(printFace);if(blackletter)RefreshType(blackletter);
   motor=GetComponent<CharacterController>();film=cam.GetComponent<Emulsion>();
@@ -42,7 +48,12 @@ public partial class Survey:MonoBehaviour {
    rend.SetPropertyBlock(variation);
   }
   if(Array.IndexOf(Environment.GetCommandLineArgs(),"-surveyQA")<0)Prefs(false);
-  Light19();FitLamp();InstallSelectors();PrepareEscape();InitAudio();Capture();ResetGame();Open("Title");BeginRun();hasSave19=Read19()!=null;OpenPreview26();
+  wartungSchild27=GameObject.Find("Emailschild 04    Wartung");
+  Light19();FitLamp();InstallSelectors();PrepareEscape();InitAudio();
+  AudioSettings.GetDSPBufferSize(out int samples,out int buffers);
+  powerAudioLead28=Mathf.Clamp(samples*Mathf.Max(1,buffers-1)/(float)Mathf.Max(1,AudioSettings.outputSampleRate),.040f,.085f);
+  PrepareDrop28();
+  Shader.SetGlobalFloat("_NetzStufe27",6);Capture();ResetGame();Open("Title");BeginRun();hasSave19=Read19()!=null;OpenPreview26();
  }
  void Capture(){
   var rig=new GameObject("Wartungsaufnahme 1943");
@@ -68,7 +79,7 @@ public partial class Survey:MonoBehaviour {
    RenderTexture.active=old;c.targetTexture=null;RenderTexture.ReleaseTemporary(rt);Destroy(rig);
   }
  }
- void ResetGame(){ResetProps26();Reset22();ResetFeet24();events19.Clear();needSave19=false;saveBadge19=0;lastAuto19=0;saveError19="";HandsHome();ResetH();ResetWater19();
+ void ResetGame(){ResetEntry38();ResetProps26();Reset22();ResetFeet24();events19.Clear();needSave19=false;saveBadge19=0;lastAuto19=0;saveError19="";HandsHome();ResetH();ResetWater19();
   foreach(var leaf in leaves)leaf.Restore(false);
   ResetWest19();
   cam.transform.localPosition=V.up*1.59f;ReturnLamp();pending.Clear();stroke=0;Array.Clear(stops,0,3);TurnControls(1);caption="";visible=0;focusIndex=0;
@@ -77,25 +88,37 @@ public partial class Survey:MonoBehaviour {
   photo=section=note=tested=reported=torch=false;
   locker.position=door.position=panel.position=V.zero;
   catchBar.localRotation=Quaternion.identity;Look();Open("");
-  ClearRecords();powerTime=-1;powerStage=0;SetSwitch(true);ResetEscape();
+  ClearRecords();powerTime=-1;powerCue28=powerStage=0;ResetDrop28();SetSwitch(true);ResetEscape();StartPowerLight27();
  }
  void Look(){transform.rotation=Quaternion.Euler(0,yaw,0);cam.transform.localRotation=Quaternion.Euler(pitch,0,0);}
  void Open(string s){
+  wallPage37=null;ResetProof39();
   if(s!="Photo")photoFocus25=0;
   if(page=="Settings"&&!running&&string.IsNullOrEmpty(folder))Prefs(true);
   if(s==""){target="";cam.fieldOfView=68;}
   if(page=="Photo"&&s==""&&photo&&!aligned)Say("Mit P kann ich die Aufnahme im Gang hochhalten.");
-  Sprung25(s);page=s;hold=0;Focus19();
+  Sprung25(s);page=s;hold=0;Focus19();StartPowerLight27();
   if(s!="Verloren")Shader.SetGlobalFloat("_Loss26",0);
   if(page=="")ignoreClick19=Time.frameCount+1;else DrawHands19(0);
   if(InTitle){TitlePose19();if(score&&!score.isPlaying)score.Play();}else if(s!="Pause"&&s!="Settings"&&s!="")cam.fieldOfView=68;
-  if(!running)AudioListener.pause=(s=="Pause"||s=="Settings"&&back=="Pause");
+  if(!running){
+   bool paused=s=="Pause"||s=="Settings"&&back=="Pause";
+   if(!paused)autoFocusPause35=false;
+   AudioListener.pause=paused&&!autoFocusPause35;
+  }
   if(running)Debug.Log("PAGE "+s+" stage "+phase);
  }
  int visible,focusIndex;
  bool typing=true,flicker=true;
  float letters;
  readonly System.Collections.Generic.HashSet<string> events19=new();
+ static readonly string[] orders26={
+  "Ein Schatten vor dem Eingang. Dann wurde alles schwarz.",
+  "Mein Spähauftrag     /     US Army     /     21. April 1945",
+  "»Bau 17. Im öffentlichen Luftschutzraum sollen Gefangene sein.«",
+  "»Beweise sichern. Zurück zur Einheit.«",
+  "Hier ist niemand. Der Haupteingang ist versiegelt. Ich muss anders raus."
+ };
  void Say(string s,float t=4){
   if(string.IsNullOrEmpty(s)||!events19.Add(s))return;
   QueueWords19(s,t);
@@ -121,6 +144,7 @@ public partial class Survey:MonoBehaviour {
   visible=i;
  }
  void Choose(int n){
+  if(!running)MenuKey27(true);
   if(n==0){
    if(hasSave19&&!running){newConfirm19=true;focusIndex=0;return;}
    ResetGame();
@@ -129,11 +153,11 @@ public partial class Survey:MonoBehaviour {
   if(n==4){newConfirm19=false;focusIndex=0;return;}
   if(n==5){newConfirm19=false;ResetGame();return;}
   if(n==1){back="Title";Open("Settings");}
-  if(n==2)Quit();
+  if(n==2)BeginTitleExit27();
  }
 
  string Hint(){if(shelfH&&phase>=6&&!releasedH)return !assigned?"Meldestelle am Treppenfuß. Wer fehlt auf dem Laufzettel?":!bookOpen19?"Am Ende des Laufzettels steht, in welchem Band der Schlüssel liegt.":!lineLatched?"Hinter dem Regal die Leitung zum Dienstort der fehlenden Kraft prüfen.":"Die beiden Bestände vergleichen. Was wurde ausgegeben?";
-  if(ride==1)return stair22?"Durch die geöffnete Schleuse und über die Hofstiege ins Freie.":(records22&1)==0?"Links in der Sammelstelle liegt das Abgangsbuch.":(records22&2)==0?"Für das mittlere Fach der Leitung zählt jede Person, auch das Kind.":(records22&4)==0?"Den Nachtrag mit der Lichtpause auf dem Schreibtisch vergleichen.":"Die Lage der Türen ist auf der Pause vertauscht. Zwei Stifte kennzeichnen die Hofstiege.";
+  if(ride==1)return stair22?"Durch die geöffnete Schleuse und über die Hofstiege ins Freie.":(records22&1)==0?"Links in der Sammelstelle liegt das Abgangsbuch.":(records22&2)==0?"Für das mittlere Fach der Leitung zählen alle Gefangenen, auch der ohne Marke.":(records22&4)==0?"Den Nachtrag mit der Lichtpause auf dem Schreibtisch vergleichen.":"Zwei Stifte kennzeichnen die Bunkertür zur Hofstiege.";
   if(copy&&reveal==0)return "Am Verteiler Zuluft auf 3 und Reserve auf 2 stellen. Dann den Prüfbügel ziehen.";
   if(copy)return contacts==3?"In die Lastenbühne treten und FAHRT drücken.":"Erst die Kupplung einrücken, dann den Motor einschalten und die Bremse lösen.";
   if(collected)return Further();
@@ -146,18 +170,18 @@ public partial class Survey:MonoBehaviour {
   if(!panelOpen)return "E-2 mit dem Messingriegel wieder zur Seite schieben.";
   return "Hinter E-2 absteigen. In der Registratur liegt das rote Bestandsbuch.";
  }
- string Prompt(){var service=ServicePrompt26();if(service!="")return service;if(Ask22()!="")return Ask22();if(WestPrompt19()!="")return WestPrompt19();if(PressurePrompt()!="")return PressurePrompt();if(PromptH()!="")return PromptH();
+ string Prompt(){var entryPrompt=EntryPrompt38();if(EntryActive38||entryPrompt!="")return entryPrompt;var service=ServicePrompt26();if(service!="")return service;if(Ask22()!="")return Ask22();if(WestPrompt19()!="")return WestPrompt19();if(PressurePrompt()!="")return PressurePrompt();if(PromptH()!="")return PromptH();
   switch(target){
    case "Lampenfach":return LockerBusy26?"":lockerOpen26?"Lampenfach schließen":"Lampenfach öffnen";
    case "Filterwand":return "Zuluft prüfen";
-   case "Toggle":return powerTime<0?"Strom einschalten":"";
+   case "Toggle":return switchTime26>0?"":dimmed?"Licht einschalten":"Licht ausschalten";
    case "Supply":case "Spare":return reveal>0?"":target=="Supply"?"Zuluft weiterstellen":"Reserve weiterstellen";
    case "Blind":return reveal>0?"":"Prüfbügel ziehen";
    case "Lift0":case "Lift1":case "Lift2":return contacts==3?"":new[]{"Bremse lösen","Motor anlassen","Kupplung einrücken"}[target[4]-48]; case "Ascent":return ride>0||ascending?"":"Lastenbühne starten";
    case "Index":return "Karteischublade prüfen";
    case "File":return filing?"Fach 13":"Fach 13 ziehen";
    case "Field":return "Montagezettel lesen";
-   case "Brief":return "Brief aus Spind 7 lesen";
+   case "Brief":return "Zettel aus Spind 7 lesen";
    case "Stores":return "Ausgabeschein lesen";
    case "Tag":return "Behandlungsschein lesen";
    case "Gate":return "Gestrichene Nummer ansehen";
@@ -185,7 +209,12 @@ public partial class Survey:MonoBehaviour {
   }
   return "";
  }
- void Use(){if(UseService26())return;if(Use22())return;if(UseWest19())return;if(PressurePrompt()!=""){Transfer19();return;}if(UseH())return;
+ void TakeCarbon29(){
+  copy=true;Say("Im Buch steht »Raum leer«. Der Durchschlag beweist das Gegenteil.");Open("");
+ }
+ void Use(Collider focus){
+  if(focus&&focus.TryGetComponent<Lesebuch29>(out var book)){OpenBook26(target,book.cover,book.leaf);return;}
+  if(UseService26())return;if(Use22())return;if(UseWest19())return;if(PressurePrompt()!=""){Transfer19();return;}if(UseH())return;
   switch(target){
    case "Lampenfach":if(!LockerBusy26){lockerOpen26=!lockerOpen26;Foley26("Marke",lockerDoor26.position);}break;
    case "Filterwand":Say("Hinter den Lamellen läuft ein Gebläse. Die Luft kommt von oben.");break;
@@ -200,12 +229,12 @@ public partial class Survey:MonoBehaviour {
    case "Exhaust":Sound(15,eye);Say("Abluft. Die Spindel ist verschweißt.");break;
    case "Return":if(!venting){venting=true;Sound(12,valve.position);Say("Das Seil spannt sich. Der Rücklauf zieht den Schieber auf.");}break;
    case "Vent":Say("R 17. Die Prüfwerte müssen auf dem Durchschlag stehen.");break;
-   case "Toggle":if(powerTime<0){powerTime=0;SetSwitch(false);switchTime26=.378f;toggle.localRotation=Quaternion.Euler(0,0,toggle.name=="Drehknauf"?42:34);Foley26("Griff",toggle.position,.648f);}break;
+   case "Toggle":if(switchTime26<=0){switchAimOff46=!dimmed;switchTime26=.54f;}break;
    case "Photo":photo=true;Open(target);break;
    case "Section":section=true;Open(target);break;
    case "Note":note=true;Open(target);break;
    case "Record":case "Plant":case "Plan":Open(target);break;
-   case "Ledger":OpenBook26(false);break;
+   case "Ledger":OpenBook26(target,ledgerCover26,ledgerLeaf26);break;
    case "Seal":Sound(2,eye+cam.transform.forward);Open(sealTag);break;
    case "Fixed":Say("Zwei Reihen Nieten. Hier bewegt sich nichts.");break;
    case "Cover":if(phase==6){BeginMove(panel);break;}Say("E-2. Unten ist ein Spalt. Rechts sitzt ein Messingriegel.");break;
@@ -214,7 +243,7 @@ public partial class Survey:MonoBehaviour {
    case "Prueflampe":CollectLamp();break;
    case "Türblatt":if(facing&&facing.Use(transform.position))Sound(7,facing.handle.position);break;
    case "Hatch":if(phase>=2)BeginMove(door);break;
-   case "Catch":if(phase==4&&hatchOpen&&(!section||!note)){Say("Zwei Gegenmarken am Riegel. Ich brauche den Schnitt und die Räumungsmeldung aus 04.");break;}
+   case "Catch":
     if(phase==4&&hatchOpen&&levelWheel19!=null&&levelWheel19.Length==3&&!balanced19){Say("Der Zug ist noch unter Last. In 04 steht die Anweisung für das Gegengewicht.");break;}
     if(phase==4&&hatchOpen&&gridStep26<4){QueueWords19("Der Riegel bekommt keinen Strom. Die Prüfkarte hängt an der Wand gegenüber den vier Schaltern.",4);break;}
     if(phase==6||phase==4&&hatchOpen)BeginMove(panel);
@@ -264,23 +293,50 @@ public partial class Survey:MonoBehaviour {
    slide=0;stuck=0;Sound(2,moving==panel?new V(6.5f,1,19):doorSpot);moving=null;
   }
  }
- void OnApplicationFocus(bool focus){if(!focus&&!running&&page=="")Open("Pause");if(focus){ignoreClick19=Time.frameCount+1;Focus19();}}
+ bool windowFocused35=true,autoFocusPause35;
+ float focusGain35=1;
+ void FocusAudio35(bool focused,float dt){
+  focusGain35=Mathf.MoveTowards(focusGain35,focused?1:.25f,Mathf.Max(0,dt)*3f);
+  AudioListener.volume=Application.isBatchMode?0:volume*focusGain35;
+ }
+ void OnApplicationFocus(bool focus){
+  windowFocused35=focus;
+  if(!focus&&!running&&page==""){autoFocusPause35=true;Open("Pause");}
+  if(focus){ignoreClick19=Time.frameCount+1;Focus19();}
+  else{menuPointerInside27=false;titleMouseRow27=-1;Cursor.visible=true;}
+ }
  string sealTag;
  float slide;
+ static readonly int hallGlow26=Shader.PropertyToID("_FlurFlackern26");
+ static Vector4 HallGlow26(float seconds,int stage,bool enabled){
+  if(!enabled||stage<1||seconds<34)return Vector4.zero;
+  float t=seconds-34;
+  int eventIndex=(int)(t/46);
+  float age=t%46-(eventIndex*7%13);
+  if(age<0||age>.41f)return Vector4.zero;
+  int powered=Mathf.Min(stage+1,4);
+  return new Vector4(2+6*((eventIndex*3+1)%powered),Dip25(age)*1.6f,0,0);
+ }
  void Update(){
+  FocusAudio35(running||windowFocused35,Mathf.Min(.05f,Time.unscaledDeltaTime));
+  SyncPointer27();StartPowerLight27();WartungSicht27();
   if(preview26){UpdatePreview26();return;}
+  if(TitleExit27())return;
+  Shader.SetGlobalFloat("_TitelAus27",0);
   float dt=Mathf.Min(.05f,Paused26&&!running?Time.unscaledDeltaTime:Time.deltaTime);
   Mix(dt);
   if(Paused26){
+   Shader.SetGlobalVector(hallGlow26,Vector4.zero);
    if(running)Replay(dt);else Control(dt,Vector2.zero,Vector2.zero,false,false,Input.GetKeyDown(KeyCode.Escape),Input.GetKeyDown(KeyCode.Return));
    return;
   }
   float wink=LampPulse25(dt);
   Shader.SetGlobalFloat("_TitelFlackern",wink);
-  float pulse=Mathf.Max(0,1-Mathf.Abs((clock+2.6f*Mathf.Sin(clock*.186f))%27-12.5f)*1.65f);
-  float dip=flicker?.122f*pulse*pulse:0;maxDip=Mathf.Max(maxDip,dip);Shader.SetGlobalFloat("_Dim",powerStage==6?.097f+dip:dip);Shader.SetGlobalFloat("_PowerStage",powerStage);
-  film.amount=grain==2?.048f:grain==1?.022f:0;
-  Shader.SetGlobalVector("_UVLamp",uvOn?cam.transform.forward:V.zero);AudioListener.volume=volume;Shader.SetGlobalVector("_Beam",torch?cam.transform.forward:V.zero);
+  var hallGlow=HallGlow26(clock,powerStage,page==""&&wake>=5&&!dimmed&&flicker&&!reduced19);
+  Shader.SetGlobalVector(hallGlow26,hallGlow);
+  maxDip=Mathf.Max(maxDip,hallGlow.y);
+  Shader.SetGlobalFloat("_Dim",powerStage==6?.097f:0);Shader.SetGlobalFloat("_PowerStage",dimmed||powerTime<0?0:6);
+  film.amount=filmGrain28[grain];
   if(running){Replay(dt);return;}
   Auto19(dt);
   Control(dt,new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical")),new Vector2(Input.GetAxisRaw("Mouse X"),Input.GetAxisRaw("Mouse Y"))*sens,Input.GetKeyDown(KeyCode.E),Input.GetKey(KeyCode.E),Input.GetKeyDown(KeyCode.Escape),Input.GetKeyDown(KeyCode.Return));
@@ -288,6 +344,7 @@ public partial class Survey:MonoBehaviour {
  void Control(float dt,Vector2 move,Vector2 look,bool press,bool held,bool escape=false,bool enter=false){
   MoveUpper24(dt);
   if(!Paused26){WorkHands26(dt);MoveProps26(dt);if(page=="")MoveService26(dt);}
+  if(EvidenceKeys39(enter,escape))return;
   if(Choice22(dt,press,enter,escape))return;
   if(search19&&page==""){Search19(dt,move,press,escape);return;}
   if(escape){
@@ -302,17 +359,19 @@ public partial class Survey:MonoBehaviour {
    }
    if(page=="Title"){
     if(!running){
+     int previous=focusIndex;
      if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.Tab))focusIndex=(focusIndex+1)%FrontCount19;
      if(Input.GetKeyDown(KeyCode.UpArrow))focusIndex=(focusIndex+FrontCount19-1)%FrontCount19;
+     if(previous!=focusIndex)TitleHoverSound27();
     }
     if(enter)Choose(MenuAction19(focusIndex));
    }
    else if((page=="Pause"||page=="Settings")&&!running)MenuKeys25(enter);
    else if(page=="End"&&enter)ResetGame();
-   else if(page!="Pause"&&page!="Settings"&&page!="Title"&&page!="End"&&(press||enter||(!running&&Input.GetKeyDown(KeyCode.M)))){if(page=="Carbon")copy=true;Open("");}
+   else if(page!="Pause"&&page!="Settings"&&page!="Title"&&page!="End"&&(press||enter||(!running&&Input.GetKeyDown(KeyCode.M)))){if(page=="Carbon")TakeCarbon29();else Open("");}
    return;
   }
-  if(Wake(dt,!running&&Input.GetKeyDown(KeyCode.Space)))return;
+  if(Wake(dt))return;
   if(MoveLift(dt))return;
   if(stair22&&gate24<1)return;
   if(stair22&&transform.position.y>6.6f&&transform.position.z>45.22f){
@@ -327,6 +386,7 @@ public partial class Survey:MonoBehaviour {
    else if(Input.GetKeyDown(KeyCode.Alpha0))SelectLamp25(0,usingItem);
    else if(Input.GetKeyDown(KeyCode.Alpha1))SelectLamp25(1,usingItem);
    else if(Input.GetKeyDown(KeyCode.Alpha2))SelectLamp25(2,usingItem);
+   else if(Input.GetKeyDown(KeyCode.Alpha3))SelectLamp25(3,usingItem);
    else if(Input.GetKeyDown(KeyCode.F))SwitchLamp19(2,usingItem);
    else if(Input.GetKeyDown(KeyCode.L))SwitchLamp19(1,usingItem);
    else if(Input.GetMouseButtonDown(0))SwitchLamp19(0,press||held);
@@ -339,10 +399,14 @@ public partial class Survey:MonoBehaviour {
   Tick(dt,move,look,press,held);
  }
  void Tick(float dt,Vector2 move,Vector2 look,bool press,bool held){
-  PatrolTick(dt);if(blackout>0)return;SlideH(dt);MoveWater19(dt);WestTick19(dt);TypeLog(dt,!running&&Input.GetKeyDown(KeyCode.Space));
-  clock+=dt;lampBadge25=Mathf.Max(0,lampBadge25-dt);Drip();ContinueWatch(dt);PowerSequence(dt);ttl-=dt;TurnControls(dt);
+  SlideH(dt);MoveWater19(dt);WestTick19(dt);TypeLog(dt,!running&&Input.GetKeyDown(KeyCode.Space));
+  clock+=dt;lampBadge25=Mathf.Max(0,lampBadge25-dt);Drip();MoveRecords(dt);PowerSequence(dt);ttl-=dt;TurnControls(dt);
   if(ttl<=0&&pending.Count>0){var q=pending.Dequeue();QueueWords19(q.text,q.duration);}
+  if(ttl<=0&&phase==0&&!events19.Contains(orders26[^1])){
+   foreach(var line in orders26)if(events19.Add(line)){QueueWords19(line,2.4f);break;}
+  }
   stuck+=dt;
+  if(MoveEntry38(dt,move,press))return;
   if(Stepping26){
    foreach(var leaf in leaves)leaf.Advance(dt,transform.position);
    Mechanism(dt);StepClear26(dt);return;
@@ -361,28 +425,86 @@ public partial class Survey:MonoBehaviour {
   if(clock>=49&&clock-dt<49&&!reported)Sound(7,new V(1.41f,2.77f,10.64f));
   foreach(var leaf in leaves)leaf.Advance(dt,transform.position);
   Mechanism(dt);
-  target=Physics.Raycast(eye,cam.transform.forward,out var hit,3.15f)?hit.collider.name:"";
+  target=Physics.Raycast(eye,cam.transform.forward,out var hit,Mathf.Infinity)&&
+    (hit.distance<=3.15f||WallCandidate37(hit.collider))?hit.collider.name:"";
+  if(press&&TryEntry38(hit.collider))return;
+  if(!WallCandidate37(hit.collider)&&Prompt()==""&&FindWall37(out var wall)){hit=wall;target=wall.collider.name;}
   facing=target=="Türblatt"?hit.collider.GetComponentInParent<Fluegel>():null;
   if(target.StartsWith("Lift")&&reveal<1)target="";
   if(target=="Hatch"&&phase<2)target="";
   if(target=="Seal")sealTag=hit.point.z<8?"Stores":hit.point.z<15?"Filter":"Pump";
   if(press&&comparing){RegisterPhoto();return;}
-  if(press&&ClearForUse26(hit)){RequestStand();AimReach26(hit);Use();}
+  if(press&&ClearForUse26(hit)){
+   if(WallCandidate37(hit.collider)){
+    Relax26();Use(hit.collider);
+    if(page!=""&&page!="Photo")OpenWall37(hit.collider);
+   }else{RequestStand();AimReach26(hit);Use(hit.collider);}
+  }
  }
  float powerTime;
- int powerStage;
- readonly float[] powerAt={.46f,1.04f,1.67f,2.52f,3.34f,3.85f};
- void PowerSequence(float dt){
-  if(powerTime<0)return;
-  powerTime+=dt;if(powerStage>=powerAt.Length)return;
-  if(powerTime<powerAt[powerStage])return;
-  int i=powerStage++;
-  if(i<3)Sound(27,new V(0,2.65f,8+6*i));
-  else if(i<5)Sound(23+i-3,new V(5.5f-(i-3)*1.3f,.14f,19));
-  else Sound(27,new V(0,2.65f,14));
-  if(running)Debug.Log("Power stage "+powerStage);
+ int powerStage,powerCue28;
+ float powerAudioLead28;
+ static readonly float[] filmGrain28={0,.022f,.048f,.094f};
+ void StartPowerLight27(){
+  // All bunker lights share the entrance supply; the later machine circuits still gate machinery.
+  int visibleStage=InTitle?6:dimmed?0:powerStage;
+  Shader.SetGlobalFloat("_NetzStufe27",visibleStage);
+  Shader.SetGlobalFloat("_BunkerAus27",visibleStage==0?1:0);
+  TorchOrigin27();
  }
- bool dimmed;
+ void TorchOrigin27(){
+  if(InTitle){
+   Shader.SetGlobalVector("_UVLamp",V.zero);
+   Shader.SetGlobalVector("_Beam",V.zero);
+   Shader.SetGlobalFloat("_BunkerTorch27",0);
+   return;
+  }
+  var optics=cam.transform;
+  // A close book needs the whole spread lit, including before mains power is restored.
+  if(InBook26){
+   Shader.SetGlobalVector("_UVLamp",V.zero);
+   Shader.SetGlobalVector("_TorchOrigin27",optics.position-optics.forward*1.65f);
+   Shader.SetGlobalVector("_Beam",optics.forward*(powerStage==0?.969f:.951f));
+   Shader.SetGlobalFloat("_BunkerTorch27",2);
+   return;
+  }
+  var uvOrigin=drawn19==2&&uvLamp&&uvLamp.gameObject.activeSelf?uvLamp.position+.1f*uvLamp.forward:optics.TransformPoint(.208f,-.143f,.54f);
+  Shader.SetGlobalVector("_UVOrigin27",uvOrigin);
+  Shader.SetGlobalVector("_UVLamp",uvOn?optics.forward:V.zero);
+  if(WakeTorch27&&torchBody){
+   WakeLampPose27(out V pos,out Quaternion aim);
+   V axis=aim*V.forward;
+   Shader.SetGlobalVector("_TorchOrigin27",pos+.129f*axis);
+   Shader.SetGlobalVector("_Beam",V.Slerp(axis,cam.transform.forward,TakeLamp27(wake,3.74f,4.94f)));
+   Shader.SetGlobalFloat("_BunkerTorch27",2);
+  }else{
+   var direction=cam.transform.forward;
+   var pos=torchBody&&torchBody.gameObject.activeSelf&&drawn19==1?torchBody.position+.128f*torchBody.forward:cam.transform.TransformPoint(.225f,-.21f,.31f);
+   Shader.SetGlobalVector("_TorchOrigin27",pos);
+   Shader.SetGlobalVector("_Beam",torch?direction:V.zero);
+   Shader.SetGlobalFloat("_BunkerTorch27",torch||uvOn?1:0);
+  }
+ }
+ readonly float[] powerAt={.46f,1.04f,1.67f,2.52f,3.34f,3.85f};
+ static readonly V[] circuitSound27={new V(0,2.65f,8),new V(0,2.65f,2),new V(0,2.65f,14),
+  new V(0,2.65f,20),new V(9,1,19),new V(20.85f,7.475f,32)};
+ void PowerSequence(float dt){
+  if(powerTime<0||dimmed)return;
+  powerTime+=dt;
+  // Queue audio early enough to cover the output buffers, then switch the matching lights.
+  while(powerCue28<powerAt.Length&&powerTime+powerAudioLead28>=powerAt[powerCue28]){
+   Sound(27,circuitSound27[powerCue28]);
+   ++powerCue28;
+   if(running)Debug.Log("FB28 lamp cue "+powerCue28+" at "+powerTime);
+  }
+  while(powerStage<powerAt.Length&&powerTime>=powerAt[powerStage]){
+   if(powerCue28<=powerStage)throw new System.InvalidOperationException("Lamp visual outran its audio trigger");
+   powerStage++;
+   StartPowerLight27();
+   if(running)Debug.Log("Power stage "+powerStage+" at "+powerTime);
+  }
+ }
+ bool dimmed,switchAimOff46;
  void SetSwitch(bool off){
   dimmed=off;toggle.localRotation=Quaternion.Euler(0,0,toggle.name=="Drehknauf"?(off?42:-42):(off?34:-34));Shader.SetGlobalFloat("_Switch",off?1:0);
  }
@@ -392,7 +514,7 @@ public partial class Survey:MonoBehaviour {
    return PlayerPrefs.GetFloat(key,v);
   }
   sens=Value("look",sens);music=Value("music",music);effects=Value("fx",effects);volume=Value("master",volume);
-  air=Value("air",air);keyLevel=Value("click",keyLevel);grain=(int)Value("grain",grain);
+  air=Value("air",air);keyLevel=Value("click",keyLevel);grain=Mathf.Clamp((int)Value("grain",grain),0,grains25.Length-1);
   typing=Value("letters",typing?1:0)>0;flicker=Value("dip",flicker?1:0)>0;
   reduced19=Value("bewegung19",reduced19?1:0)>0;
   if(save)PlayerPrefs.Save();

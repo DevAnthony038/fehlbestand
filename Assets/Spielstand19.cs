@@ -7,7 +7,7 @@ using V=UnityEngine.Vector3;
 public partial class Survey{
  [Serializable] sealed partial class Stand19{
   public int version=23;
-  public bool upper,serviceOpen;
+  public bool upper,serviceOpen,lightOff28;
   public int upperRecords,headCount;
   public V position;
   public float yaw,pitch,duck;
@@ -28,7 +28,7 @@ public partial class Survey{
  partial void IsMoving19(ref bool busy);
  Fluegel[] AllDoors()=>leaves.OrderBy(x=>Mathf.Round(x.Station26*100)).ThenBy(x=>x.transform.position.x).ToArray();
  bool Settled19(){
-  bool busy=Stepping26||TransportBusy26||LockerBusy26||moving||transfer19>0||barStroke>0||wake<5||ride>0&&ride<1||blackout>0||patrolTime>0||pass19>0||stroke>0||ring19>0||ascending||powerTime>=0&&powerStage<6||
+  bool busy=Stepping26||TransportBusy26||LockerBusy26||moving||transfer19>0||barStroke>0||wake<5||ride>0&&ride<1||blackout>0||patrolTime>0||pass19>0||stroke>0||ring19>0||ascending||switchTime26>0||!dimmed&&powerTime>=0&&powerStage<6||
     pin19>=0||ShelfInMotion19||pulled19>=0||activeBin19>=0||ChestMoving19||filing&&fileTime<1||venting&&gateTime<1||reveal>0&&reveal<1||contacts==3&&opening<1||
     leaves.Any(d=>d.Busy)||duck19>.01f&&duck19<.99f;
   IsMoving19(ref busy);
@@ -38,9 +38,9 @@ public partial class Survey{
   var s=new Stand19{
     lampDoor=lockerOpen26,drawers=openMask24,upper=ride==1,upperRecords=records22,headCount=count22,serviceOpen=stair22,
     position=transform.position,yaw=yaw,pitch=pitch,duck=duck19,doors=AllDoors().Select(x=>x.open).ToArray(),
-    phase=phase,stage=powerStage,power=powerTime<0?0:1,hatch=hatchOpen,access=panelOpen,
+    phase=phase,stage=powerStage,power=powerTime<0?0:1,lightOff28=dimmed,hatch=hatchOpen,access=panelOpen,
     photo=photo,section=section,note=note,tested=tested,reported=reported,aligned=aligned,located=located,
-    acquired=acquired,uv=uvOn,uvChoice19=selectedUV19,light=torch,balanced=balanced19,source=input19,
+    acquired=acquired,uv=uvOn&&!mirrorEquipped19,uvChoice19=selectedUV19,light=torch&&!mirrorEquipped19,balanced=balanced19,source=input19,
     dials=stops,water=level19,angles=wheelAngle,assigned=assigned,buch=bookOpen19,plug=hasPlug,jack=jackH,line=lineLatched,card=cardRead19,
     drawer=unlockedH,schrank=drawerOpen19,slip=slipRead,carbon=carbonRead,trage=carriers,released=releasedH,crossed=crossed,
     ledger=collected,files=filing,venting=venting,copy=copy,contact=contacts,left=leftStop,right=rightStop,open=reveal==1,
@@ -121,7 +121,7 @@ public partial class Survey{
   }
   for(int j=0;j<doors.Length;j++)doors[j].Restore(s.doors[j]);
   SetLocker26(s.lampDoor);
-  phase=s.phase;powerStage=s.stage;powerTime=s.power==1?7:-1;SetSwitch(s.power==0);
+  phase=s.phase;powerCue28=powerStage=s.stage;powerTime=s.power==0?-1:powerStage==0?0:powerAt[powerStage-1];SetSwitch(s.power==0||s.lightOff28);StartPowerLight27();
   hatchOpen=s.hatch;panelOpen=s.access;
   locker.position=phase>=2?V.forward*2.08f:V.zero;
   door.position=hatchOpen?hatchRun:V.zero;
@@ -132,7 +132,7 @@ public partial class Survey{
     uvOn=s.uv;selectedUV19=s.uvChoice19||uvOn;
   }
   torch=s.light;
-  balanced19=s.balanced;input19=s.source;
+  balanced19=s.balanced;input19=-1;
   for(int j=0;j<3;j++){stops[j]=s.dials[j];level19[j]=s.water[j];shown19[j]=s.water[j];wheelAngle[j]=s.angles[j];}
   TurnControls(2);MoveWater19(2);
   assigned=s.assigned;PullPost(1,assigned?1:0);hasPlug=s.plug;jackH=s.jack;lineLatched=s.line;cardRead19=s.card;
@@ -145,7 +145,7 @@ public partial class Survey{
   slipRead=s.slip;carbonRead=s.carbon;carriers=s.trage;releasedH=s.released;crossed=s.crossed;
   SeatTransport26();
   collected=s.ledger;if(ledger26)ledger26.gameObject.SetActive(!collected);filing=s.files;venting=s.venting;copy=s.copy;
-  echo=collected?6:0;shadowSteps=collected?3:0;fileTime=filing?1:0;gateTime=venting?1:0;
+  fileTime=filing?1:0;gateTime=venting?1:0;
   fileRack.position=V.left*1.57f*fileTime;shutter.position=V.back*1.71f*gateTime;
   valve.rotation=Quaternion.Euler(135*gateTime,0,0);
   contacts=s.contact;leftStop=s.left;rightStop=s.right;reveal=s.open?1:0;opening=contacts==3?1:0;

@@ -1,7 +1,7 @@
 using UnityEngine;
 public partial class Survey{
  readonly AudioClip[] clips=new AudioClip[23];
- AudioSource fan,score,keys,ambient;
+ AudioSource fan,score,keys,ambient,menuHover27,menuConfirm27;
  AudioMeter meter;
  float music=.68f,effects=.8f,air=.64f,keyLevel=.45f,mix=1;
  float tickDelay;
@@ -24,6 +24,8 @@ public partial class Survey{
   for(int i=0;i<6;i++)clips[i<3?9+i:15+i]=Load("type"+(i+1));
   ambient=Bus(-1,true);ambient.clip=clips[4];
   score=Bus(8,true);fan=Bus(0,true);keys=Bus(-1,false);
+  menuHover27=Bus(-1,false);menuConfirm27=Bus(-1,false);
+  menuHover27.ignoreListenerPause=menuConfirm27.ignoreListenerPause=true;
   meter=cam.gameObject.AddComponent<AudioMeter>();LampBus25();FoleyBank26();
  }
  bool InTitle=>page=="Title"||page=="Settings"&&back=="Title";
@@ -32,9 +34,9 @@ public partial class Survey{
   mix=Mathf.MoveTowards(mix,InTitle?1:0,dt*.72f);
   if(!InTitle&&wake>=5&&!ambient.isPlaying){ambient.Play();Debug.Log("R18 score playing="+ambient.isPlaying);}
   float quiet=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.86f,.38f,Mathf.Cos(clock*.047f)));
-  float gain=InTitle||wake<5||pass19>0||patrolTime>0||blackout>0||powerTime>=0&&powerTime<6||collected&&shadowSteps<3?0:page!=""||ttl>0?.052f:.091f+.179f*quiet;
+  float gain=InTitle||wake<5||powerTime>=0&&powerTime<6?0:page!=""||ttl>0?.052f:.091f+.179f*quiet;
   ambient.volume=Mathf.MoveTowards(ambient.volume,gain*music,dt*(ambient.volume>gain*music?1:.06f));
-  score.volume=.30f*music*mix;fan.volume=air*effects*(1-mix);keys.volume=keyLevel*effects;
+  score.volume=InTitle||wake>=5?.30f*music*mix:0;fan.volume=wake<5||powerTime<0?0:air*effects*(1-mix);keys.volume=keyLevel*effects;
   if(mix<=0&&score.isPlaying)score.Stop();
   tickDelay-=dt;
  }
@@ -55,11 +57,27 @@ public partial class Survey{
   if(j==7&&moving==panel)j=12;
   if(j==2&&Random.value>.5f)j=13;
   var src=new GameObject("Hardware").AddComponent<AudioSource>();
-  src.transform.position=p;src.spatialBlend=j==14||j>=23?1:.86f;src.minDistance=j==14?1.1f:1.6f;src.maxDistance=16;
+  src.transform.position=p;src.spatialBlend=j==14||j>=23?1:.86f;src.minDistance=j==14?.74f:1.6f;src.maxDistance=j==14?8:16;
   src.clip=sample==null?clips[j]:Resources.Load<AudioClip>("R18/"+sample);src.pitch=Random.Range(.94f,1.045f)*(j==1?1+.047f*dash26-.067f*duck19:1);
-  src.volume=effects*(j==4?1:j==1?Mathf.Lerp(.575f,.269f,duck19)+.071f*dash26:.76f);
+  src.volume=effects*(j==14?.49f:j==4?1:j==1?Mathf.Lerp(.575f,.269f,duck19)+.071f*dash26:.76f);
   src.Play();Destroy(src.gameObject,src.clip.length*1.1f+.1f);
   if(running&&j!=1&&j!=5&&j!=6&&(j!=14||splashes<4))Debug.Log("Audio "+j+" playing="+src.isPlaying);
+ }
+ void MenuKey27(bool confirm){
+  float gain=keyLevel*effects;
+  if(gain<=0||!menuHover27||!menuConfirm27)return;
+  if(confirm){
+   menuHover27.Stop();menuConfirm27.Stop();menuConfirm27.pitch=.91f;
+   menuConfirm27.PlayOneShot(clips[18],gain*.94f);
+   StartCoroutine(MenuReturn27(gain));
+  }else{
+   menuHover27.Stop();menuHover27.pitch=1.09f;
+   menuHover27.PlayOneShot(clips[9],gain*.58f);
+  }
+ }
+ System.Collections.IEnumerator MenuReturn27(float gain){
+  yield return new WaitForSecondsRealtime(.059f);
+  if(menuConfirm27)menuConfirm27.PlayOneShot(clips[20],gain*.65f);
  }
  void Letter(){
   if(keyLevel<=0||tickDelay>0)return;

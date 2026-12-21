@@ -17,7 +17,7 @@ Shader "Fehlbestand/Leseglas" {
      float3 r=reflect(-v,n);float edge=pow(1-saturate(dot(n,v)),3);
      float spec=pow(saturate(dot(r,normalize(float3(.41,.4,.78)))),24);
      float glint=pow(saturate(dot(r,normalize(float3(.18,.61,.8)))),54);
-     return fixed4(float3(.038,.101,.113)+float3(.223,.137,.084)*spec+float3(.72,.59,.36)*glint,.522+.35*edge+.12*spec);
+     return fixed4(float3(.018,.035,.038)+float3(.192,.138,.09)*spec+float3(.61,.50,.33)*glint,saturate(.725+.25*edge+.09*spec));
    }
    ENDCG
   }

@@ -60,6 +60,13 @@ public static partial class Production19 {
         string path=File.Exists(scene26)?scene26:File.Exists(scenePath)?scenePath:baseline;
         EditorSceneManager.OpenScene(path);
         Inventory(Path.GetFileName(target),Path.GetDirectoryName(target));
+        var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/FEHLBESTAND-Programm.png");
+        if(!icon)throw new IOException("FEHLBESTAND program icon is missing");
+        foreach(var group in new[]{BuildTargetGroup.Unknown,BuildTargetGroup.Standalone}){
+            int count=PlayerSettings.GetIconSizesForTargetGroup(group).Length;
+            if(count>0)PlayerSettings.SetIconsForTargetGroup(group,Enumerable.Repeat(icon,count).ToArray());
+        }
+        AssetDatabase.SaveAssets();
         PlayerSettings.SplashScreen.show=false;
         PlayerSettings.SplashScreen.showUnityLogo=false;
         Debug.Log("FB25 splash="+PlayerSettings.SplashScreen.show+" logo="+PlayerSettings.SplashScreen.showUnityLogo);

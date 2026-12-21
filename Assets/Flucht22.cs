@@ -3,10 +3,9 @@ using V=UnityEngine.Vector3;
 public partial class Survey {
  public Transform slide22,guard22,false22,exit22;
  int records22,count22;
- float shot22;
  bool stair22;
  void Reset22(){
-  records22=count22=0;stair22=false;shot22=0;
+  records22=count22=0;stair22=false;
   if(!exit22)return;
   guard22.gameObject.SetActive(false);
   Fit24(false);
@@ -17,7 +16,7 @@ public partial class Survey {
    case "Liste22":return "Abgangsliste lesen";
    case "Auszug22":return (records22&2)==0?"Kopfzahl einstellen":Unlatched24(4)?"Schubfach schließen":"Nachtrag herausziehen";
    case "Plan22":return "Grundriss vergleichen";
-   case "TorA22":case "TorB22":return "Weg "+target[3]+" prüfen";
+   case "TorB22":return "Notausgang prüfen";
   }
   return "";
  }
@@ -36,7 +35,7 @@ public partial class Survey {
     break;
    case "Plan22":if((records22&2)!=0)records22|=4;Open("Plan22");break;
    default:
-    if(stair22){QueueWords19("Die Hofstiege ist frei.",2);break;}
+    if(stair22){QueueWords19("Der Notausgang zur Hofstiege ist frei.",2);break;}
     if(records22!=7){Say("Erst die Liste, den Nachtrag und den Plan vergleichen.");break;}
     if(!Save19())QueueWords19("Der letzte Stand ließ sich nicht sichern.",4);
     Open(target);break;
@@ -55,18 +54,6 @@ public partial class Survey {
    if(press||enter)CheckTotal24();
    return true;
   }
-  if(page=="Wache22"){
-   shot22+=dt;WatchPose24(shot22);
-   if(shot22>=1.45f){
-    defeat26=0;Open("Verloren");
-    var a=AudioClip.Create("Schuss",17640,1,44100,false);
-    var data=new float[17640];var rand=new System.Random(22);
-    for(int j=0;j<data.Length;j++)data[j]=(float)(rand.NextDouble()-.5)*Mathf.Exp(-j/2100f);
-    a.SetData(data,0);AudioSource.PlayClipAtPoint(a,eye,effects);Destroy(a,1);
-    Debug.Log("FB22 Verloren");
-   }
-   return true;
-  }
   if(page=="Verloren"){
    defeat26+=dt;
    Shader.SetGlobalFloat("_Loss26",Ease24(defeat26,0,.98f));
@@ -76,12 +63,14 @@ public partial class Survey {
   if(page!="TorA22"&&page!="TorB22")return false;
   if(escape||press)Open("");
   else if(enter){
-   Sound(7,eye);
-   StartReach26(page,page=="TorA22"?falseHandle24:exitHandle24,new V(-.105f,0,-.119f),.674f);
    if(page=="TorA22"){
-    entering24=true;gate24=0;guard22.gameObject.SetActive(true);
-    shot22=0;WatchPose24(0);Open("Wache22");
-   }else{stair22=true;gate24=0;Open("");Debug.Log("FB22 service stair");}
+    Open("");Foley26("Griff",falseHandle24.position,.42f);
+    StartReach26("TorA22",falseHandle24,new V(-.105f,0,-.119f),.52f);
+    Say("A ist nur der Einlass.",1.5f);
+   }else{
+    Sound(7,eye);StartReach26(page,exitHandle24,new V(-.105f,0,-.119f),.674f);
+    stair22=true;gate24=0;Open("");Debug.Log("FB22 service stair");
+   }
   }
   return true;
  }

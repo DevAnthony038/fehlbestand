@@ -296,7 +296,7 @@ GameObject:
   - component: {fileID: 5039632001357697684}
   - component: {fileID: 980524715034315591}
   m_Layer: 0
-  m_Name: "Schrift \xB7 HOFSTIEGE                          WACHRAUM        A                                        
+  m_Name: "Schrift \xB7 HOFSTIEGE                          EINLASS        A                                        
     B"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -375,7 +375,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 143383331890975675}
-  m_Text: "HOFSTIEGE                          WACHRAUM\n       A                                        
+  m_Text: "HOFSTIEGE                          EINLASS\n       A                                        
     B"
   m_OffsetZ: 0
   m_CharacterSize: 0.009503843
@@ -12404,7 +12404,7 @@ GameObject:
   - component: {fileID: 3542619406771101626}
   - component: {fileID: 803748345669999607}
   m_Layer: 0
-  m_Name: "Schrift \xB7 Hofstiege                     Wachraum"
+  m_Name: "Schrift \xB7 Hofstiege                     Einlass"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12482,7 +12482,7 @@ TextMesh:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8061495125567391038}
-  m_Text: Hofstiege                     Wachraum
+  m_Text: Hofstiege                     Einlass
   m_OffsetZ: 0
   m_CharacterSize: 0.0046893395
   m_LineSpacing: 0.93

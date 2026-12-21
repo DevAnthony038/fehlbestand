@@ -1,10 +1,12 @@
 #ifndef LICHT19_INCLUDED
 #define LICHT19_INCLUDED
 float _Feeder26;
-float _Switch,_Dim,_PowerStage,_Probe,_TitelFlackern,_Korb25;
-float3 _Beam,_UVLamp;
+float _Switch,_Dim,_PowerStage,_Probe,_TitelFlackern,_TitelAus27,_Korb25,_BunkerAus27;
+#include "Taschenlicht27.cginc"
 UNITY_DECLARE_TEX2DARRAY(_Depth19);
 float4 _Lamps19[29];float _UseShadow19;
+float4 _FlurFlackern26;
+float hallGlow26(float z){return 1-_FlurFlackern26.y*step(abs(z-_FlurFlackern26.x),.25);}
 int bulbIndex(float3 p){
     if(p.x>30)return 22;
     if(p.y>4.5&&p.z>=29.9)return p.z>40.94?28:p.x<19.3?25:p.x>22.4?26:p.z<35.5?24:27;
@@ -61,7 +63,7 @@ float3 roomLamp(float3 p){
 float3 pool(float3 p,float3 n,float3 src,float3 tint,float strength){
     float3 d=src-p;
     float len2=max(.001,dot(d,d));
-    return tint*(.102+.898*saturate(dot(n,d*rsqrt(len2))))*strength/(.93+len2);
+    return tint*NetzLampe27(src)*(.04+.96*saturate(dot(n,d*rsqrt(len2))))*strength/(.79+len2);
 }
 float3 roomLight(float3 p,float3 n,float3 v,float3 src,float smoothness,float3 specular){
     float3 vl=normalize(v);
@@ -71,7 +73,7 @@ float3 roomLight(float3 p,float3 n,float3 v,float3 src,float smoothness,float3 s
     float3 white=float3(.685,.86,.93);
     float cold=src.x>17&&src.z>11&&src.z<17 || abs(src.x)<.2&&fmod(src.z,12)>6 || src.x>2&&src.x<12.2&&src.z>15;
     float3 color=lerp(amber,white,cold);
-    float3 ambient=float3(.173,.202,.203)+.051*saturate(.5+.5*n.y);
+    float3 ambient=(float3(.073,.093,.092)+.024*saturate(.5+.5*n.y))*NetzLampe27(src);
     float shade=shadow19(p,n,bulbIndex(p));
     float3 l=pool(p,n,src,color,3.04)*shade;
     if(p.x>2.07&&p.x<6.9&&p.z>=16.26&&p.z<21.78&&p.y>0){
@@ -79,8 +81,6 @@ float3 roomLight(float3 p,float3 n,float3 v,float3 src,float smoothness,float3 s
     }
     if(p.y<0&&p.x>17&&p.x<22.02&&p.z>5.9&&p.z<11.18){
         l*=float3(.72,.79,.875);
-        l+=pool(p,n,float3(19.45,-.956,6.69),float3(1,.798,.49),1.68);
-        l+=pool(p,n,float3(21.33,-1.27,8.85),float3(.42,.59,.65),.74);
     }
     ambient*=.84+.16*shade;
     float intensity=1;
@@ -96,20 +96,29 @@ float3 roomLight(float3 p,float3 n,float3 v,float3 src,float smoothness,float3 s
         float cone=.36+.64*smoothstep(-.22,.39,normalize(d).y);
         l=float3(1,.714,.413)*(.066+.934*a)*focus*cone*(.26+.74*shade)*.472/(.295+len2)*(1-_TitelFlackern);
         l+=pool(p,n,float3(41.55,2.33,5.65),float3(.426,.65,.79),.369);
-        ambient=float3(.053,.081,.088)+float3(.147,.104,.081)*focus;
+        ambient=(float3(.053,.081,.088)+float3(.147,.104,.081)*focus)*(1-.66*_TitelAus27);
+        l*=1-.76*_TitelAus27;
     }
-    if(abs(p.x)<2.13){
-        float dz=p.z>src.z?6:-6;
-        if(src.z+dz>=2&&src.z+dz<=20)l+=pool(p,n,src+float3(0,0,dz),lerp(white,amber,cold),2.75);
-        intensity=(1-_Dim*saturate(1-distance(p,float3(0,2.6,14))*.225))*(1-_Switch*.57*saturate(1-distance(p,float3(0,2.6,2))*.18));
-        intensity*=1-.82*smoothstep(4+6*_PowerStage,7+6*_PowerStage,p.z);
-        if(p.z>20)l+=pool(p,n,float3(-1.32,2.36,22.12),float3(.75,.89,.92),1.85);
+    float flur=FlurEinfluss27(p);
+    if(flur>.001){
+        float3 direct=0,scatter=0;
+        [unroll]for(int i=0;i<4;i++){
+            float z=2+6*i;
+            float3 fixture=float3(0,2.65,z);
+            float3 tint=i==1||i==3?white:amber;
+            float glow=hallGlow26(z)*(1-_Dim*step(abs(z-14),.1))*(1-_Switch*.57*step(abs(z-2),.1));
+            direct+=pool(p,n,fixture,tint,3.36)*shadow19(p,n,i)*glow;
+            float dz=p.z-z;
+            scatter+=tint*NetzLampe27(fixture)*glow*.085/(1+.095*dz*dz+.14*p.x*p.x);
+        }
+        l=lerp(l,direct,flur);
+        ambient=lerp(ambient,scatter,flur);
     }
+    if(abs(p.x)<2.13)l+=pool(p,n,float3(-1.32,2.36,22.12),float3(.75,.89,.92),1.85)*smoothstep(20.65,22.12,p.z);
     if(p.x>12.25&&p.x<17.16&&p.z>10.9&&p.z<17.1){
         float3 lamp=float3(15.68,-1.79,12.02);
         float3 task=pool(p,n,lamp,float3(1,.672,.328),1.25)*shadow19(p,n,21);
         l+=task*(.4+.68*smoothstep(-1.95,-1.68,-p.y-3.54))*(1-smoothstep(-1.78,-1.31,p.y));
-        l+=pool(p,n,float3(15.4,-1.21,12.28),float3(1,.708,.46),.62);
     }
     if(p.y>4.5&&p.z>=29.9){
         if(p.z>40.94){
@@ -151,15 +160,15 @@ float3 roomLight(float3 p,float3 n,float3 v,float3 src,float smoothness,float3 s
     if(p.x>2.16 && p.x<7.1 && p.z>16.26 && p.z<21.76 && p.y>-.011){
         float falloff=saturate(1-length((p.xz-float2(4.5,19))*float2(.26,.28)));
         l+=pool(p,n,float3(4.5,2.638,19),float3(.84,.86,.764),1.09)*falloff;
-        ambient+=float3(.039,.032,.019);
+        ambient+=float3(.017,.014,.009)*NetzLampe27(float3(4.5,2.638,19));
     }
-    float beam=dot(-vl,_Beam);
-    float focus=(.59*smoothstep(.63,.958,beam)+.41*smoothstep(.883,.992,beam))*saturate(dot(n,vl)+.14)/(1+.046*range*range);
+    float focus=Torch27(p,n);
     float highlight=pow(saturate(dot(n,normalize(vl+ll))),9+smoothness*89);
     float glint=pow(saturate(dot(vl,n)),16+smoothness*94);
-    float3 lighting=ambient+l*intensity+float3(.98,.94,.82)*focus;
-    lighting+=specular*(highlight*(1.9*smoothness*intensity*shade)/(.78+dot(src-p,src-p))+.53*glint*focus*smoothness);
-    lighting+=float3(.17,.032,.32)*smoothstep(.974,.998,dot(-vl,_UVLamp))*(1-smoothstep(2.2,3.7,range));
+    if(p.x<30&&!((p.y>4.5)&&p.z>40.94)){ambient*=.76;l*=.92;}
+    float3 lighting=ambient+l*intensity+specular*highlight*(1.9*smoothness*intensity*shade*lerp(NetzLampe27(src),0,flur))/(.78+dot(src-p,src-p));
+    lighting+=focus*(float3(.98,.94,.82)+specular*.53*glint*smoothness);
+    lighting+=float3(.58,.17,1.34)*UV27(p,n);
     return lighting;
 }
 #endif

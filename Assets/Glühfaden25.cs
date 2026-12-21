@@ -33,7 +33,7 @@ public partial class Survey {
             sinceSpark25=1;return 0;
         }
         if(page=="Pause"||page=="Settings"&&back=="Pause")return 0;
-        bool atDesk=InTitle||(page==""&&wake>5-.001f&&Mathf.Abs(transform.position.x+5.68f)<3.47f&&
+        bool atDesk=InTitle||(page==""&&powerTime>=0&&wake>5-.001f&&Mathf.Abs(transform.position.x+5.68f)<3.47f&&
             (Mathf.Abs(transform.position.z-5)<2.78f||Mathf.Abs(transform.position.z-12)<2.78f));
         sinceSpark25+=dt;
         if(atDesk&&((untilSpark25-=dt)<=0)){

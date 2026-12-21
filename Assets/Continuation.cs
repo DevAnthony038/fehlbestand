@@ -2,29 +2,20 @@ using UnityEngine;
 public partial class Survey{
  public Transform fileRack,shutter,valve;
  bool collected,filing,venting;
- float echo,fileTime,gateTime;
- int shadowSteps;
- Vector3 behind;
+ float fileTime,gateTime;
  void ClearRecords(){
-  collected=filing=venting=false;shadowSteps=0;echo=fileTime=gateTime=0;
+  collected=filing=venting=false;fileTime=gateTime=0;
   fileRack.position=shutter.position=Vector3.zero;valve.rotation=Quaternion.identity;
  }
  void TakeLedger(){
   Open("");
   if(collected)return;
-  collected=true;behind=transform.position-transform.forward*2.35f;
+  collected=true;
   Say("Fach 13. Die mittlere Schublade an der Nordwand.",5);
   stuck=0;
  }
- void ContinueWatch(float dt){
+ void MoveRecords(float dt){
   if(!collected)return;
-  echo+=dt;
-  if(shadowSteps<3&&echo>1.91f+shadowSteps*.81f){
-   var pos=behind+Vector3.forward*.35f*shadowSteps;
-   Sound(23+shadowSteps,pos);shadowSteps++;
-   if(running)Debug.Log("Independent step "+shadowSteps+" at "+pos);
-   if(shadowSteps==1)Say("Schritte. Hinter mir.",5);
-  }
   Vector3 p=transform.position;
   if(filing&&fileTime<1){
    if(p.z>19.83f&&p.z<21&&p.x<15.9f){Say("Ich muss dem Schrank Platz machen.",1);return;}

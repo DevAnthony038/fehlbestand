@@ -142,7 +142,9 @@ SubShader {
             float glow=(.64+.24*fres+.52*bulb+.12*groove+.075*prismatic);
             float smear=noise(uv*94)*.09+noise(i.local.xz*25)*.09;
             float strength=1-.29*_Switch*saturate(1-distance(p,float3(0,2.6,2))*.18)-.15*_Dim;
-            return float4(tint*glow*strength*(.94+smear)*(.75+.25*occ),1);
+            if(abs(p.x)<.35&&p.y>2.65)strength*=1-_FlurFlackern26.y*(1-smoothstep(.18,.41,abs(p.z-_FlurFlackern26.x)));
+            float mains=NetzLampe27(p);
+            return float4(lerp(float3(.29,.31,.29)*Torch27(p,n)*(.39+.28*groove),tint*glow*strength*(.94+smear)*(.75+.25*occ),mains),1);
         }
         if(cat==14){
             float wave=.5+.5*sin(p.y*278+_Time.y*34);
@@ -250,7 +252,7 @@ SubShader {
     }
     light+=_MirrorGlow19*float3(.71,.68,.61);
     float3 col=base*light*occ;
-    col=lerp(col,float3(.06,.081,.079),1-exp(-depth*.021));
+    col=lerp(col,float3(.044,.062,.060)*NetzLampe27(src),1-exp(-depth*.016));
     return float4(col,1);
  }
  ENDCG

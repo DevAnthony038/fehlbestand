@@ -6,16 +6,19 @@ public partial class Survey{
  bool acquired,uvOn,selectedUV19;
  int ignoreClick19;
  float lampBadge25;
- int Slot25=>uvOn?2:torch?1:0;
+ int Slot25=>mirrorEquipped19?3:uvOn?2:torch?1:0;
  void SelectLamp25(int n,bool busy=false){
-    if(n>1&&!acquired||page!=""||wake<5||busy||Time.frameCount<=ignoreClick19||WorkInHand19())return;
+    if(n==2&&!acquired||n==3&&!hasMirror19||page!=""||wake<5||busy||Time.frameCount<=ignoreClick19||WorkInHand19())return;
+    if(n==3){EquipMirror19();return;}
+    if(n==0&&mirrorEquipped19){mirrorEquipped19=false;RequestStand();return;}
     if(n==0){inspect19=0;if(Slot25!=0)SwitchLamp19(0);return;}
     if(n==Slot25)return;
     SwitchLamp19(n);
  }
  void Cycle25(int by,bool busy=false){
-    int slots=acquired?3:2;
-    SelectLamp25((Slot25+by+slots)%slots,busy);
+    int next=Slot25;
+    do{next=(next+(by>0?1:3))%4;}while(next==2&&!acquired||next==3&&!hasMirror19);
+    SelectLamp25(next,busy);
  }
  bool WorkInHand19(){
     bool other=false;ExtraBusy19(ref other);
@@ -28,9 +31,10 @@ public partial class Survey{
  void SwitchLamp19(int key,bool usingObject=false){
    if(page!=""||wake<5||blackout>0||search19||comparing||ascending)return;
    if(usingObject||Time.frameCount<=ignoreClick19||WorkInHand19())return;
+   if(key==0&&mirrorEquipped19)return;
    bool filter=key==2||key==0&&selectedUV19;
    if(filter&&!acquired)return;
-   inspect19=0;selectedUV19=filter;lampBadge25=1.36f;
+   mirrorEquipped19=false;inspect19=0;selectedUV19=filter;lampBadge25=1.36f;
    if(filter){uvOn=!uvOn;torch=false;}
    else {torch=!torch;uvOn=false;}
    if(!uvTool19)uvLamp.gameObject.SetActive(uvOn);
@@ -39,6 +43,7 @@ public partial class Survey{
  }
  void LampTest19(bool owned){
    var old=page;var oldTarget=target;int oldFrame=ignoreClick19;
+   bool oldMirror=hasMirror19,oldEquipped=mirrorEquipped19;hasMirror19=mirrorEquipped19=false;
    ignoreClick19=-1;torch=uvOn=selectedUV19=false;
    bool ok=owned==acquired;
    Cycle25(1);ok&=Slot25==1;
@@ -68,6 +73,17 @@ public partial class Survey{
      Open("");ignoreClick19=-1;SwitchLamp19(1);ok&=torch&&!uvOn;
      SwitchLamp19(2);ok&=uvOn&&!torch;
    }
+   bool postTorch=torch, postUV=uvOn, postSelected=selectedUV19;
+   torch=uvOn=selectedUV19=false;
+   SelectLamp25(3);bool mirrorOK=Slot25==0;
+   hasMirror19=true;SelectLamp25(3);mirrorOK&=Slot25==3&&!torch&&!uvOn;
+   Cycle25(1);mirrorOK&=Slot25==0;
+   Cycle25(-1);mirrorOK&=Slot25==3;
+   SelectLamp25(1);mirrorOK&=Slot25==1&&!mirrorEquipped19;
+   SelectLamp25(3);SelectLamp25(0);mirrorOK&=Slot25==0;
+   if(mirrorOK)Debug.Log("FB39 mirror ownership, direct selection, wheel, lamp switch and empty hands passed");
+   ok&=mirrorOK;torch=postTorch;uvOn=postUV;selectedUV19=postSelected;
+   hasMirror19=oldMirror;mirrorEquipped19=oldEquipped;if(oldEquipped)torch=uvOn=false;
    target=oldTarget;page=old;ignoreClick19=oldFrame;
    if(!ok)Debug.LogError("Mouse lamp state failed");
    else Debug.Log("FB19 lamp input handler passed, UV in inventory="+owned+", click, keyboard, use, pause, resume, reading");
@@ -101,7 +117,7 @@ public partial class Survey{
   uvLamp.SetPositionAndRotation(new V(6.418f,uvTool19?1.103f:1.063f,3.86f),uvTool19?Quaternion.Euler(-90,0,0):Quaternion.identity);
  }
  void CollectLamp(){
-  lampBadge25=2;acquired=selectedUV19=true;torch=false;inspect19=1.25f;uvLamp.GetComponent<BoxCollider>().enabled=false;
+  mirrorEquipped19=false;lampBadge25=2;acquired=selectedUV19=true;torch=false;inspect19=1.25f;uvLamp.GetComponent<BoxCollider>().enabled=false;
   uvLamp.SetParent(cam.transform,false);uvLamp.localPosition=new V(.19f,-.145f,.33f);
   uvLamp.localRotation=Quaternion.Euler(82,-16,0);
   uvLamp.gameObject.SetActive(false);Foley26("Griff",eye,.82f);Say("Prüflampe. Mit dem Mausrad wechseln. F schaltet das Filterlicht ein.");
@@ -109,7 +125,7 @@ public partial class Survey{
  void ToggleUV(){
   if(!acquired)return;
   selectedUV19=true;uvOn=!uvOn;inspect19=0;if(!uvTool19)uvLamp.gameObject.SetActive(uvOn);
-  if(uvOn)torch=false;
+  if(uvOn){torch=false;mirrorEquipped19=false;}
  }
  void LampIcon(){
   var tint=uvOn?new Color(.78f,.72f,1):new Color(.91f,.86f,.72f,.72f);

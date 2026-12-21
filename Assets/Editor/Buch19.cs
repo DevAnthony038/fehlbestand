@@ -67,12 +67,11 @@ public static partial class Production19 {
   if(glass.shader!=lensShader){glass.shader=lensShader;EditorUtility.SetDirty(glass);}
   stock["Leseglas"]=glass;
   var optik=Node("Drahtbrille",ledger,P(-.132f,.05776f,-.062f),-19);
-  Model(optik,"Brillenfassung",P(0,.00670673f,0));
-  Model(optik,"Leseglaeser",P(0,.00670673f,0),0,null,"Leseglas");
+  var front=P(0,0.028928731f,0.002525176f);
+  Model(optik,"Brillenfassung",front).localRotation=Quaternion.Euler(-67,0,0);
+  Model(optik,"Leseglaeser",P(0,0.029108731f,0.002525176f),0,null,"Leseglas").localRotation=Quaternion.Euler(-67,0,0);
   for(int s=-1;s<=1;s+=2){
-    Model(optik,"Brillenbuegel"+(s<0?"L":"R"),P(s*.0614f,.00687887f,.00098507f));
-    Mark(optik,"Abdruck",P(s*.031f,.000214f,-.016f),.055f,.036f);
-    Mark(optik,"Abdruck",P(s*.052f,.000214f,.132f),.019f,.026f);
+    Model(optik,"Brillenbuegel"+(s<0?"L":"R"),P(s*.0614f,0.029108731f,0.003525176f)).localRotation=Quaternion.Euler(8.70f,0,0);
   }
   Model(title,"Buntschluessel",P(.647f,.969f,-.282f),-19).Rotate(90,0,0);
   Model(title,"Stempelkissen",P(-.174f,.96f,-.128f),-21);

@@ -2,8 +2,8 @@ using UnityEngine;
 using V2=UnityEngine.Vector2;
 
 public partial class Survey{
- Texture2D penlight19,empty19,filterIcon19;
- Texture2D DrawLightIcon(bool available,bool filter){
+ Texture2D penlight19,empty19,filterIcon19,mirrorIcon19,mirrorEmpty19;
+ Texture2D DrawLightIcon(bool available,bool filter,bool mirror=false){
   const int w=216,h=306;
   var pixels=new Color32[w*h];int seq=0;
   // Pen strokes on a 72 x 102 drafting grid. Each stroke has a slight pressure taper.
@@ -32,6 +32,10 @@ public partial class Survey{
     }
   }
   float pi=Mathf.PI;
+  if(mirror){
+    Arc(36,38,21,28,0,2*pi,2.1f);Arc(36,38,16.3f,22,0,2*pi,1.05f);
+    Path(2,31,65,31,91,36,95,41,91,41,65);Line(26,38,37,22,1.2f,.81f);Line(27,46,43,23,1,.6f);
+  }else{
   Arc(36,16,21,8.5f,0,2*pi,2.1f);Arc(36,16,16.3f,5.5f,0,2*pi,1.3f);
   Arc(36,15,12,3,.18f,1.79f,1);
   Path(2.1f,15,16,15,28,21,34,25,39,25,85,27,90,32,92,42,92,47,89,48,85,48,39,52,34,57,28,57,16);
@@ -48,7 +52,10 @@ public partial class Survey{
     for(int j=0;j<6;j++)Line(24+j*4,13.3f,28+j*4,19,.9f,.89f);
     Line(15,26,15,31,2);Line(57,26,57,31,2);
   }
-  if(!available){Line(7,85,63,18,4,1);Line(9,88,65,21,1,.75f);}
+  }
+  if(!available){
+    for(int y=0;y<h;y++)for(int x=0;x<w;x++)if((x/6+y/6)%3!=0)pixels[x+y*w]=default;
+  }
   var tex=new Texture2D(w,h,TextureFormat.RGBA32,true);
   tex.name="Tusche "+(filter?"Prüflicht":"Stablampe");tex.wrapMode=TextureWrapMode.Clamp;tex.filterMode=FilterMode.Trilinear;
   tex.SetPixels32(pixels);tex.Apply(true,true);return tex;
@@ -56,11 +63,12 @@ public partial class Survey{
  void InkLamp19(){
    if(!penlight19){
     penlight19=DrawLightIcon(true,false);empty19=DrawLightIcon(false,true);filterIcon19=DrawLightIcon(true,true);
+    mirrorIcon19=DrawLightIcon(true,false,true);mirrorEmpty19=DrawLightIcon(false,false,true);
    }
-   for(int j=0;j<2;j++){
-    bool isFilter=j==1,available=!isFilter||acquired,active=isFilter?uvOn:torch;
+   for(int j=0;j<3;j++){
+    bool isMirror=j==2,isFilter=j==1,available=isMirror?hasMirror19:!isFilter||acquired,active=isMirror?(search19||mirrorEquipped19):!search19&&(isFilter?uvOn:torch);
     float x=20+53*j,y=571;
-    var pen=isFilter?(acquired?filterIcon19:empty19):penlight19;
+    var pen=isMirror?(hasMirror19?mirrorIcon19:mirrorEmpty19):isFilter?(acquired?filterIcon19:empty19):penlight19;
     var orig=GUI.matrix;
     var anchor=new Vector3(x+19,y+26,0);
     GUI.matrix=orig*Matrix4x4.TRS(anchor,Quaternion.Euler(0,0,-14),Vector3.one)*Matrix4x4.Translate(-anchor);
@@ -68,8 +76,8 @@ public partial class Survey{
     Color color=active?(isFilter?new Color(.842f,.772f,1):new Color(1,.861f,.578f)):available?new Color(.932f,.858f,.721f,.81f):new Color(.813f,.747f,.615f,.52f);
     GUI.color=color;GUI.DrawTexture(new Rect(x,y,38,54),pen);
     GUI.matrix=orig;GUI.color=Color.white;
-    Text(isFilter?"F":"L",x+20,630,18,new Color(.02f,.02f,.012f,.94f),true,true,39);
-    Text(isFilter?"F":"L",x+19,629,18,color,true,true,39);
+    Text(isMirror?"3":isFilter?"F":"L",x+20,630,18,new Color(.02f,.02f,.012f,.94f),true,true,39);
+    Text(isMirror?"3":isFilter?"F":"L",x+19,629,18,color,true,true,39);
     if(active)Box(x+8,655,22,1.4f,color);
    }
  }

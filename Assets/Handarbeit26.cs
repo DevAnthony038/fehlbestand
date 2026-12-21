@@ -28,7 +28,7 @@ public partial class Survey {
             var grip=facing.handle;
             StartReach26(target,grip,new V(Mathf.Sign(grip.InverseTransformPoint(eye).x)*.153f,0,-.099f),.547f);
         }else if(target=="Lampenfach")StartReach26(target,lockerDoor26,new V(.533f,0,.087f),.64f);
-        else if(target=="Toggle")StartReach26(target,toggle,V.zero);
+        else if(target=="Toggle")StartReach26(target,toggle,V.zero,.76f);
         else if(target.StartsWith("Band")&&target.Length==5){
             int i=target[4]-48;var bail=BookBail26(i);
             if(bail)StartReach26(target,bail,new V(0,-.055f,.002f),.598f);
@@ -52,9 +52,18 @@ public partial class Survey {
         click26=Mathf.Max(0,click26-dt);
         if(switchTime26>0){
             switchTime26=Mathf.Max(0,switchTime26-dt);
-            float a=Ease24(.378f-switchTime26,.091f,.319f);
-            float k=toggle.name=="Drehknauf"?42:34;
-            toggle.localRotation=Q.Euler(0,0,Mathf.Lerp(k,-k,a)-3*Mathf.Sin(Mathf.PI*Ease24(.378f-switchTime26,.281f,.378f)));
+            float t=.54f-switchTime26;
+            float a=Ease24(t,.22f,.415f);
+            float k=(toggle.name=="Drehknauf"?42:34)*(switchAimOff46?-1:1);
+            if(dimmed!=switchAimOff46&&t>=.371f){
+                SetSwitch(switchAimOff46);
+                if(!dimmed&&powerTime<0)powerTime=0;
+                Foley26(dimmed?"LichtAus":"LichtEin",toggle.position,.83f);
+                StartPowerLight27();
+                RequestStand();
+                if(running)Debug.Log("FB46 switch detent "+(dimmed?"off":"on"));
+            }
+            toggle.localRotation=Q.Euler(0,0,Mathf.Lerp(k,-k,a)-Mathf.Sign(k)*2*Mathf.Sin(Mathf.PI*Ease24(t,.405f,.54f)));
         }
     }
     void PoseGloves26(){

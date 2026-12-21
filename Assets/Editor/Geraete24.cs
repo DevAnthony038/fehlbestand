@@ -9,6 +9,10 @@ public static partial class Production19 {
         var room=Node("Ausgabe24",null,P(4.5f,0,5));
         foreach(var r in inherited.Where(r=>r&&r.enabled)){
             var p=r.bounds.center;
+            // Hide the five inherited hammer heads and shafts in front of the textile shelf.
+            if(Mathf.Abs(p.z-7.01f)<.001f&&p.x>=3.62f&&p.x<=4.92f&&
+               Mathf.Abs((p.x-3.63f)/.32f-Mathf.Round((p.x-3.63f)/.32f))<.005f&&
+               (r.name=="Iron"&&Mathf.Abs(p.y-1.38f)<.001f||r.name=="Brass"&&Mathf.Abs(p.y-1.61f)<.001f))Hide(r);
             if(p.x>3.5f&&p.x<5.55f&&p.z>6.91f&&p.z<7.58f&&
                (r.name=="Regal"||r.name.StartsWith("Kiste_")||r.name.StartsWith("Buch_")))Hide(r);
             if(p.x>3.54f&&p.x<5.53f&&p.z<3.12f&&p.z>2.43f&&r.name.StartsWith("Buch_"))Hide(r);

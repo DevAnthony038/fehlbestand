@@ -69,16 +69,16 @@ public static partial class Production19 {
         if(upper){
             Header(left,-.115f,.00098f,"Sammelstelle","21. IV. 1945     /     Blatt 7");
             Row(true,0,"04.05     Abgang",faded);
-            Row(true,2,"Elf Erwachsene",ink,.016f);
+            Row(true,2,"Elf Gefangene",ink,.016f);
             Row(true,3,"mit Marke abgegangen.");
             Row(true,5,"04.10     Nachgetragen",rust);
-            Row(true,6,"Emilie Winter",rust,.0167f);
-            Row(true,7,"Kind, ohne Marke",rust,.0143f);
+            Row(true,6,"Ein Gefangener",rust,.0167f);
+            Row(true,7,"Bett 7, ohne Marke",rust,.0143f);
             Foot(true,"NACHTDIENST     ·     7");
             Header(block,.123f,.04068f,"Berichtigung","21. IV. 1945     /     04.10");
-            Row(false,0,"Emilie ging zwischen den");
-            Row(false,1,"anderen, auf meinen Arm");
-            Row(false,2,"gestützt.");
+            Row(false,0,"Amtlich ist der Raum");
+            Row(false,1,"seit dem 18. April");
+            Row(false,2,"leer.");
             Row(false,4,"Jeden Kopf zählen.",rust,.015f);
             Row(false,5,"Die Marken reichen nicht aus.");
             Row(false,7,"Mittleres Schubfach");
