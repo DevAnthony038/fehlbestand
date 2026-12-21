@@ -1,0 +1,343 @@
+{
+  "Schreibplatz26": {
+    "vertices": 10034,
+    "triangles": 19300,
+    "materials": [
+      "walnut",
+      "dark",
+      "black",
+      "gap",
+      "blackwood",
+      "brass",
+      "teal",
+      "iron",
+      "cast",
+      "bronze",
+      "hammer",
+      "cold",
+      "oak",
+      "archive",
+      "tan",
+      "ivory",
+      "kraft",
+      "paper",
+      "creamPaper",
+      "stove",
+      "lamp"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.411,
+        -0.62569,
+        0.4375
+      ],
+      [
+        1.411,
+        0.02129,
+        3.0005
+      ]
+    ],
+    "volume": 0.4778394372
+  },
+  "Lastwerk26": {
+    "vertices": 4776,
+    "triangles": 9220,
+    "materials": [
+      "iron",
+      "rubber2",
+      "hammer",
+      "cast",
+      "black",
+      "zinc",
+      "steel",
+      "gap",
+      "brass",
+      "bronze",
+      "ivory",
+      "ink",
+      "ox",
+      "graphite",
+      "cold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.347,
+        -0.307,
+        -0.458
+      ],
+      [
+        0.347,
+        -0.0,
+        0.458
+      ]
+    ],
+    "volume": 0.167956696
+  },
+  "Lastzeiger26": {
+    "vertices": 128,
+    "triangles": 248,
+    "materials": [
+      "ox",
+      "iron"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.01395,
+        -0.0041,
+        -0.03595
+      ],
+      [
+        0.01395,
+        0.0041,
+        0.124
+      ]
+    ],
+    "volume": 1.02208e-05
+  },
+  "Abzughebel26": {
+    "vertices": 648,
+    "triangles": 1264,
+    "materials": [
+      "steel",
+      "bronze",
+      "brass",
+      "ox",
+      "black"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.1295,
+        -0.16361,
+        -0.03161
+      ],
+      [
+        0.1295,
+        0.003,
+        0.03161
+      ]
+    ],
+    "volume": 0.0011777842
+  },
+  "Markenrahmen26": {
+    "vertices": 2640,
+    "triangles": 5016,
+    "materials": [
+      "iron",
+      "cast",
+      "hammer",
+      "blackwood",
+      "black",
+      "ivory",
+      "brass",
+      "gap",
+      "bronze",
+      "steel",
+      "cold",
+      "zinc",
+      "teal"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.431,
+        -0.27538,
+        -0.394
+      ],
+      [
+        0.431,
+        -0.0,
+        0.394
+      ]
+    ],
+    "volume": 0.1158485441
+  },
+  "Transportmarke26": {
+    "vertices": 1992,
+    "triangles": 3924,
+    "materials": [
+      "bronze",
+      "ox",
+      "brass",
+      "gap",
+      "milk",
+      "ivory",
+      "teal"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.0715,
+        -0.02963,
+        -0.1555
+      ],
+      [
+        0.0715,
+        0.02963,
+        0.1555
+      ]
+    ],
+    "volume": 0.0018076208
+  },
+  "Krankenblatt26": {
+    "vertices": 1400,
+    "triangles": 2652,
+    "materials": [
+      "dark",
+      "oak",
+      "steel",
+      "gap",
+      "kraft",
+      "paper",
+      "creamPaper",
+      "stamp",
+      "zinc",
+      "iron",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.3365,
+        -0.09432,
+        -0.4035
+      ],
+      [
+        0.3365,
+        -0.0,
+        0.4035
+      ]
+    ],
+    "volume": 0.0270671291
+  },
+  "Krankentrage26": {
+    "vertices": 10226,
+    "triangles": 20240,
+    "materials": [
+      "oak",
+      "dark",
+      "brass",
+      "iron",
+      "cast",
+      "black",
+      "bronze",
+      "sail",
+      "twine",
+      "duck",
+      "brown"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.31168,
+        -1.105,
+        -0.20992
+      ],
+      [
+        0.31168,
+        1.105,
+        0.04465
+      ]
+    ],
+    "volume": 0.0255083023
+  },
+  "Arznei26": {
+    "vertices": 824,
+    "triangles": 1640,
+    "materials": [
+      "umberglass",
+      "oak",
+      "paper",
+      "stamp"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.04312,
+        -0.04312,
+        0.0
+      ],
+      [
+        0.04312,
+        0.04312,
+        0.2015
+      ]
+    ],
+    "volume": 0.0008342857
+  },
+  "Deckenrolle26": {
+    "vertices": 2430,
+    "triangles": 4840,
+    "materials": [
+      "fieldgrey",
+      "cloth",
+      "brown",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.2393,
+        -0.128,
+        -0.007
+      ],
+      [
+        0.23928,
+        0.128,
+        0.249
+      ]
+    ],
+    "volume": 0.0219868996
+  },
+  "Verbanddose26": {
+    "vertices": 748,
+    "triangles": 1460,
+    "materials": [
+      "bone",
+      "teal",
+      "ivory",
+      "black",
+      "brass",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.12,
+        -0.1307,
+        0.0
+      ],
+      [
+        0.12,
+        0.12,
+        0.20696
+      ]
+    ],
+    "volume": 0.0072064859
+  }
+}

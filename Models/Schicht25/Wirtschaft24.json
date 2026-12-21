@@ -1,0 +1,325 @@
+{
+  "Waschrinne24": {
+    "vertices": 9640,
+    "triangles": 18456,
+    "materials": [
+      "grey",
+      "patchy",
+      "tile",
+      "enamelBlue",
+      "deep",
+      "black",
+      "cold",
+      "steel",
+      "dull",
+      "iron",
+      "copper",
+      "bronze",
+      "brass",
+      "ceramic",
+      "gap",
+      "enamel",
+      "milk"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.46579,
+        -0.7285,
+        0.36448
+      ],
+      [
+        1.46579,
+        -0.0,
+        3.0
+      ]
+    ],
+    "volume": 0.3200056297
+  },
+  "Waschrost24": {
+    "vertices": 1328,
+    "triangles": 2488,
+    "materials": [
+      "dark",
+      "end",
+      "steel",
+      "gap",
+      "oak",
+      "walnut"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.105,
+        -0.3295,
+        0.0
+      ],
+      [
+        1.105,
+        0.3295,
+        0.0667
+      ]
+    ],
+    "volume": 0.0400846317
+  },
+  "Mangel24": {
+    "vertices": 2712,
+    "triangles": 5248,
+    "materials": [
+      "deep",
+      "iron",
+      "green",
+      "greenGrey",
+      "black",
+      "cold",
+      "dark",
+      "brass",
+      "walnut",
+      "oak",
+      "pine",
+      "steel",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.6935,
+        -0.5495,
+        0.0005
+      ],
+      [
+        0.6935,
+        0.3335,
+        1.56986
+      ]
+    ],
+    "volume": 0.1513217349
+  },
+  "Walze24": {
+    "vertices": 456,
+    "triangles": 892,
+    "materials": [
+      "pine",
+      "iron",
+      "cold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.6335,
+        -0.10089,
+        -0.10089
+      ],
+      [
+        0.6335,
+        0.10089,
+        0.10089
+      ]
+    ],
+    "volume": 0.035325045
+  },
+  "Mangelkurbel24": {
+    "vertices": 836,
+    "triangles": 1632,
+    "materials": [
+      "iron",
+      "steel",
+      "deep",
+      "brass",
+      "walnut"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.0105,
+        -0.247,
+        -0.23786
+      ],
+      [
+        0.199,
+        0.23786,
+        0.23786
+      ]
+    ],
+    "volume": 0.0032213498
+  },
+  "Mangeltuch24": {
+    "vertices": 2720,
+    "triangles": 5424,
+    "materials": [
+      "gauze",
+      "tape"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.31962,
+        -0.72081,
+        0.86626
+      ],
+      [
+        0.31959,
+        0.06806,
+        1.10388
+      ]
+    ],
+    "volume": 0.0017681766
+  },
+  "Waeschekorb24": {
+    "vertices": 10392,
+    "triangles": 20640,
+    "materials": [
+      "wicker",
+      "straw",
+      "walnut"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.38245,
+        -0.2509,
+        0.002
+      ],
+      [
+        0.3827,
+        0.25073,
+        0.4567
+      ]
+    ],
+    "volume": 0.0172429445
+  },
+  "Trockenleine24": {
+    "vertices": 8632,
+    "triangles": 17092,
+    "materials": [
+      "iron",
+      "cold",
+      "black",
+      "linen",
+      "canvas",
+      "old",
+      "pine",
+      "gauze",
+      "tape",
+      "thread"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.426,
+        -0.6525,
+        -1.34755
+      ],
+      [
+        1.426,
+        -0.0,
+        0.1
+      ]
+    ],
+    "volume": 0.0069638046
+  },
+  "Schusterpalme24": {
+    "vertices": 4608,
+    "triangles": 9056,
+    "materials": [
+      "clay",
+      "mulch",
+      "salt",
+      "leaf",
+      "dead",
+      "tip"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.23474,
+        -0.30119,
+        0.0
+      ],
+      [
+        0.21476,
+        0.28045,
+        0.41541
+      ]
+    ],
+    "volume": 0.002211737
+  },
+  "Leinenregal24": {
+    "vertices": 4280,
+    "triangles": 8180,
+    "materials": [
+      "walnut",
+      "iron",
+      "black",
+      "cold",
+      "pine",
+      "oak",
+      "bronze",
+      "paper",
+      "steel",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.9745,
+        -0.28801,
+        0.0
+      ],
+      [
+        0.9745,
+        0.29274,
+        2.0425
+      ]
+    ],
+    "volume": 0.271449952
+  },
+  "Leinenpaket24": {
+    "vertices": 1464,
+    "triangles": 2844,
+    "materials": [
+      "linen",
+      "old",
+      "thread",
+      "canvas",
+      "tape",
+      "kraft"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.265,
+        -0.223,
+        -0.0015
+      ],
+      [
+        0.2794,
+        0.217,
+        0.1675
+      ]
+    ],
+    "volume": 0.0343749202
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "Rueckleitung25": {
+    "vertices": 5376,
+    "triangles": 10424,
+    "materials": [
+      "rotlack",
+      "iron",
+      "gehaeuse",
+      "black",
+      "zinn",
+      "cream"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.946,
+        -0.128,
+        -0.128
+      ],
+      [
+        0.001,
+        0.128,
+        0.245
+      ]
+    ],
+    "volume": 0.0230064724
+  }
+}

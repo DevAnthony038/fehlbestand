@@ -1,0 +1,201 @@
+{
+  "Fahrkorb25": {
+    "vertices": 24552,
+    "triangles": 46440,
+    "materials": [
+      "iron",
+      "kohle",
+      "sitz",
+      "gruss",
+      "brett",
+      "buchen",
+      "cold",
+      "steel",
+      "black",
+      "tafelgruen",
+      "brass",
+      "staubgruen",
+      "gap",
+      "walnut",
+      "bronze",
+      "creme"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.93,
+        -1.19,
+        -0.1285
+      ],
+      [
+        0.93,
+        1.19,
+        2.425
+      ]
+    ],
+    "volume": 2.3151750647
+  },
+  "Fahrschalter25": {
+    "vertices": 3256,
+    "triangles": 6408,
+    "materials": [
+      "iron",
+      "tafelgruen",
+      "kohle",
+      "steel",
+      "gap",
+      "bronze",
+      "milk",
+      "brass",
+      "red",
+      "cold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.1335,
+        -0.149,
+        -0.8685
+      ],
+      [
+        0.05184,
+        0.149,
+        0.8685
+      ]
+    ],
+    "volume": 0.0228635031
+  },
+  "Fahrtaste25": {
+    "vertices": 544,
+    "triangles": 1080,
+    "materials": [
+      "graphite",
+      "ceramic",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.035,
+        -0.0528,
+        -0.0528
+      ],
+      [
+        0.024,
+        0.0528,
+        0.0528
+      ]
+    ],
+    "volume": 0.000578948
+  },
+  "Scherengitter25": {
+    "vertices": 344,
+    "triangles": 660,
+    "materials": [
+      "iron",
+      "cold",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.01739,
+        -0.0355,
+        -0.001
+      ],
+      [
+        0.01739,
+        0.0355,
+        2.183
+      ]
+    ],
+    "volume": 0.001725783
+  },
+  "Griffkante25": {
+    "vertices": 1056,
+    "triangles": 2088,
+    "materials": [
+      "staubgruen",
+      "kohle",
+      "bronze",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.036,
+        -0.09795,
+        0.0035
+      ],
+      [
+        0.036,
+        0.09795,
+        2.2165
+      ]
+    ],
+    "volume": 0.0117694476
+  },
+  "Scherenband25": {
+    "vertices": 3840,
+    "triangles": 7392,
+    "materials": [
+      "gruss",
+      "cold",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.72241,
+        -0.0305,
+        0.21405
+      ],
+      [
+        0.72241,
+        0.0305,
+        1.93495
+      ]
+    ],
+    "volume": 0.0052575083
+  },
+  "Schachtfassung25": {
+    "vertices": 3144,
+    "triangles": 5992,
+    "materials": [
+      "tafelgruen",
+      "iron",
+      "black",
+      "cold",
+      "steel",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.1045,
+        -0.1565,
+        -0.0255
+      ],
+      [
+        1.1045,
+        0.108,
+        2.596
+      ]
+    ],
+    "volume": 0.3530559714
+  }
+}

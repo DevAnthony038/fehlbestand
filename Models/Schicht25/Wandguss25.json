@@ -1,0 +1,29 @@
+{
+  "Amtsguss25": {
+    "vertices": 26266,
+    "triangles": 51848,
+    "materials": [
+      "guss",
+      "zinn",
+      "sicke",
+      "abrieb",
+      "grund"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.08425,
+        0.00143,
+        -0.53496
+      ],
+      [
+        1.08425,
+        0.10889,
+        0.53275
+      ]
+    ],
+    "volume": 0.0641015465
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "Buchblock26": {
+    "vertices": 4134,
+    "triangles": 7932,
+    "materials": [
+      "leder",
+      "kraft",
+      "paper",
+      "creamPaper",
+      "aufzug",
+      "bogen",
+      "rille",
+      "faden",
+      "tape",
+      "leinen",
+      "raster",
+      "karmin",
+      "zunge"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.02474,
+        -0.163,
+        -0.00054
+      ],
+      [
+        0.2295,
+        0.205,
+        0.04694
+      ]
+    ],
+    "volume": 0.0042013955
+  },
+  "Dienstdecke26": {
+    "vertices": 2088,
+    "triangles": 3876,
+    "materials": [
+      "leder",
+      "tuch",
+      "rille",
+      "faden",
+      "brass",
+      "gap",
+      "buchgold",
+      "bronze",
+      "aufzug",
+      "karmin",
+      "kraft",
+      "leinen"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.0075,
+        -0.163,
+        -0.00495
+      ],
+      [
+        0.23,
+        0.163,
+        0.0054
+      ]
+    ],
+    "volume": 0.0006882679
+  },
+  "Registerdecke26": {
+    "vertices": 2088,
+    "triangles": 3876,
+    "materials": [
+      "leder",
+      "kattun",
+      "rille",
+      "faden",
+      "brass",
+      "gap",
+      "buchgold",
+      "bronze",
+      "aufzug",
+      "karmin",
+      "kraft",
+      "tuch",
+      "leinen"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.0075,
+        -0.163,
+        -0.00495
+      ],
+      [
+        0.23,
+        0.163,
+        0.0054
+      ]
+    ],
+    "volume": 0.0006882679
+  },
+  "Umschlagblatt26": {
+    "vertices": 6794,
+    "triangles": 13496,
+    "materials": [
+      "bogen",
+      "raster",
+      "karmin",
+      "zunge",
+      "leinen"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        0.003,
+        -0.158,
+        -0.00103
+      ],
+      [
+        0.234,
+        0.15807,
+        0.0024
+      ]
+    ],
+    "volume": 4.9436e-05
+  }
+}

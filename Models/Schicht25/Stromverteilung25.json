@@ -1,0 +1,224 @@
+{
+  "Kraftfeld25": {
+    "vertices": 9416,
+    "triangles": 18260,
+    "materials": [
+      "iron",
+      "gap",
+      "rippe",
+      "black",
+      "cold",
+      "bruen",
+      "bronze",
+      "staub",
+      "tafel",
+      "cream",
+      "brass",
+      "graphite",
+      "ton",
+      "red",
+      "steel",
+      "oxid",
+      "milk",
+      "blech"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.425,
+        -1.07161,
+        0.0
+      ],
+      [
+        0.425,
+        0.002,
+        2.998
+      ]
+    ],
+    "volume": 1.744983362
+  },
+  "Messwerk25": {
+    "vertices": 2120,
+    "triangles": 4108,
+    "materials": [
+      "graphite",
+      "black",
+      "bronze",
+      "creamPaper",
+      "ink",
+      "stamp",
+      "brass",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.144,
+        -0.1185,
+        -0.134
+      ],
+      [
+        0.144,
+        0.0005,
+        0.134
+      ]
+    ],
+    "volume": 0.0082191813
+  },
+  "Messzeiger25": {
+    "vertices": 112,
+    "triangles": 216,
+    "materials": [
+      "red",
+      "black"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.00894,
+        -0.0065,
+        -0.0115
+      ],
+      [
+        0.00894,
+        0.0025,
+        0.1395
+      ]
+    ],
+    "volume": 3.4545e-06
+  },
+  "Verteilerfront25": {
+    "vertices": 5216,
+    "triangles": 9916,
+    "materials": [
+      "iron",
+      "schiefer",
+      "rippe",
+      "blech",
+      "black",
+      "zink",
+      "bruen",
+      "staub",
+      "mantel",
+      "tafel",
+      "brass",
+      "gap",
+      "cream",
+      "enamel"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.13238,
+        -0.8115,
+        -1.214
+      ],
+      [
+        0.11601,
+        0.8115,
+        1.214
+      ]
+    ],
+    "volume": 0.8317074951
+  },
+  "Sicherungsfach25": {
+    "vertices": 13432,
+    "triangles": 26104,
+    "materials": [
+      "dark",
+      "walnut",
+      "oak",
+      "bronze",
+      "gap",
+      "cold",
+      "iron",
+      "pine",
+      "graphite",
+      "ton",
+      "copper",
+      "kraft",
+      "tape",
+      "paper",
+      "ink",
+      "creamPaper",
+      "oxid"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.603,
+        -0.353,
+        -0.7605
+      ],
+      [
+        0.603,
+        0.015,
+        0.5455
+      ]
+    ],
+    "volume": 0.2955739322
+  },
+  "Messleitung25": {
+    "vertices": 3549,
+    "triangles": 7038,
+    "materials": [
+      "oak",
+      "black",
+      "cold",
+      "brass",
+      "mantel",
+      "samt",
+      "braun"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.3875,
+        -0.305,
+        -1.2265
+      ],
+      [
+        0.3875,
+        -0.0,
+        0.064
+      ]
+    ],
+    "volume": 0.012561977
+  },
+  "Gummimatte25": {
+    "vertices": 2632,
+    "triangles": 5076,
+    "materials": [
+      "mantel",
+      "samt"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.69,
+        -0.645,
+        0.0
+      ],
+      [
+        1.69,
+        0.645,
+        0.0185
+      ]
+    ],
+    "volume": 0.0709142676
+  }
+}

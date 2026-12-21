@@ -1,0 +1,217 @@
+{
+  "Griff25": {
+    "vertices": 14094,
+    "triangles": 26572,
+    "materials": [
+      "glove",
+      "buff",
+      "thread",
+      "pad",
+      "welt",
+      "patina",
+      "bronze",
+      "edge",
+      "rib",
+      "knit",
+      "wool"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.04589,
+        -0.05288,
+        -0.36366
+      ],
+      [
+        0.13458,
+        0.44871,
+        0.05311
+      ]
+    ],
+    "volume": 0.0060027572
+  },
+  "Aermel25L": {
+    "vertices": 643,
+    "triangles": 1278,
+    "materials": [
+      "coat",
+      "rib"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.08116,
+        -0.0869,
+        -0.3614
+      ],
+      [
+        0.07981,
+        0.0843,
+        0.0654
+      ]
+    ],
+    "volume": 0.0064156329
+  },
+  "Manschette25L": {
+    "vertices": 1840,
+    "triangles": 3572,
+    "materials": [
+      "coat",
+      "rib",
+      "cord"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.07136,
+        -0.075,
+        -0.261
+      ],
+      [
+        0.06928,
+        0.07091,
+        0.05739
+      ]
+    ],
+    "volume": 0.0037663195
+  },
+  "Ruhehand25L": {
+    "vertices": 5576,
+    "triangles": 10456,
+    "materials": [
+      "glove",
+      "welt",
+      "thread",
+      "buff",
+      "patina",
+      "staple",
+      "pad"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.04496,
+        -0.07719,
+        -0.14584
+      ],
+      [
+        0.0549,
+        0.05185,
+        0.051
+      ]
+    ],
+    "volume": 0.0007716597
+  },
+  "Aermel25R": {
+    "vertices": 643,
+    "triangles": 1278,
+    "materials": [
+      "coat",
+      "rib"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.08116,
+        -0.0869,
+        -0.3614
+      ],
+      [
+        0.07981,
+        0.0843,
+        0.0654
+      ]
+    ],
+    "volume": 0.0064156327
+  },
+  "Manschette25R": {
+    "vertices": 1840,
+    "triangles": 3572,
+    "materials": [
+      "coat",
+      "rib",
+      "cord"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.07136,
+        -0.075,
+        -0.261
+      ],
+      [
+        0.06928,
+        0.07091,
+        0.05739
+      ]
+    ],
+    "volume": 0.0037663195
+  },
+  "Ruhehand25R": {
+    "vertices": 5586,
+    "triangles": 10472,
+    "materials": [
+      "glove",
+      "welt",
+      "thread",
+      "buff",
+      "patina",
+      "staple",
+      "pad"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.05481,
+        -0.07714,
+        -0.14599
+      ],
+      [
+        0.04496,
+        0.05185,
+        0.051
+      ]
+    ],
+    "volume": 0.0007716557
+  },
+  "Brusttaschen25": {
+    "vertices": 1836,
+    "triangles": 3616,
+    "materials": [
+      "coat",
+      "rib",
+      "cord",
+      "staple"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.15299,
+        -0.14355,
+        0.227
+      ],
+      [
+        0.153,
+        -0.05878,
+        0.38186
+      ]
+    ],
+    "volume": 0.0003964732
+  }
+}

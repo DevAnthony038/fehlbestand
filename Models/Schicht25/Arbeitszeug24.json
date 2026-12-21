@@ -1,0 +1,107 @@
+{
+  "Arbeitshose24": {
+    "vertices": 2502,
+    "triangles": 4980,
+    "materials": [
+      "coarse",
+      "fadedKhaki",
+      "rib"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.09893,
+        -0.11285,
+        -0.4488
+      ],
+      [
+        0.10052,
+        0.11104,
+        0.049
+      ]
+    ],
+    "volume": 0.0123688919
+  },
+  "Hosenbein24": {
+    "vertices": 748,
+    "triangles": 1488,
+    "materials": [
+      "coarse",
+      "rib"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.08468,
+        -0.08724,
+        -0.356
+      ],
+      [
+        0.07864,
+        0.09378,
+        0.05199
+      ]
+    ],
+    "volume": 0.0070764689
+  },
+  "Schnuerschuh24": {
+    "vertices": 2688,
+    "triangles": 5300,
+    "materials": [
+      "heel",
+      "welt",
+      "leatherToe",
+      "stitch",
+      "boot",
+      "bronze",
+      "cord"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.07235,
+        -0.205,
+        -0.106
+      ],
+      [
+        0.07235,
+        0.097,
+        0.103
+      ]
+    ],
+    "volume": 0.0043922665
+  },
+  "Arbeitsrock24": {
+    "vertices": 1251,
+    "triangles": 2450,
+    "materials": [
+      "coat",
+      "boot",
+      "buckle",
+      "welt",
+      "rib"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.20816,
+        -0.1439,
+        -0.08198
+      ],
+      [
+        0.20816,
+        0.13603,
+        0.47093
+      ]
+    ],
+    "volume": 0.0419132062
+  }
+}

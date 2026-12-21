@@ -1,0 +1,137 @@
+{
+  "Schliessband260": {
+    "vertices": 6780,
+    "triangles": 13104,
+    "materials": [
+      "papier",
+      "kraft",
+      "paper",
+      "creamPaper",
+      "grau",
+      "kalb",
+      "hals",
+      "goldleaf",
+      "faden",
+      "ochre",
+      "patina",
+      "bronze",
+      "brass",
+      "gap",
+      "ebony"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.05248,
+        -0.03956,
+        0.01899
+      ],
+      [
+        0.05247,
+        0.1895,
+        0.28101
+      ]
+    ],
+    "volume": 0.0062654689
+  },
+  "Schliessband261": {
+    "vertices": 6780,
+    "triangles": 13104,
+    "materials": [
+      "papier",
+      "kraft",
+      "paper",
+      "creamPaper",
+      "leinen",
+      "hals",
+      "goldleaf",
+      "faden",
+      "ochre",
+      "patina",
+      "bronze",
+      "brass",
+      "gap",
+      "ebony"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.05248,
+        -0.03956,
+        0.01899
+      ],
+      [
+        0.05247,
+        0.1895,
+        0.28101
+      ]
+    ],
+    "volume": 0.0062651733
+  },
+  "Schliessband262": {
+    "vertices": 6780,
+    "triangles": 13104,
+    "materials": [
+      "papier",
+      "kraft",
+      "paper",
+      "creamPaper",
+      "malz",
+      "haut",
+      "hals",
+      "goldleaf",
+      "faden",
+      "ochre",
+      "patina",
+      "bronze",
+      "brass",
+      "gap",
+      "ebony"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.05248,
+        -0.03956,
+        0.01899
+      ],
+      [
+        0.05247,
+        0.1895,
+        0.28101
+      ]
+    ],
+    "volume": 0.0062669842
+  },
+  "Buchring26": {
+    "vertices": 544,
+    "triangles": 1076,
+    "materials": [
+      "bronze",
+      "patina",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.02229,
+        -0.00701,
+        -0.05912
+      ],
+      [
+        0.02232,
+        0.00701,
+        0.00701
+      ]
+    ],
+    "volume": 8.3365e-06
+  }
+}

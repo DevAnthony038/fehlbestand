@@ -1,0 +1,235 @@
+{
+  "Annahme24": {
+    "vertices": 6520,
+    "triangles": 12548,
+    "materials": [
+      "dark",
+      "walnut",
+      "oak",
+      "cherry",
+      "baize",
+      "bronze",
+      "gap",
+      "brass",
+      "enamel"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.012,
+        -0.418,
+        0.0
+      ],
+      [
+        1.012,
+        0.418,
+        0.84055
+      ]
+    ],
+    "volume": 0.4316684337
+  },
+  "Fernruf24": {
+    "vertices": 4252,
+    "triangles": 8332,
+    "materials": [
+      "rubber",
+      "resin",
+      "graphite",
+      "ceramic",
+      "bronze",
+      "paper",
+      "brass",
+      "cold",
+      "gap",
+      "steel"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.1065,
+        -0.24393,
+        0.0
+      ],
+      [
+        0.15667,
+        0.1225,
+        0.17027
+      ]
+    ],
+    "volume": 0.005739159
+  },
+  "Hoerer24": {
+    "vertices": 1732,
+    "triangles": 3384,
+    "materials": [
+      "resin",
+      "black",
+      "gap",
+      "graphite"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.17939,
+        -0.10959,
+        -0.00056
+      ],
+      [
+        0.15527,
+        0.05057,
+        0.19698
+      ]
+    ],
+    "volume": 0.0006945801
+  },
+  "Hutleiste24": {
+    "vertices": 2580,
+    "triangles": 4900,
+    "materials": [
+      "walnut",
+      "oak",
+      "black",
+      "cold",
+      "iron",
+      "steel",
+      "gap",
+      "bronze",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.06,
+        -0.18091,
+        -0.0775
+      ],
+      [
+        1.06,
+        -0.0,
+        0.1545
+      ]
+    ],
+    "volume": 0.018867208
+  },
+  "Wollschal24": {
+    "vertices": 5072,
+    "triangles": 9980,
+    "materials": [
+      "mohair",
+      "thread"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.12072,
+        -0.21137,
+        -0.96565
+      ],
+      [
+        0.12948,
+        -0.08616,
+        0.13974
+      ]
+    ],
+    "volume": 0.0009687774
+  },
+  "Postfaecher24": {
+    "vertices": 5240,
+    "triangles": 10100,
+    "materials": [
+      "dark",
+      "walnut",
+      "oak",
+      "bronze",
+      "paper",
+      "kraft",
+      "creamPaper",
+      "file",
+      "iron",
+      "black",
+      "cold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.729,
+        -0.422,
+        -0.1485
+      ],
+      [
+        0.729,
+        -0.0,
+        1.022
+      ]
+    ],
+    "volume": 0.3152763603
+  },
+  "Taschenuhr24": {
+    "vertices": 3052,
+    "triangles": 6020,
+    "materials": [
+      "bronze",
+      "ceramic",
+      "polished",
+      "ink",
+      "navy",
+      "brass",
+      "creamPaper"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.028,
+        -0.09201,
+        -0.00199
+      ],
+      [
+        0.10398,
+        0.028,
+        0.05524
+      ]
+    ],
+    "volume": 3.93215e-05
+  },
+  "Tintenfass24": {
+    "vertices": 626,
+    "triangles": 1224,
+    "materials": [
+      "iron",
+      "brass",
+      "oak",
+      "enamelBlue",
+      "ink"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.0845,
+        -0.0535,
+        0.0
+      ],
+      [
+        0.0845,
+        0.0535,
+        0.078
+      ]
+    ],
+    "volume": 0.0006997229
+  }
+}

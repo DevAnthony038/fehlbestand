@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Kalk
+  m_Shader: {fileID: 4800000, guid: c8a8ee67772b87f47887f27df3c803b5, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Cloth:
+        m_Texture: {fileID: 2800000, guid: c67b592f1f415ee4fbfc473af7cafd8e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Metal:
+        m_Texture: {fileID: 2800000, guid: 203cd69bdd008e240935185e200c87b4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetalR:
+        m_Texture: {fileID: 2800000, guid: f950c3bf65669264595e25569d21908b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Paint:
+        m_Texture: {fileID: 2800000, guid: 584e01c4e1c22044fbf412bc33d9476f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Plank:
+        m_Texture: {fileID: 2800000, guid: 287827a72c1f5ba44a68fd7477faf233, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Plaster:
+        m_Texture: {fileID: 2800000, guid: 4243ee7cdd5542d4390b5cb109669ce1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Wall:
+        m_Texture: {fileID: 2800000, guid: 9b56b12b214b17b4c933bc827b99c0a4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WallN:
+        m_Texture: {fileID: 2800000, guid: 79ffe1aae062ef54bab36c66f94f7dff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WallR:
+        m_Texture: {fileID: 2800000, guid: 72fc9e92cbfde14489dfe5961793928e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Wood:
+        m_Texture: {fileID: 2800000, guid: bde93c6784b0eb140a9fd77b3be632d0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _WoodR:
+        m_Texture: {fileID: 2800000, guid: 8a5519bc4220c8842b893ba135ffef2d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Hand: 0
+    - _Mode: 1
+    - _WearScale: 1
+    m_Colors:
+    - _Color: {r: 0.34901962, g: 0.40784314, b: 0.35686275, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

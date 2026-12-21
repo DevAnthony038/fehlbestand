@@ -1,0 +1,350 @@
+{
+  "Abgangsbuch23": {
+    "vertices": 1112,
+    "triangles": 2088,
+    "materials": [
+      "oxblood",
+      "paper",
+      "bronze",
+      "kraft",
+      "creamPaper",
+      "stamp",
+      "tape"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.02642,
+        -0.163,
+        -0.00042
+      ],
+      [
+        0.2305,
+        0.2024,
+        0.04842
+      ]
+    ],
+    "volume": 0.0040834301
+  },
+  "Abgangsdeckel23": {
+    "vertices": 496,
+    "triangles": 920,
+    "materials": [
+      "oxblood",
+      "wine",
+      "brass",
+      "bronze",
+      "gap",
+      "kraft",
+      "paper"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.004,
+        -0.1635,
+        -0.0039
+      ],
+      [
+        0.2305,
+        0.1635,
+        0.00462
+      ]
+    ],
+    "volume": 0.0005124541
+  },
+  "Abgangsblatt23": {
+    "vertices": 176,
+    "triangles": 312,
+    "materials": [
+      "creamPaper",
+      "kraft",
+      "stamp",
+      "tape"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        0.0,
+        -0.158,
+        -0.00062
+      ],
+      [
+        0.2335,
+        0.158,
+        0.00062
+      ]
+    ],
+    "volume": 5.95206e-05
+  },
+  "Schleusenrahmen23": {
+    "vertices": 2776,
+    "triangles": 5288,
+    "materials": [
+      "green",
+      "black",
+      "cold",
+      "iron",
+      "steel"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.465,
+        -0.143,
+        0.0
+      ],
+      [
+        1.465,
+        0.13957,
+        2.3905
+      ]
+    ],
+    "volume": 0.2688140349
+  },
+  "SchleuseA23": {
+    "vertices": 3584,
+    "triangles": 6876,
+    "materials": [
+      "slate",
+      "black",
+      "iron",
+      "cold",
+      "enamel",
+      "milk",
+      "steel",
+      "gap",
+      "bronze",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.665,
+        -0.057,
+        0.014
+      ],
+      [
+        0.665,
+        0.104,
+        2.234
+      ]
+    ],
+    "volume": 0.2711229091
+  },
+  "SchleuseB23": {
+    "vertices": 3848,
+    "triangles": 7400,
+    "materials": [
+      "field",
+      "black",
+      "iron",
+      "cold",
+      "enamel",
+      "milk",
+      "steel",
+      "gap",
+      "bronze",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.665,
+        -0.057,
+        0.014
+      ],
+      [
+        0.665,
+        0.104,
+        2.234
+      ]
+    ],
+    "volume": 0.2712979784
+  },
+  "Schleusengriff23": {
+    "vertices": 564,
+    "triangles": 1100,
+    "materials": [
+      "steel",
+      "cold",
+      "black",
+      "brass",
+      "iron",
+      "dark",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.2615,
+        -0.0015,
+        -0.04247
+      ],
+      [
+        0.04247,
+        0.16346,
+        0.04247
+      ]
+    ],
+    "volume": 0.0010753141
+  },
+  "Schaltertisch23": {
+    "vertices": 2368,
+    "triangles": 4560,
+    "materials": [
+      "walnut",
+      "dark",
+      "pine",
+      "iron",
+      "oak",
+      "green",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.208,
+        -0.8595,
+        0.003
+      ],
+      [
+        1.208,
+        -0.0005,
+        0.9037
+      ]
+    ],
+    "volume": 0.5617825489
+  },
+  "Schalterlade23": {
+    "vertices": 1200,
+    "triangles": 2296,
+    "materials": [
+      "walnut",
+      "dark",
+      "oak",
+      "pine",
+      "steel",
+      "gap",
+      "bronze",
+      "paper",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.346,
+        -0.65,
+        -0.165
+      ],
+      [
+        0.346,
+        0.10746,
+        0.165
+      ]
+    ],
+    "volume": 0.0301727806
+  },
+  "Schutzkorb23": {
+    "vertices": 1200,
+    "triangles": 2352,
+    "materials": [
+      "iron",
+      "green",
+      "lamp",
+      "black"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.16238,
+        -0.16238,
+        -0.322
+      ],
+      [
+        0.16238,
+        0.16238,
+        -0.003
+      ]
+    ],
+    "volume": 0.008174094
+  },
+  "Sammelbank23": {
+    "vertices": 1696,
+    "triangles": 3216,
+    "materials": [
+      "green",
+      "black",
+      "field",
+      "iron",
+      "oak",
+      "steel",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.1985,
+        -0.2415,
+        0.005
+      ],
+      [
+        1.1985,
+        0.2415,
+        0.966
+      ]
+    ],
+    "volume": 0.0833547353
+  },
+  "Pauskasten23": {
+    "vertices": 1864,
+    "triangles": 3616,
+    "materials": [
+      "dark",
+      "bronze",
+      "ceramic",
+      "lamp",
+      "steel",
+      "gap",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.67,
+        -0.398,
+        0.0025
+      ],
+      [
+        0.67,
+        0.4615,
+        0.207
+      ]
+    ],
+    "volume": 0.2003657099
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "Waschstaender24": {
+    "vertices": 7254,
+    "triangles": 14364,
+    "materials": [
+      "black",
+      "sage",
+      "cold",
+      "iron",
+      "enamelWhite",
+      "enamelBlue",
+      "glass",
+      "oldlinen",
+      "wineStripe"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.28352,
+        -0.28378,
+        0.0
+      ],
+      [
+        0.26039,
+        0.32738,
+        0.83644
+      ]
+    ],
+    "volume": 0.0074639165
+  },
+  "Wassereimer24": {
+    "vertices": 1357,
+    "triangles": 2686,
+    "materials": [
+      "faded",
+      "cold",
+      "black",
+      "iron",
+      "dark"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.14736,
+        -0.13881,
+        0.003
+      ],
+      [
+        0.14745,
+        0.14993,
+        0.27393
+      ]
+    ],
+    "volume": 0.0017073729
+  },
+  "Mullrollen24": {
+    "vertices": 4248,
+    "triangles": 8496,
+    "materials": [
+      "gauze",
+      "oldlinen",
+      "paper",
+      "stamp",
+      "linen"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.09687,
+        -0.074,
+        -0.00189
+      ],
+      [
+        0.09391,
+        0.0668,
+        0.17284
+      ]
+    ],
+    "volume": 0.0025401678
+  },
+  "Verbandrest24": {
+    "vertices": 1150,
+    "triangles": 2252,
+    "materials": [
+      "gauze",
+      "iodine"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.06952,
+        -0.12619,
+        0.001
+      ],
+      [
+        0.06944,
+        0.14213,
+        0.00897
+      ]
+    ],
+    "volume": 2.04978e-05
+  },
+  "Apotheke240": {
+    "vertices": 784,
+    "triangles": 1556,
+    "materials": [
+      "bottle",
+      "tan",
+      "paper",
+      "stamp",
+      "creamPaper"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.04378,
+        -0.0438,
+        0.0
+      ],
+      [
+        0.04371,
+        0.04405,
+        0.186
+      ]
+    ],
+    "volume": 0.0008021055
+  },
+  "Apotheke241": {
+    "vertices": 784,
+    "triangles": 1556,
+    "materials": [
+      "enamelWhite",
+      "navy",
+      "paper",
+      "creamPaper"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.03778,
+        -0.0378,
+        0.0
+      ],
+      [
+        0.03771,
+        0.03805,
+        0.144
+      ]
+    ],
+    "volume": 0.0004573692
+  },
+  "Apotheke242": {
+    "vertices": 784,
+    "triangles": 1556,
+    "materials": [
+      "darkglass",
+      "tan",
+      "paper",
+      "navy",
+      "creamPaper"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.04078,
+        -0.0408,
+        0.0
+      ],
+      [
+        0.04071,
+        0.04105,
+        0.204
+      ]
+    ],
+    "volume": 0.0007586022
+  },
+  "Arzneischrank24": {
+    "vertices": 1224,
+    "triangles": 2348,
+    "materials": [
+      "faded",
+      "black",
+      "cold",
+      "sage",
+      "greenGrey"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.626,
+        -0.2235,
+        -0.363
+      ],
+      [
+        0.626,
+        -0.0,
+        0.363
+      ]
+    ],
+    "volume": 0.0573114673
+  },
+  "Visitenwagen24": {
+    "vertices": 2328,
+    "triangles": 4500,
+    "materials": [
+      "greenGrey",
+      "iron",
+      "rubber",
+      "cold",
+      "sage",
+      "enamelWhite",
+      "faded",
+      "enamelBlue"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.367,
+        -0.2465,
+        0.0005
+      ],
+      [
+        0.367,
+        0.2465,
+        0.96864
+      ]
+    ],
+    "volume": 0.0287593006
+  },
+  "Bettdecke240": {
+    "vertices": 6198,
+    "triangles": 12360,
+    "materials": [
+      "sand",
+      "oldlinen",
+      "grey"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.45931,
+        -0.46512,
+        0.50091
+      ],
+      [
+        0.91867,
+        0.4709,
+        0.73804
+      ]
+    ],
+    "volume": 0.0202961213
+  },
+  "Bettdecke241": {
+    "vertices": 6198,
+    "triangles": 12360,
+    "materials": [
+      "bluegrey",
+      "thread",
+      "tape",
+      "cloth"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.30231,
+        -0.46512,
+        0.50003
+      ],
+      [
+        0.91867,
+        0.4709,
+        0.7349
+      ]
+    ],
+    "volume": 0.0180242834
+  },
+  "Sichtschutz24": {
+    "vertices": 9670,
+    "triangles": 19292,
+    "materials": [
+      "cold",
+      "greenGrey",
+      "iron",
+      "sage",
+      "brass",
+      "oldlinen",
+      "tape",
+      "grey"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.7115,
+        -0.08049,
+        -2.027
+      ],
+      [
+        0.7115,
+        0.12305,
+        0.42
+      ]
+    ],
+    "volume": 0.0109556509
+  }
+}

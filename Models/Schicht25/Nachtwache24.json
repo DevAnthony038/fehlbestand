@@ -1,0 +1,339 @@
+{
+  "Dienstrock24": {
+    "vertices": 17822,
+    "triangles": 35220,
+    "materials": [
+      "serge",
+      "lapel",
+      "seam",
+      "sewn",
+      "flannel",
+      "clothTie",
+      "starched",
+      "under",
+      "buck",
+      "wax",
+      "welt",
+      "hide",
+      "oxideBrass",
+      "saddle",
+      "shine",
+      "paper",
+      "oxblood"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.21838,
+        -0.28315,
+        0.73062
+      ],
+      [
+        0.28553,
+        0.18008,
+        1.542
+      ]
+    ],
+    "volume": 0.0634702972
+  },
+  "Schirm24": {
+    "vertices": 9252,
+    "triangles": 18380,
+    "materials": [
+      "beard",
+      "skin",
+      "tip",
+      "hair",
+      "brow",
+      "shade",
+      "orbit",
+      "lips",
+      "band",
+      "felt",
+      "sewn",
+      "wax",
+      "shine",
+      "welt",
+      "hide",
+      "oxideBrass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.12623,
+        -0.14491,
+        -0.063
+      ],
+      [
+        0.12621,
+        0.17897,
+        0.26343
+      ]
+    ],
+    "volume": 0.0120679369
+  },
+  "Bein24L": {
+    "vertices": 1202,
+    "triangles": 2396,
+    "materials": [
+      "trouser",
+      "pantFold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.11053,
+        -0.12053,
+        -0.46311
+      ],
+      [
+        0.10286,
+        0.10863,
+        0.04401
+      ]
+    ],
+    "volume": 0.0134447669
+  },
+  "Schaft24L": {
+    "vertices": 1762,
+    "triangles": 3508,
+    "materials": [
+      "trouser",
+      "wax",
+      "hide",
+      "shine"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.08573,
+        -0.10425,
+        -0.3923
+      ],
+      [
+        0.09056,
+        0.08303,
+        0.05997
+      ]
+    ],
+    "volume": 0.0078161329
+  },
+  "Stiefel24L": {
+    "vertices": 1220,
+    "triangles": 2408,
+    "materials": [
+      "rubber",
+      "welt",
+      "wax",
+      "shine",
+      "hide"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.07382,
+        -0.096,
+        -0.113
+      ],
+      [
+        0.07329,
+        0.202,
+        0.057
+      ]
+    ],
+    "volume": 0.003665023
+  },
+  "Oberarm24L": {
+    "vertices": 1316,
+    "triangles": 2620,
+    "materials": [
+      "serge",
+      "seam"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.09312,
+        -0.10197,
+        -0.34664
+      ],
+      [
+        0.07866,
+        0.09466,
+        0.049
+      ]
+    ],
+    "volume": 0.0060243392
+  },
+  "Unterarm24L": {
+    "vertices": 3600,
+    "triangles": 7116,
+    "materials": [
+      "serge",
+      "lapel",
+      "sewn",
+      "buck",
+      "glove",
+      "mitt",
+      "knuckle"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.06447,
+        -0.07177,
+        -0.43572
+      ],
+      [
+        0.06447,
+        0.07177,
+        0.04421
+      ]
+    ],
+    "volume": 0.0042928176
+  },
+  "Bein24R": {
+    "vertices": 1202,
+    "triangles": 2396,
+    "materials": [
+      "trouser",
+      "pantFold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.10232,
+        -0.12053,
+        -0.46311
+      ],
+      [
+        0.11053,
+        0.10863,
+        0.04401
+      ]
+    ],
+    "volume": 0.0134448286
+  },
+  "Schaft24R": {
+    "vertices": 1762,
+    "triangles": 3508,
+    "materials": [
+      "trouser",
+      "wax",
+      "hide",
+      "shine"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.08573,
+        -0.10425,
+        -0.3923
+      ],
+      [
+        0.09056,
+        0.08303,
+        0.05997
+      ]
+    ],
+    "volume": 0.0078161329
+  },
+  "Stiefel24R": {
+    "vertices": 1220,
+    "triangles": 2408,
+    "materials": [
+      "rubber",
+      "welt",
+      "wax",
+      "shine",
+      "hide"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.07329,
+        -0.096,
+        -0.113
+      ],
+      [
+        0.07382,
+        0.202,
+        0.057
+      ]
+    ],
+    "volume": 0.0036643812
+  },
+  "Oberarm24R": {
+    "vertices": 1316,
+    "triangles": 2620,
+    "materials": [
+      "serge",
+      "seam"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.07866,
+        -0.10197,
+        -0.34664
+      ],
+      [
+        0.0914,
+        0.09466,
+        0.049
+      ]
+    ],
+    "volume": 0.0060241328
+  },
+  "Unterarm24R": {
+    "vertices": 3600,
+    "triangles": 7116,
+    "materials": [
+      "serge",
+      "lapel",
+      "sewn",
+      "buck",
+      "glove",
+      "mitt",
+      "knuckle"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.06447,
+        -0.07177,
+        -0.43547
+      ],
+      [
+        0.06447,
+        0.07177,
+        0.04421
+      ]
+    ],
+    "volume": 0.0042858943
+  }
+}

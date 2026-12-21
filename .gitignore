@@ -1,0 +1,22 @@
+# Unity-generated files, machine settings, builds and saves
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Rr]ecordings/
+/.vs/
+/.vscode/
+/.idea/
+*.csproj
+*.sln
+*.unitypackage
+*.blend1
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pem
+*.pfx

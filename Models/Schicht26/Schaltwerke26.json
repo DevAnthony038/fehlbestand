@@ -1,0 +1,348 @@
+{
+  "Kraftfeld26": {
+    "vertices": 9144,
+    "triangles": 17732,
+    "materials": [
+      "iron",
+      "gap",
+      "rippe",
+      "black",
+      "cold",
+      "bruen",
+      "bronze",
+      "staub",
+      "tafel",
+      "cream",
+      "brass",
+      "graphite",
+      "ton",
+      "red",
+      "steel",
+      "milk",
+      "blech"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.425,
+        -0.9895,
+        0.0
+      ],
+      [
+        0.425,
+        0.002,
+        2.998
+      ]
+    ],
+    "volume": 1.743911245
+  },
+  "Trenner26": {
+    "vertices": 624,
+    "triangles": 1200,
+    "materials": [
+      "brass",
+      "bronze",
+      "steel",
+      "gap",
+      "oxid",
+      "braun"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.1135,
+        -0.162,
+        -0.187
+      ],
+      [
+        0.1135,
+        0.01154,
+        0.022
+      ]
+    ],
+    "volume": 0.0012093471
+  },
+  "Waschrinne26": {
+    "vertices": 9064,
+    "triangles": 17340,
+    "materials": [
+      "grey",
+      "patchy",
+      "tile",
+      "enamelBlue",
+      "deep",
+      "black",
+      "cold",
+      "steel",
+      "dull",
+      "iron",
+      "copper",
+      "bronze",
+      "brass",
+      "gap",
+      "enamel",
+      "milk",
+      "ceramic"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.46579,
+        -0.7285,
+        0.36448
+      ],
+      [
+        1.46579,
+        -0.0,
+        3.0
+      ]
+    ],
+    "volume": 0.3196606082
+  },
+  "Hahn26": {
+    "vertices": 312,
+    "triangles": 600,
+    "materials": [
+      "ceramic",
+      "bronze",
+      "steel",
+      "gap",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.0855,
+        -0.02092,
+        -0.0265
+      ],
+      [
+        0.0855,
+        0.02092,
+        0.02406
+      ]
+    ],
+    "volume": 0.0001788959
+  },
+  "Strahl26": {
+    "vertices": 212,
+    "triangles": 392,
+    "materials": [
+      "fluss"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.03815,
+        -0.04109,
+        -0.386
+      ],
+      [
+        0.04205,
+        0.04097,
+        0.0
+      ]
+    ],
+    "volume": 7.7058e-05
+  },
+  "Kennziffer26": {
+    "vertices": 768,
+    "triangles": 1452,
+    "materials": [
+      "bruen",
+      "ton",
+      "steel",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.8425,
+        -0.7367,
+        0.8415
+      ],
+      [
+        0.8425,
+        -0.70441,
+        1.0505
+      ]
+    ],
+    "volume": 0.0012610567
+  },
+  "Waschstreifen26": {
+    "vertices": 1552,
+    "triangles": 3092,
+    "materials": [
+      "linen",
+      "blue"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.55553,
+        -0.571,
+        0.67159
+      ],
+      [
+        0.55564,
+        -0.25008,
+        0.70546
+      ]
+    ],
+    "volume": 0.001151203
+  },
+  "Sperrwerk26": {
+    "vertices": 1352,
+    "triangles": 2608,
+    "materials": [
+      "bruen",
+      "rippe",
+      "graphite",
+      "steel",
+      "gap",
+      "tafel",
+      "brass",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.2355,
+        -0.018,
+        -0.089
+      ],
+      [
+        0.2355,
+        0.1095,
+        0.089
+      ]
+    ],
+    "volume": 0.0085151467
+  },
+  "Druecker26": {
+    "vertices": 256,
+    "triangles": 504,
+    "materials": [
+      "bronze",
+      "ton"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.041,
+        0.0965,
+        -0.041
+      ],
+      [
+        0.041,
+        0.117,
+        0.041
+      ]
+    ],
+    "volume": 0.0001007821
+  },
+  "Rolle26": {
+    "vertices": 720,
+    "triangles": 1396,
+    "materials": [
+      "bronze",
+      "creamPaper"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.027,
+        -0.051,
+        -0.05309
+      ],
+      [
+        0.027,
+        0.051,
+        0.05309
+      ]
+    ],
+    "volume": 0.0004365097
+  },
+  "Frischluft26": {
+    "vertices": 6536,
+    "triangles": 12448,
+    "materials": [
+      "schiefer",
+      "gap",
+      "rippe",
+      "black",
+      "cold",
+      "tafel",
+      "blech",
+      "staub",
+      "ton",
+      "enamel",
+      "brass",
+      "bruen",
+      "iron",
+      "zink"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.045,
+        -0.27079,
+        0.2415
+      ],
+      [
+        1.045,
+        -0.0,
+        2.4685
+      ]
+    ],
+    "volume": 1.0280360189
+  },
+  "Torangel26": {
+    "vertices": 360,
+    "triangles": 700,
+    "materials": [
+      "iron",
+      "bronze",
+      "steel",
+      "schiefer"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.03885,
+        -0.1365,
+        -0.117
+      ],
+      [
+        0.03885,
+        0.03885,
+        0.127
+      ]
+    ],
+    "volume": 0.0024098766
+  }
+}

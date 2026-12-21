@@ -1,0 +1,254 @@
+{
+  "Stellfassung25": {
+    "vertices": 1704,
+    "triangles": 3304,
+    "materials": [
+      "bruniert",
+      "bronze",
+      "black",
+      "weiss",
+      "brass",
+      "gap",
+      "wachsgelb"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.028,
+        -0.11271,
+        -0.11271
+      ],
+      [
+        0.0125,
+        0.11271,
+        0.11271
+      ]
+    ],
+    "volume": 0.0014595716
+  },
+  "Steller25": {
+    "vertices": 1680,
+    "triangles": 3200,
+    "materials": [
+      "bronze",
+      "griff",
+      "altmessing",
+      "brass",
+      "weiss",
+      "cold",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.087,
+        -0.07418,
+        -0.07407
+      ],
+      [
+        -0.0225,
+        0.07407,
+        0.088
+      ]
+    ],
+    "volume": 0.0008900647
+  },
+  "Hebellager25": {
+    "vertices": 776,
+    "triangles": 1492,
+    "materials": [
+      "bruniert",
+      "bronze",
+      "cold",
+      "gap",
+      "brass",
+      "gold",
+      "black"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.09891,
+        -0.094,
+        -0.0955
+      ],
+      [
+        0.017,
+        0.094,
+        0.0955
+      ]
+    ],
+    "volume": 0.0021743181
+  },
+  "Pruefhebel25": {
+    "vertices": 1312,
+    "triangles": 2576,
+    "materials": [
+      "bronze",
+      "brass",
+      "griff",
+      "gold",
+      "steel",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.03161,
+        -0.14038,
+        -0.18
+      ],
+      [
+        0.03161,
+        0.14038,
+        0.03161
+      ]
+    ],
+    "volume": 0.0011507792
+  },
+  "Spindwangen25": {
+    "vertices": 1344,
+    "triangles": 2528,
+    "materials": [
+      "lack",
+      "abgesetzt",
+      "bruniert",
+      "gap",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.38,
+        -0.87806,
+        0.0015
+      ],
+      [
+        0.395,
+        0.87806,
+        2.3045
+      ]
+    ],
+    "volume": 0.7690554036
+  },
+  "Riegellager25": {
+    "vertices": 924,
+    "triangles": 1788,
+    "materials": [
+      "bruniert",
+      "altmessing",
+      "abgesetzt",
+      "brass",
+      "gap",
+      "bronze",
+      "black",
+      "weiss"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.0725,
+        -0.128,
+        -0.222
+      ],
+      [
+        0.017,
+        0.128,
+        0.222
+      ]
+    ],
+    "volume": 0.0066256107
+  },
+  "Messingriegel25": {
+    "vertices": 1064,
+    "triangles": 2072,
+    "materials": [
+      "brass",
+      "altmessing",
+      "bronze",
+      "black",
+      "steel",
+      "wachsgelb"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.06846,
+        -0.04372,
+        -0.1655
+      ],
+      [
+        0.041,
+        0.04372,
+        0.1655
+      ]
+    ],
+    "volume": 0.0015385904
+  },
+  "Halterung25": {
+    "vertices": 616,
+    "triangles": 1188,
+    "materials": [
+      "bruniert",
+      "altmessing",
+      "brass",
+      "black",
+      "cold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.11446,
+        -0.057,
+        -0.181
+      ],
+      [
+        0.0195,
+        0.057,
+        0.181
+      ]
+    ],
+    "volume": 0.0046232261
+  },
+  "Feldgriff25": {
+    "vertices": 544,
+    "triangles": 1064,
+    "materials": [
+      "bronze",
+      "brass",
+      "griff"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.101,
+        -0.038,
+        -0.171
+      ],
+      [
+        -0.0025,
+        0.038,
+        0.171
+      ]
+    ],
+    "volume": 0.0010666856
+  }
+}

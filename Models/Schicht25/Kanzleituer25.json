@@ -1,0 +1,32 @@
+{
+  "Kanzleituer25": {
+    "vertices": 10368,
+    "triangles": 20100,
+    "materials": [
+      "gap",
+      "eiche",
+      "dark",
+      "walnut",
+      "kamin",
+      "loa",
+      "bronze",
+      "brass"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -2.66,
+        -0.161,
+        -0.245
+      ],
+      [
+        2.66,
+        0.13475,
+        2.525
+      ]
+    ],
+    "volume": 3.4035330982
+  }
+}

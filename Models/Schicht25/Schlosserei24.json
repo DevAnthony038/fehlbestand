@@ -1,0 +1,128 @@
+{
+  "Werkbank24": {
+    "vertices": 4704,
+    "triangles": 8856,
+    "materials": [
+      "oak",
+      "end",
+      "hazel",
+      "walnut",
+      "iron",
+      "green",
+      "black",
+      "cold",
+      "field",
+      "weathered",
+      "gap",
+      "dark"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.3885,
+        -0.409,
+        0.0
+      ],
+      [
+        1.3885,
+        0.4091,
+        1.0195
+      ]
+    ],
+    "volume": 0.3451435071
+  },
+  "Schraubstock24": {
+    "vertices": 2460,
+    "triangles": 4788,
+    "materials": [
+      "machine",
+      "black",
+      "cold",
+      "iron",
+      "steel",
+      "gap",
+      "copper",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.1945,
+        -0.1745,
+        0.0
+      ],
+      [
+        0.2225,
+        0.2935,
+        0.26872
+      ]
+    ],
+    "volume": 0.0120766466
+  },
+  "Dichtungssatz24": {
+    "vertices": 1992,
+    "triangles": 3856,
+    "materials": [
+      "weathered",
+      "cold",
+      "gap",
+      "steel",
+      "iron",
+      "oxide"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.47844,
+        -0.17244,
+        -0.00094
+      ],
+      [
+        0.22955,
+        0.29831,
+        0.0945
+      ]
+    ],
+    "volume": 0.0026772657
+  },
+  "Ueberdruck24": {
+    "vertices": 9688,
+    "triangles": 18600,
+    "materials": [
+      "machine",
+      "rubber",
+      "weathered",
+      "steel",
+      "black",
+      "cold",
+      "iron",
+      "field",
+      "bronze",
+      "primer",
+      "cream",
+      "gap"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.56,
+        -0.3,
+        0.0
+      ],
+      [
+        0.1815,
+        0.4085,
+        3.0
+      ]
+    ],
+    "volume": 0.0706651742
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "Treppengriff24": {
+    "vertices": 3984,
+    "triangles": 7736,
+    "materials": [
+      "green",
+      "iron",
+      "steel",
+      "black",
+      "cold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.764,
+        -4.17364,
+        0.89513
+      ],
+      [
+        0.764,
+        0.02918,
+        2.71889
+      ]
+    ],
+    "volume": 0.0185953803
+  },
+  "Schleusenleitung24": {
+    "vertices": 13128,
+    "triangles": 25896,
+    "materials": [
+      "iron",
+      "steel",
+      "bronze",
+      "cold",
+      "slate",
+      "green"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.2255,
+        -10.7405,
+        2.542
+      ],
+      [
+        1.2255,
+        -0.0815,
+        2.794
+      ]
+    ],
+    "volume": 0.3721692052
+  },
+  "Drahtfeld24": {
+    "vertices": 1836,
+    "triangles": 3460,
+    "materials": [
+      "post",
+      "gutter",
+      "iron",
+      "black",
+      "wire",
+      "cold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.064,
+        -0.07,
+        -0.1
+      ],
+      [
+        2.784,
+        0.08066,
+        2.369
+      ]
+    ],
+    "volume": 0.0908866832
+  },
+  "Gartentor24": {
+    "vertices": 2160,
+    "triangles": 4136,
+    "materials": [
+      "enamelD",
+      "iron",
+      "cold",
+      "black",
+      "bronze"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.566,
+        -0.05885,
+        0.04
+      ],
+      [
+        0.552,
+        0.14298,
+        1.9935
+      ]
+    ],
+    "volume": 0.0325033504
+  },
+  "Freileitung24": {
+    "vertices": 2146,
+    "triangles": 4172,
+    "materials": [
+      "post",
+      "lath",
+      "gutter",
+      "iron",
+      "pale",
+      "black",
+      "cold"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.005,
+        -0.15634,
+        -0.142
+      ],
+      [
+        1.005,
+        0.20571,
+        5.4415
+      ]
+    ],
+    "volume": 0.3183133094
+  },
+  "Kabelhang24": {
+    "vertices": 924,
+    "triangles": 1832,
+    "materials": [
+      "wire"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.82246,
+        0.13104,
+        4.40647
+      ],
+      [
+        14.82293,
+        0.14848,
+        5.2648
+      ]
+    ],
+    "volume": 0.0125036403
+  },
+  "Kesselhaus24": {
+    "vertices": 14840,
+    "triangles": 28364,
+    "materials": [
+      "spall",
+      "faceBrick",
+      "lightBrick",
+      "soot",
+      "mortar",
+      "pane",
+      "shine",
+      "night",
+      "iron",
+      "lampOn",
+      "blacktop",
+      "gutter"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -5.5325,
+        -5.177,
+        -0.0395
+      ],
+      [
+        5.5325,
+        0.45629,
+        5.67127
+      ]
+    ],
+    "volume": 51.739525058
+  },
+  "Schlot24": {
+    "vertices": 3964,
+    "triangles": 7700,
+    "materials": [
+      "spall",
+      "soot",
+      "faceBrick",
+      "iron"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -1.006,
+        -1.006,
+        0.0
+      ],
+      [
+        1.006,
+        1.11386,
+        12.4645
+      ]
+    ],
+    "volume": 20.9724793905
+  },
+  "Hofbaum240": {
+    "vertices": 4240,
+    "triangles": 6840,
+    "materials": [
+      "bark",
+      "branch"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -2.78865,
+        -2.22341,
+        -0.18175
+      ],
+      [
+        2.38885,
+        2.20567,
+        6.26902
+      ]
+    ],
+    "volume": 0.5889587285
+  },
+  "Hofbaum241": {
+    "vertices": 4240,
+    "triangles": 6840,
+    "materials": [
+      "bark",
+      "branch"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -2.00734,
+        -2.57804,
+        -0.2033
+      ],
+      [
+        2.34849,
+        2.40224,
+        7.72312
+      ]
+    ],
+    "volume": 0.6676842955
+  },
+  "Gras24": {
+    "vertices": 540,
+    "triangles": 864,
+    "materials": [
+      "wither",
+      "shoot",
+      "hedge"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.46872,
+        -0.24186,
+        -0.02095
+      ],
+      [
+        0.45893,
+        0.20433,
+        0.40052
+      ]
+    ],
+    "volume": 0.0004604997
+  },
+  "Hofplatten24": {
+    "vertices": 2680,
+    "triangles": 5084,
+    "materials": [
+      "asphalt",
+      "quartz",
+      "mortar",
+      "frost",
+      "ash",
+      "spall",
+      "slag24",
+      "faceBrick"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -28.0,
+        -25.361,
+        -0.235
+      ],
+      [
+        28.0,
+        0.28502,
+        0.03411
+      ]
+    ],
+    "volume": 300.502783372
+  },
+  "Kinderschuh24": {
+    "vertices": 638,
+    "triangles": 1236,
+    "materials": [
+      "rubber",
+      "saddle",
+      "shadowHide",
+      "gap",
+      "linen"
+    ],
+    "open_edges": 0,
+    "skipped": 0,
+    "uv_degenerate": 0,
+    "bounds": [
+      [
+        -0.051,
+        -0.07446,
+        0.00235
+      ],
+      [
+        0.14714,
+        0.12046,
+        0.116
+      ]
+    ],
+    "volume": 0.0014470794
+  }
+}
