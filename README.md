@@ -8,7 +8,7 @@ Ein deutschsprachiges Erkundungs- und Rätselspiel in einem fiktiven Bunker im A
 2. Das ZIP vollständig entpacken. Die Unterordner und DLLs neben der EXE lassen.
 3. Im entpackten Ordner **FEHLBESTAND.exe** per Doppelklick starten. **Unity ist zum Spielen nicht nötig.**
 
-Die Windows-Vorschau ist ein Entwicklungsstand, kein fertiges Spiel. Ein vollständiger neuer Durchlauf ist noch nicht freigegeben; im Test kann der Fortschritt in der Wäscherei bei „Band2“ hängen bleiben.
+Die Windows-Vorschau ist ein Entwicklungsstand, kein fertiges Spiel. Das blockierte Fundsachen-Buch in der Meldestelle wurde korrigiert und das Öffnen des Geheimgangs getestet. Ein vollständiger neuer Durchlauf ist noch nicht freigegeben: Der automatische Test hängt später bei Trage 0 an der Transportstelle.
 
 **Steuerung:** WASD und Maus zum Bewegen und Umschauen, E zum Benutzen, Umschalt zum Laufen, Strg oder C zum Ducken, H für einen Hinweis und Esc für die Pause. Mit dem Mausrad wechselst du zwischen freien Händen und den verfügbaren Lampen.
 

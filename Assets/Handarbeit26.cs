@@ -29,7 +29,12 @@ public partial class Survey {
             StartReach26(target,grip,new V(Mathf.Sign(grip.InverseTransformPoint(eye).x)*.153f,0,-.099f),.547f);
         }else if(target=="Lampenfach")StartReach26(target,lockerDoor26,new V(.533f,0,.087f),.64f);
         else if(target=="Toggle")StartReach26(target,toggle,V.zero);
-        else if(target.StartsWith("Band")&&target.Length==5)StartReach26(target,bails26[target[4]-48],new V(0,-.055f,.002f),.598f);
+        else if(target.StartsWith("Band")&&target.Length==5){
+            int i=target[4]-48;var bail=BookBail26(i);
+            if(bail)StartReach26(target,bail,new V(0,-.055f,.002f),.598f);
+            else if(bookPins19!=null&&i>=0&&i<bookPins19.Length&&bookPins19[i])
+                StartReach26(target,bookPins19[i],bookPins19[i].InverseTransformPoint(hit.point),.598f);
+        }
         else if(target=="Freigabe")StartReach26(target,tripH,V.zero,.62f);
         else if(target.StartsWith("Trage"))StartReach26(target,tagsI[target[5]-48],V.zero,.471f);
         else if(target.StartsWith("Hahn"))StartReach26(target,taps26[target[4]-48],V.zero,.581f);

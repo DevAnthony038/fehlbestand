@@ -3,6 +3,7 @@ using V=UnityEngine.Vector3;
 
 public partial class Survey {
  public Transform[] bookPins19,bails26;
+ Transform BookBail26(int i)=>bails26!=null&&i>=0&&i<bails26.Length?bails26[i]:null;
  bool bookOpen19;
  int pin19=-1;
  float pull19;
@@ -20,6 +21,7 @@ public partial class Survey {
   if(target=="Regalzug")return bookOpen19?"Regal schließen":"Regal zurückschieben";
   if(target.Length!=5||!target.StartsWith("Band"))return "";
   int i=target[4]-48;
+  if(i<0||i>2||bookPins19==null||i>=bookPins19.Length||!bookPins19[i])return "";
   if(bookOpen19)return i==2?"Band zurückdrücken":"";
   return new[]{"Wachbuch","Belegung","Fundsachen"}[i]+" vorziehen";
  }
@@ -44,13 +46,15 @@ public partial class Survey {
    pull19+=dt;
    var k=Ease24(pull19,.166f,.451f);
    var tug=Ease24(pull19,.091f,.246f)*(1-Ease24(pull19,.398f,.67f));
-   bails26[pin19].localRotation=Quaternion.Euler(-68*tug+6*Mathf.Sin(2*Mathf.PI*Ease24(pull19,.608f,.78f)),0,0);
+   var bail=BookBail26(pin19);
+   if(bail)bail.localRotation=Quaternion.Euler(-68*tug+6*Mathf.Sin(2*Mathf.PI*Ease24(pull19,.608f,.78f)),0,0);
    bool release=assigned&&pin19==2;
    if(!release)k*=Mathf.SmoothStep(1,0,Mathf.Clamp01((pull19-.43f)/.32f));
    float angle=latch19?28*(1-k):(release?28:assigned?11:3)*k;
    bookPins19[pin19].localRotation=Quaternion.Euler(angle,0,0);
    if(pull19>=.78f){
-    bails26[pin19].localRotation=Quaternion.identity;Foley26("Marke",bails26[pin19].position,.379f);
+    if(bail)bail.localRotation=Quaternion.identity;
+    Foley26("Marke",bail?bail.position:bookPins19[pin19].position,.379f);
     pin19=-1;
     if(release){
      bookOpen19=!latch19;
