@@ -6,25 +6,29 @@ using UnityEngine;
 using V=UnityEngine.Vector3;
 
 public static partial class Production19 {
-    [Serializable] sealed class MeshPart34 { public float[] v,n,uv; public int[] t; }
+    [Serializable] sealed class MeshPart34 { public float[] v,n,uv; public int[] t; public string key; public int[] c; public float[] edge; }
     [Serializable] sealed class MeshData34 { public MeshPart34[] parts; }
+    static Mesh Decode34(MeshPart34 p,string file,string label){
+        int count=p.v.Length/3;
+        if(count==0||p.n.Length!=p.v.Length||p.uv.Length!=2*count)throw new InvalidOperationException(file+" attributes");
+        var v=new V[count];var n=new V[count];var uv=new Vector2[count];
+        for(int j=0;j<count;j++){
+            v[j]=P(p.v[3*j],p.v[3*j+1],p.v[3*j+2]);
+            n[j]=P(p.n[3*j],p.n[3*j+1],p.n[3*j+2]);
+            uv[j]=new Vector2(p.uv[2*j],p.uv[2*j+1]);
+        }
+        for(int j=0;j<p.t.Length;j+=3)(p.t[j+1],p.t[j+2])=(p.t[j+2],p.t[j+1]);
+        var mesh=new Mesh{name=label,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32,
+            vertices=v,normals=n,uv=uv,triangles=p.t};
+        mesh.RecalculateBounds();
+        return mesh;
+    }
     static void Blender34(Transform anchor,string file,string label,Material coat){
         var source=JsonUtility.FromJson<MeshData34>(File.ReadAllText("ArtSource~/"+file+"-mesh.json"));
         var materials=new[]{coat,stock["Eisen"],stock["Messing"],stock["Schwarz"]};
         if(source.parts.Length!=materials.Length)throw new InvalidOperationException(file);
         for(int i=0;i<source.parts.Length;i++){
-            var p=source.parts[i];int count=p.v.Length/3;
-            if(count==0||p.n.Length!=p.v.Length||p.uv.Length!=2*count)throw new InvalidOperationException(file+" attributes");
-            var v=new V[count];var n=new V[count];var uv=new Vector2[count];
-            for(int j=0;j<count;j++){
-                v[j]=P(p.v[3*j],p.v[3*j+1],p.v[3*j+2]);
-                n[j]=P(p.n[3*j],p.n[3*j+1],p.n[3*j+2]);
-                uv[j]=new Vector2(p.uv[2*j],p.uv[2*j+1]);
-            }
-            for(int j=0;j<p.t.Length;j+=3)(p.t[j+1],p.t[j+2])=(p.t[j+2],p.t[j+1]);
-            var mesh=new Mesh{name=label+" "+i,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32,
-                vertices=v,normals=n,uv=uv,triangles=p.t};
-            mesh.RecalculateBounds();
+            var mesh=Decode34(source.parts[i],file,label+" "+i);
             AssetDatabase.CreateAsset(mesh,art+"Mesh/"+file+"34-"+i+".asset");
             var t=Node(label+" – "+i,anchor,V.zero);
             t.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;

@@ -8,12 +8,13 @@ Ein deutschsprachiges Erkundungs- und Rätselspiel in einem fiktiven Bunker im A
 2. Das ZIP vollständig entpacken. Die Unterordner und DLLs neben der EXE lassen.
 3. Im entpackten Ordner **FEHLBESTAND.exe** per Doppelklick starten. **Unity ist zum Spielen nicht nötig.** Beim Start erscheint kurz „Fehlbestand / Preview / Testversion“, danach öffnet sich das Hauptmenü.
 
-Die aktuelle Windows-Vorschau ist **Bau 17, Korrektur 48**. Sie ist ein Entwicklungsstand. Der vollständige automatische Spieltest lief bis zum Ende.
+Die aktuelle Windows-Vorschau ist **v0.1.4-preview (Bau 17, Einheit62d)**. Neu sind das mechanische Inventar, die erste verbundene Rätselkette, neue Geräusche und Menümusik sowie Bunkereingang und Notausgang. Die Rätselkette bis Raum 04 und der separate Notausgangstest wurden geprüft; aufgrund der neuen Anfangsrätsel ist der bisherige vollständige automatische Durchlauf noch nicht angepasst. Ältere Spielstände bleiben erhalten, die neue Rätselmechanik nutzt einen eigenen Speicherstand.
 
-**Steuerung:** WASD und Maus zum Bewegen und Umschauen, E zum Benutzen, Umschalt zum Laufen, Strg oder C zum Ducken und Esc für die Pause. Mit dem Mausrad wechselst du zwischen freien Händen und den gefundenen Werkzeugen; **3** wählt den Spiegel. In der Buchansicht bewegen WASD oder die Pfeiltasten die Ansicht, Leertaste zeigt die Abschrift und E schließt das Buch.
+**Steuerung:** WASD und Maus zum Bewegen und Umschauen, E zum Benutzen, Umschalt zum Laufen, Strg oder C zum Ducken und Esc für die Pause. Mit dem Mausrad wechselst du zwischen freien Händen und den gefundenen Werkzeugen; **3** wählt den Spiegel. **Tab/I** öffnet das Inventar; in der Inventaransicht mit der linken Maustaste bewegliche Teile greifen und ziehen, mit der rechten Maustaste die Ansicht drehen, mit dem Mausrad zoomen. **R** setzt einen nicht verbrauchten Mechanismus zurück. In der Buchansicht bewegen WASD oder die Pfeiltasten die Ansicht, Leertaste zeigt die Abschrift und E schließt das Buch.
 
 ## Quellprojekt öffnen (optional)
 
 Das Repository klonen oder über **Code → Download ZIP** herunterladen und entpacken. In Unity Hub den Ordner mit den Unterordnern `Assets`, `Packages` und `ProjectSettings` als Projekt hinzufügen. Editor-Version: **Unity 6000.4.0f1**. Nach dem Import `Assets/Schicht26.unity` öffnen und **Play** drücken. Für die Auflösung von Projektpaketen kann Git und eine Internetverbindung erforderlich sein.
 
 Die [Credits](Credits.md) und [Materialquellen](Materialquellen.csv) dokumentieren Drittmaterial. Die drei projekt­eigenen Wandbilder und ein gemeinfreies Museumsplakat sind enthalten. Das historische Motiv dient der Einordnung des Schauplatzes. Öffentlicher Zugriff auf den Quellcode ist keine pauschale Lizenz zur Weiterverwendung.
+

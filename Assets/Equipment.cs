@@ -12,7 +12,7 @@ public partial class Survey{
   Relax26();dash26=0;sprintKey26=false;
   crouch19=false;duck19=0;
   motor.height=1.77f;motor.center=V.up*.895f;
-  foreach(var t in new[]{glove,support,otherHand,torchBody,handMirror19})if(t)t.gameObject.SetActive(false);
+  foreach(var t in new[]{glove,support,otherHand,torchBody,handMirror19,mirrorGripHand50})if(t)t.gameObject.SetActive(false);
  }
  void Crawl19(float dt){
   bool low=running?crouch19:Input.GetKey(KeyCode.LeftControl)||Input.GetKey(KeyCode.C);
@@ -98,7 +98,8 @@ public partial class Survey{
  void LateUpdate(){DrawHands19(Time.deltaTime);}
  bool Paused26=>page=="Pause"||page=="Settings"&&back=="Pause";
  void DrawHands19(float dt){
-  if(handMirror19&&(page!=""||search19||reverse29&&setAside29||blackout>0))handMirror19.gameObject.SetActive(false);
+  if(mirrorGripHand50)mirrorGripHand50.gameObject.SetActive(false);
+  if(handMirror19&&(page!=""||EntryActive38||search19||reverse29&&setAside29||blackout>0))handMirror19.gameObject.SetActive(false);
   if(Paused26)return;
   if(DrawEntry38())return;
   PoseGloves26();

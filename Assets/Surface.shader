@@ -218,7 +218,7 @@ fixed4 frag(A i):SV_Target {
  col=lerp(col,float3(.062,.085,.081)*mains,1-exp(-dist*.026));
  if(p.x>30)col*=.72;
  float beam=smoothstep(.974,.998,dot(-normalize(v),_UVLamp))*(1-smoothstep(2.2,3.7,dist));
- col+=uvCast*max(base,.14);
+ col+=(uvCast+Desk61(p,surf))*max(base,.14);
  if(beam>0 && abs(p.y)<.022){
    float2 mark=p.xz-float2(.38,11.86);
    float trail=min(abs(mark.y-.09),abs(mark.y+.09));

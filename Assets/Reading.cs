@@ -32,6 +32,7 @@ public partial class Survey {
   if(page==""&&dusk19>.01f)
    Box(-3000,-3000,8000,8000,new Color(0,0,0,dusk19*(flicker?1:.27f)));
   if(blackout>0&&page==""){Box(-3000,-3000,8000,8000,Color.black);return;}if(clean)return;
+  if(AtBench61){BenchEvent61(Event.current);if(AtBench61)BenchHud61();return;}
   if(BookHud26()||TouchPage26||EvidenceHud39()||WallHud37())return;
   if(page=="Saum24"){HemCard24();return;}
   if(Paper22())return;
@@ -48,7 +49,7 @@ public partial class Survey {
    if(comparing){GUI.color=new Color(1,1,1,.46f);GUI.DrawTexture(new Rect(0,0,1280,720),photoTex,ScaleMode.ScaleAndCrop);GUI.color=Color.white;Text("E    Fugen vergleichen        P    Foto senken",640,655,21,Color.white,false,true);}
    if(saveBadge19>0)Text("Gesichert",1183,51,17,new Color(.87f,.82f,.7f,Mathf.Min(.86f,saveBadge19*2)),false,true,146);
    InkLamp19();
-   AimDot19();
+   AimDot19();PocketHud61();
    if(ttl>0){
     style.fontSize=29;style.fontStyle=FontStyle.Normal;style.wordWrap=true;style.alignment=TextAnchor.UpperCenter;
     float h=style.CalcHeight(new GUIContent(caption),956)+8;

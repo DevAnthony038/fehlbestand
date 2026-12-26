@@ -1,3 +1,4 @@
+#if FEHLBESTAND_MCP
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using MCPForUnity.Editor.Services;
@@ -13,3 +14,5 @@ public static class InspectSession {
   Debug.Log("FEHLBESTAND inspection "+s.path+" root count "+s.rootCount+" bridge "+ok);
  }
 }
+
+#endif

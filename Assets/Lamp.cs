@@ -112,7 +112,7 @@ public partial class Survey{
   var c=uvLamp.gameObject.AddComponent<BoxCollider>();c.size=new V(.16f,.26f,.16f);
  }
  void ReturnLamp(){
-  lampBadge25=0;acquired=uvOn=selectedUV19=false;uvLamp.SetParent(null);uvLamp.gameObject.SetActive(true);
+  lampBadge25=0;acquired=uvOn=selectedUV19=false;uvLamp.SetParent(null);if(uvScale61!=V.zero)uvLamp.localScale=uvScale61;uvLamp.gameObject.SetActive(true);
   uvLamp.GetComponent<BoxCollider>().enabled=true;
   uvLamp.SetPositionAndRotation(new V(6.418f,uvTool19?1.103f:1.063f,3.86f),uvTool19?Quaternion.Euler(-90,0,0):Quaternion.identity);
  }
@@ -120,7 +120,7 @@ public partial class Survey{
   mirrorEquipped19=false;lampBadge25=2;acquired=selectedUV19=true;torch=false;inspect19=1.25f;uvLamp.GetComponent<BoxCollider>().enabled=false;
   uvLamp.SetParent(cam.transform,false);uvLamp.localPosition=new V(.19f,-.145f,.33f);
   uvLamp.localRotation=Quaternion.Euler(82,-16,0);
-  uvLamp.gameObject.SetActive(false);Foley26("Griff",eye,.82f);Say("Prüflampe. Mit dem Mausrad wechseln. F schaltet das Filterlicht ein.");
+  uvLamp.gameObject.SetActive(false);Foley26("Griff",eye,.82f,true);Say("Prüflampe. Mit dem Mausrad wechseln. F schaltet das Filterlicht ein.");
  }
  void ToggleUV(){
   if(!acquired)return;

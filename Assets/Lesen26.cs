@@ -4,7 +4,9 @@ using Q=UnityEngine.Quaternion;
 
 public partial class Survey {
     public Transform ledger26,ledgerCover26,ledgerLeaf26;
-    const float EndTurn26=2.49f;
+    const float CoverStart61=.32f,CoverOpen61=2.20f,LeafStart61=2.44f,LeafOpen61=4.26f,EndTurn26=4.45f;
+    const float DeskCloseRelease26=2.16f,DeskCloseEnd26=2.60f;
+    const float LeafDown61=.99f,BindingStart61=.91f,BindingDown61=1.94f,GripStart61=2.29f;
     bool InBook26=>Cover26!=null;
     bool BookTurning24=>InBook26&&(book24<EndTurn26||withdraw26>0);
     Transform Cover26,Page26;
@@ -16,14 +18,35 @@ public partial class Survey {
     float withdraw26,readZoom26,readPan26;
     Transform carbonSlip26;
     bool TakingCarbon26=>takeBook26&&page=="Carbon";
-    const float DeskCloseRelease26=1.60f,DeskCloseEnd26=1.96f;
-    float BookExitEnd26=>takeBook26?1.67f:DeskCloseEnd26;
-    float BookShut26=>TakingCarbon26?Ease24(withdraw26,1.08f,1.63f):
-        Ease24(withdraw26,.16f,.86f);
-    float DeskClosePose26(){
-        // Close the loose leaf first, then reach across to the binding.
-        float leaf=Mathf.Lerp(book24,Mathf.Min(book24,1.493f),Ease24(withdraw26,.22f,.83f));
-        return Mathf.Lerp(leaf,Mathf.Min(leaf,.445f),Ease24(withdraw26,.87f,1.52f));
+    bool TakingLedger61=>takeBook26&&page=="Ledger";
+    float CloseTime61=>withdraw26-(TakingCarbon26?1.44f:0);
+    float BookExitEnd26=>TakingLedger61?3.62f:DeskCloseEnd26;
+    float CoverAngle61=>Ease24(book24,CoverStart61,CoverOpen61)*(1-Ease24(CloseTime61,BindingStart61,BindingDown61));
+    float LeafAngle61=>Ease24(book24,LeafStart61,LeafOpen61)*(1-Ease24(CloseTime61,.14f,LeafDown61));
+    bool draggingSlip61;
+    float startPull61,pull61,grip61;
+    void BookSound61(string key,float amount){
+        Foley26(sounds26.ContainsKey(key)?key:"Griff",Cover26.position,amount,true);
+    }
+    bool TouchSlip61(){
+        if(!carbonSlip26||!carbonSlip26.gameObject.activeSelf)return false;
+        var ray=cam.ScreenPointToRay(Input.mousePosition);
+        var plane=new Plane(carbonSlip26.up,carbonSlip26.position);
+        if(!plane.Raycast(ray,out float d))return false;
+        var hit=carbonSlip26.InverseTransformPoint(ray.GetPoint(d));
+        return Mathf.Abs(hit.x)<.56f&&Mathf.Abs(hit.z)<.62f;
+    }
+    bool DragSlip61(){
+        if(!Application.isFocused){draggingSlip61=false;return false;}
+        if(Input.GetMouseButtonDown(0)&&Time.frameCount>ignoreClick19&&TouchSlip61()){
+            draggingSlip61=true;startPull61=Input.mousePosition.y+pull61*Screen.height*.11f;
+        }
+        if(!draggingSlip61)return false;
+        pull61=Mathf.Clamp01((startPull61-Input.mousePosition.y)/(Screen.height*.11f));
+        MoveSlip26();
+        if(Input.GetMouseButton(0))return false;
+        draggingSlip61=false;
+        return Input.GetMouseButtonUp(0)&&pull61>.45f;
     }
     void Slip26(){
         if(carbonSlip26)return;
@@ -35,13 +58,14 @@ public partial class Survey {
         slip.name="Loser Durchschlag";
         carbonSlip26=slip.transform;
         carbonSlip26.SetParent(Cover26.parent,false);
-        carbonSlip26.localScale=new V(.124f,.0018f,.064f);
+        carbonSlip26.localScale=new V(.124f,.00030f,.064f);
         var surfaceSlip=slip.GetComponent<Renderer>();
         surfaceSlip.sharedMaterial=surface.sharedMaterial;
         var paper=new MaterialPropertyBlock();
         paper.SetFloat("_Mode",9);
         paper.SetColor("_Color",new Color(.859f,.8f,.635f));
         surfaceSlip.SetPropertyBlock(paper);
+        Card61();
     }
     void RemoveSlip26(){
         if(!carbonSlip26)return;
@@ -50,48 +74,20 @@ public partial class Survey {
     }
     void MoveSlip26(){
         if(!carbonSlip26)return;
-        bool visible=book24>2&&!copy;
-        carbonSlip26.gameObject.SetActive(visible&&(!TakingCarbon26||withdraw26<1.17f));
-        float pull=TakingCarbon26?Ease24(withdraw26,.24f,.72f):0;
-        float lift=TakingCarbon26?Ease24(withdraw26,.65f,1.17f):0;
-        carbonSlip26.SetLocalPositionAndRotation(new V(.121f,.044f+.132f*lift,-.114f-.057f*pull-.163f*lift),
+        bool visible=!copy&&(!TakingCarbon26||withdraw26<1.43f);
+        carbonSlip26.gameObject.SetActive(visible);
+        float pull=TakingCarbon26?Mathf.Lerp(pull61,1,Ease24(withdraw26,.24f,.80f)):pull61;
+        float lift=TakingCarbon26?Ease24(withdraw26,.71f,1.42f):0;
+        carbonSlip26.SetLocalPositionAndRotation(new V(.121f-.039f*lift,.04084f+.0041f*pull+.132f*lift,-.114f-.057f*pull-.192f*lift),
             Q.Euler(-22*lift,-8-11*pull,9*lift));
     }
     bool takeBook26,copyPage26,alreadyRead26;
     V lowerSeat26;
     Q lowerDir26;
     readonly System.Collections.Generic.HashSet<Transform> typeset26=new();
-    void AlignBookRows26(string id){
-        var body=Cover26.parent;
-        if(!typeset26.Add(body))return;
-        bool ledger=id=="Ledger"||id=="Liste22";
-        // Ruled meshes: the page and book block have slightly different marks.
-        void SetRows(Transform pageSide,float topRule){
-            if(!pageSide)return;
-            foreach(Transform row in pageSide){
-                if(!row.TryGetComponent<TextMesh>(out var label))continue;
-                var p=row.localPosition;
-                if(p.z<-.128f||p.z>.085f)continue; // Headings and footer.
-                float origin=ledger?.0641f:.080f;
-                float interval=ledger?.0206f:.024f;
-                int index=Mathf.RoundToInt((origin-p.z)/interval);
-                if(index<0||index>=9||Mathf.Abs(p.z-(origin-index*interval))>.001f)continue;
-                var ink=label.GetComponent<Renderer>();
-                // Leave a clear strip above and below the ink, even for tall capitals.
-                var glyphs=ink.localBounds;
-                float fit=Mathf.Min(.90f,.0138f/Mathf.Max(.001f,glyphs.size.y*row.localScale.y));
-                row.localScale*=fit;
-                p.z=topRule-index*.0206f-glyphs.min.y*row.localScale.y+.0017f;
-                row.localPosition=p;
-            }
-        }
-        SetRows(Page26.Find("Rückseite"),ledger?.0536f:.0742f);
-        SetRows(body,ledger?.0534f:.0740f);
-    }
-    void BookPose26(Transform cover,Transform leaf,float f,bool moving){
+    bool paperReady61;
+    void BookPose26(Transform cover,Transform leaf,float swing=0,float turn=0,bool moving=false){
         if(!cover||!leaf)return;
-        float swing=Ease24(f,.445f,1.261f);
-        float turn=Ease24(f,1.493f,2.273f);
         cover.localRotation=Q.Euler(0,0,189.24f*swing);
         leaf.localPosition=V.up*(.04195f+.00912f*Ease24(turn,.36f,.766f));
         leaf.localRotation=Q.Euler(0,0,189.02f*turn);
@@ -112,17 +108,22 @@ public partial class Survey {
         if(ink26!=null)foreach(var r in ink26)if(r)r.SetPropertyBlock(null);
         RestoreWatch29();
         RemoveSlip26();
-        if(InBook26)BookPose26(Cover26,Page26,0,false);
+        if(InBook26)BookPose26(Cover26,Page26);
         Cover26=Page26=null;
         ink26=null;withdraw26=readZoom26=readPan26=0;takeBook26=copyPage26=false;
-        BookPose26(binding24,folio24,0,false);
-        BookPose26(ledgerCover26,ledgerLeaf26,0,false);
+        BookPose26(binding24,folio24);
+        BookPose26(ledgerCover26,ledgerLeaf26);
         ledger26.gameObject.SetActive(!fromSave||!collected);
     }
     void StartList24()=>OpenBook26("Liste22",binding24,folio24);
     void OpenBook26(string id,Transform cover,Transform leaf){
         Cover26=cover;Page26=leaf;
-        AlignBookRows26(id);
+        var body=cover.parent;
+        paperReady61=typeset26.Contains(body)||Spread61(id);
+        if(paperReady61)typeset26.Add(body);
+        else Debug.LogError("Buchseiten fehlen für "+id);
+        draggingSlip61=false;pull61=grip61=0;
+        Transcript61(id);
         oldEye24=cam.transform.localPosition;oldLook24=cam.transform.localRotation;
         withdraw26=readZoom26=readPan26=book24=0;takeBook26=copyPage26=false;
         reachTime26=reachLength26;
@@ -132,75 +133,80 @@ public partial class Survey {
         if(id=="Carbon"&&!copy){Slip26();MoveSlip26();}
         curl26??=new MaterialPropertyBlock();
         alreadyRead26=Q.Angle(Cover26.localRotation,Q.identity)>60;
-        if(!reverse29)Foley26("Blatt",Cover26.position,.54f,true);
     }
     bool ReadChoice26(bool escape,bool press,bool enter){
         if(!InBook26)return false;
         if(withdraw26>0)return true;
-        copyPage26=!running&&!BookTurning24&&(Input.GetKey(KeyCode.Space)||Input.GetMouseButton(1));
-        if(escape||!BookTurning24&&(press||enter)){
-            takeBook26=!escape&&(page=="Ledger"||page=="Carbon"&&!copy);
-            copyPage26=false;
+        copyPage26=!running&&!BookTurning24&&!draggingSlip61&&(Input.GetKey(KeyCode.Space)||Input.GetMouseButton(1));
+        if(!running&&!escape&&!BookTurning24&&!copyPage26&&paperReady61&&page=="Carbon"&&!copy)
+            press|=DragSlip61();
+        if(escape||!BookTurning24&&!copyPage26&&(press||enter)){
+            takeBook26=!escape&&(page=="Ledger"&&!collected||page=="Carbon"&&!copy&&carbonSlip26);
+            draggingSlip61=false;copyPage26=false;
             withdraw26=.0001f;
-            if(takeBook26)Foley26("Blatt",Cover26.position,.53f,true);
         }
         return true;
     }
     void BookTick26(float dt){
         if(!InBook26)return;
+        if(!TakingCarbon26||withdraw26>.23f)grip61=Mathf.MoveTowards(grip61,draggingSlip61?1:0,dt*5);
+        if(!draggingSlip61&&!TakingCarbon26)pull61=Mathf.MoveTowards(pull61,0,dt*3.84f);
         if(withdraw26>0){
-            float before=withdraw26;
-            withdraw26+=dt*(reduced19&&takeBook26?3.24f:1);
-            if(!takeBook26&&book24>.445f&&before<1.52f&&withdraw26>=1.52f)
-                Foley26("Blatt",Cover26.position,.47f,true);
-            if(reverse29&&(withdraw26>=DeskCloseRelease26||book24==0))
+            float before=CloseTime61;
+            withdraw26+=dt*(reduced19?2.36f:1);
+            float close=CloseTime61;
+            if(TakingCarbon26&&before< -1.19f&&close>= -1.19f)Foley26("Blatt",carbonSlip26.position,.48f,true);
+            if(book24>LeafStart61&&before<.18f&&close>=.18f)Foley26("Blatt",Page26.position,.54f,true);
+            if(book24>CoverStart61&&before<BindingDown61&&close>=BindingDown61)BookSound61("BuchZu",.56f);
+            if(TakingLedger61&&before<GripStart61&&close>=GripStart61)BookSound61("Griff",.48f);
+            if(reverse29&&(close>=DeskCloseRelease26||book24==0))
                 MoveWatch29(-dt*(reduced19?3.24f:1.69f));
-            if(withdraw26>=BookExitEnd26&&(!reverse29||deskTime29<=0)){
+            if(close>=BookExitEnd26&&(!reverse29||deskTime29<=0)){
                 if(page=="Ledger"){
                     ledger26.SetPositionAndRotation(lowerSeat26,lowerDir26);
                     if(takeBook26)ledger26.gameObject.SetActive(false);
                 }
-                BookPose26(Cover26,Page26,0,true);
+                BookPose26(Cover26,Page26,0,0,true);
                 cam.transform.SetLocalPositionAndRotation(oldEye24,oldLook24);
                 withdraw26=0;
                 RestoreWatch29();
                 RemoveSlip26();
                 Cover26=Page26=null;
-                if(takeBook26&&page=="Ledger")TakeLedger();
-                else if(takeBook26)TakeCarbon29();
+                if(TakingLedger61)TakeLedger();
+                else if(TakingCarbon26&&!copy)TakeCarbon29();
                 else Open("");
-                RequestStand();return;
+                takeBook26=false;RequestStand();return;
             }
         }else if(reverse29&&deskTime29<watchReady29){
             MoveWatch29(dt*(reduced19?2.36f:1));
-            if(deskTime29==watchReady29)Foley26("Blatt",Cover26.position,.54f,true);
         }else{
             float old=book24;
             book24=Mathf.Min(EndTurn26,book24+dt*(reduced19?2.36f:1));
-            if(!alreadyRead26&&old<1.486f&&book24>=1.486f)Foley26("Blatt",Page26.position,.63f,true);
-            if(alreadyRead26&&book24>.623f)book24=EndTurn26;
+            if(!alreadyRead26){
+                if(old<CoverStart61&&book24>=CoverStart61)BookSound61("BuchAuf",.55f);
+                if(old<LeafStart61&&book24>=LeafStart61)Foley26("Blatt",Page26.position,.63f,true);
+                if(old<EndTurn26&&book24==EndTurn26)BookPose26(Cover26,Page26,1,1,true);
+            }else if(book24>.623f)book24=EndTurn26;
         }
-        if(withdraw26>0){
-            float pose=takeBook26?Mathf.Lerp(book24,0,BookShut26):DeskClosePose26();
-            BookPose26(Cover26,Page26,pose,true);
-            if(takeBook26&&page=="Ledger"){
-                float lift=Ease24(withdraw26,.89f,1.62f);
-                ledger26.SetPositionAndRotation(lowerSeat26+lowerDir26*new V(-.133f*lift,.186f*lift,-.573f*lift),
-                    lowerDir26*Q.Euler(31*lift,14*lift,-18*lift));
-            }
-        }else if(!alreadyRead26)BookPose26(Cover26,Page26,book24,true);
+        if(withdraw26>0||!alreadyRead26&&book24<EndTurn26)BookPose26(Cover26,Page26,CoverAngle61,LeafAngle61,true);
+        if(TakingLedger61&&CloseTime61>GripStart61){
+            float lift=Ease24(CloseTime61,GripStart61,3.38f);
+            ledger26.SetPositionAndRotation(lowerSeat26+lowerDir26*new V(-.133f*lift,.186f*lift,-.573f*lift),
+                lowerDir26*Q.Euler(31*lift,14*lift,-18*lift));
+        }
         MoveSlip26();
         var book=Cover26.parent;
         float end=BookExitEnd26;
-        float back=1-Ease24(withdraw26,takeBook26?end*.74f:DeskCloseRelease26,end);
+        float back=1-Ease24(CloseTime61,TakingLedger61?3.02f:DeskCloseRelease26,end);
         float u=(reverse29?Ease24(deskTime29,0,.81f):Ease24(book24,0,.644f))*back;
-        if(!running&&!BookTurning24&&!copyPage26){
+        if(!running&&!BookTurning24&&!copyPage26&&!draggingSlip61){
             float Axis(KeyCode neg,KeyCode neg2,KeyCode pos,KeyCode pos2)=>
                 (Input.GetKey(pos)||Input.GetKey(pos2)?1:0)-(Input.GetKey(neg)||Input.GetKey(neg2)?1:0);
-            readZoom26=Mathf.Clamp01(readZoom26+Axis(KeyCode.S,KeyCode.DownArrow,KeyCode.W,KeyCode.UpArrow)*dt*1.65f);
+            readZoom26=Mathf.Clamp01(readZoom26+.20f*Input.mouseScrollDelta.y+Axis(KeyCode.S,KeyCode.DownArrow,KeyCode.W,KeyCode.UpArrow)*dt*1.65f);
             readPan26=Mathf.Clamp(readPan26+Axis(KeyCode.A,KeyCode.LeftArrow,KeyCode.D,KeyCode.RightArrow)*dt*2.15f,-1,1);
         }
-        float side=Mathf.SmoothStep(0,1,Mathf.Abs(readPan26))*Mathf.Sign(readPan26);
+        float focus=1-Ease24(withdraw26,0,.29f);
+        float side=focus*Mathf.SmoothStep(0,1,Mathf.Abs(readPan26))*Mathf.Sign(readPan26);
         var seat=reverse29?bookHome29:page=="Ledger"?lowerSeat26:book.position;
         var q=reverse29?bookDir29*Q.Euler(0,180,0):page=="Ledger"?lowerDir26:book.rotation;
         var dest=seat+q*new V(side*.118f,.536f,-.099f)*book.lossyScale.x;
@@ -210,52 +216,55 @@ public partial class Survey {
         if(page=="Record"&&oldEye24.y<1)camera.localPosition+=V.up*(.45f*Mathf.Sin(Mathf.PI*u));
         var want=Q.LookRotation(look-camera.position,q*V.forward);
         camera.localRotation=Q.Slerp(oldLook24,Q.Inverse(camera.parent.rotation)*want,u);
-        cam.fieldOfView=Mathf.Lerp(68,Mathf.Max(44.9f,58/Mathf.Max(1,cam.aspect))-10.5f*Mathf.SmoothStep(0,1,readZoom26),u);
+        cam.fieldOfView=Mathf.Lerp(68,Mathf.Max(44.9f,58/Mathf.Max(1,cam.aspect))-9.2f*focus*Mathf.SmoothStep(0,1,readZoom26),u);
     }
     void BookHand26(){
         if(reverse29&&deskTime29<watchReady29&&(withdraw26==0||withdraw26>=DeskCloseRelease26||book24==0)){
             TurnWatchByHand29();return;
         }
-        bool cover=book24<1.26f;
-        float u=cover?Ease24(book24,.143f,.437f)*(1-Ease24(book24,.847f,1.224f)):
-            Ease24(book24,1.287f,1.522f)*(1-Ease24(book24,1.894f,2.31f));
-        if(alreadyRead26||withdraw26>0)u=0;
-        if(TakingCarbon26&&withdraw26<1.18f&&carbonSlip26){
-            u=Ease24(withdraw26,.018f,.24f)*(1-Ease24(withdraw26,.93f,1.18f));
+        float close=CloseTime61;
+        if(carbonSlip26&&(grip61>0||TakingCarbon26&&close<0)){
+            float contact=TakingCarbon26?Ease24(withdraw26,.012f,.24f)*(1-Ease24(withdraw26,1.13f,1.43f)):0;
+            float u=Mathf.Max(grip61,contact);
             reach26.gameObject.SetActive(u>.008f);
-            if(u>.008f)ReachPose26(carbonSlip26.TransformPoint(new V(.42f,0,-.4f)),u,.67f,12,-24);
-            return;
-        }
-        if(withdraw26>0&&!takeBook26){
-            float leaf=book24>1.49f?Ease24(withdraw26,.025f,.20f)*(1-Ease24(withdraw26,.80f,.99f)):0;
-            float binding=book24>.445f?Ease24(withdraw26,.77f,.87f)*(1-Ease24(withdraw26,1.54f,1.83f)):0;
-            float weight=Mathf.Max(leaf,binding);
-            reach26.gameObject.SetActive(weight>.008f);
-            if(weight>.008f){
-                var leafGrip=Page26.TransformPoint(new V(.207f,.005f,-.109f));
-                var coverGrip=Cover26.TransformPoint(new V(.212f,.005f,-.109f));
-                ReachPose26(V.Lerp(leafGrip,coverGrip,binding/(leaf+binding)),weight,.55f,16,-26);
-            }
+            if(u>.008f)ReachPose26(carbonSlip26.TransformPoint(new V(.37f,0,-.34f)),u,.67f,12,-24);
             return;
         }
         if(withdraw26>0){
-            u=TakingCarbon26?Ease24(withdraw26,1.14f,1.25f)*(1-Ease24(withdraw26,1.49f,1.66f)):
-                Ease24(withdraw26,.018f,.19f)*(1-Ease24(withdraw26,1.43f,1.65f));
-            cover=true;
+            float sheet=book24>LeafStart61?Ease24(close,0,.14f)*(1-Ease24(close,.74f,1.02f)):0;
+            float binding=book24>CoverStart61?Ease24(close,.78f,.98f)*(1-Ease24(close,1.95f,2.13f)):0;
+            float pickup=TakingLedger61?Ease24(close,2.12f,GripStart61)*(1-Ease24(close,3.05f,3.41f)):0;
+            float weight=Mathf.Max(Mathf.Max(sheet,binding),pickup);
+            reach26.gameObject.SetActive(weight>.008f);
+            if(weight>.008f){
+                var leafGrip=Page26.TransformPoint(new V(.207f,-.002f,-.109f));
+                var coverGrip=Cover26.TransformPoint(new V(.212f,.005f,-.109f));
+                var point=pickup>0?Cover26.TransformPoint(new V(.021f,.005f,-.134f)):
+                    V.Lerp(leafGrip,coverGrip,binding/(sheet+binding));
+                ReachPose26(point,weight,pickup>0?.81f:.55f,pickup>0?-6:16,-26);
+            }
+            return;
         }
-        reach26.gameObject.SetActive(u>.008f);
-        if(u<=.008f)return;
-        var pos=(cover?Cover26:Page26).TransformPoint(new V(cover?.212f:.207f,.005f,-.109f));
-        float angle=cover?Ease24(book24,.445f,1.261f):Ease24(book24,1.493f,2.273f);
-        ReachPose26(pos,u,Mathf.Lerp(.29f,.732f,angle),32*angle,-26);
+        bool cover=book24<2.22f;
+        float reach=cover?Ease24(book24,.055f,CoverStart61)*(1-Ease24(book24,1.68f,2.19f)):
+            Ease24(book24,2.22f,LeafStart61)*(1-Ease24(book24,3.80f,LeafOpen61));
+        if(alreadyRead26)reach=0;
+        reach26.gameObject.SetActive(reach>.008f);
+        if(reach<=.008f)return;
+        var pos=(cover?Cover26:Page26).TransformPoint(new V(cover?.212f:.207f,cover?.005f:.002f,-.109f));
+        float angle=cover?CoverAngle61:LeafAngle61;
+        ReachPose26(pos,reach,Mathf.Lerp(.29f,.732f,angle),32*angle,-26);
     }
     bool BookHud26(){
-        if(!InBook26||copyPage26)return false;
+        if(!InBook26)return false;
         if(BookTurning24)return true;
-        string action=page=="Ledger"?"E  Bestandsbuch mitnehmen":page=="Carbon"&&!copy?"E  Durchschlag mitnehmen   Esc  Liegen lassen":"E  Schließen";
-        string tips=action+"      WASD / Pfeiltasten  Ansicht      Leertaste  Abschrift";
-        Text(tips,641,683,19,new Color(.035f,.028f,.02f),false,true);
-        Text(tips,640,682,19,ivory,false,true);
+        if(copyPage26||!paperReady61){
+            DrawTranscript61();return true;
+        }
+        string action=page=="Ledger"?"E  Buch nehmen    Esc  Hierlassen":page=="Carbon"&&!copy?"Durchschlag ziehen oder E    Esc  Hierlassen":"E  Schließen";
+        string tips=action+"       A / D  Seite       Mausrad  Zoom       Leertaste  Abschrift";
+        Text(tips,641,683,19,new Color(.035f,.028f,.02f),false,true,1184);
+        Text(tips,640,682,19,ivory,false,true,1184);
         return true;
     }
 }

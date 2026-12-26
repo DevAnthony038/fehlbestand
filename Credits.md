@@ -35,3 +35,7 @@ The setting, story, documents, shaders and new room fixtures were created for FE
 ## Bau 17
 
 Die neu modellierten Kessel-Unterbauten, die Tür zu Raum 13 und die Schleusentür sind projekteigene Modelle. Die Blender-Dateien und die für Unity exportierten Geometriedaten liegen in `ArtSource~`. Das FB-Monogramm ist das vom Projektinhaber bereitgestellte Programmsymbol. Die bestehende Zuordnung der Audiomaterialien, Schriften und Oberflächen bleibt unverändert.
+
+## Preview 0.1.4: original audio and artwork
+
+The new mechanical, paper, door, footstep and utility sounds and menu music use original generated Sound recordings, edited and mixed for FEHLBESTAND. The credited recordings and materials from previous previews remain attributed above. New bunker entrance and exit assets are original Blender work for this project.

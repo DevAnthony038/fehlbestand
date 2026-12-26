@@ -63,7 +63,8 @@ public partial class Survey {
   clock+=dt;
   {
    bool Cross(float t)=>before<t&&wake>=t;
-   if(Cross(1.68f))Sound(7,new Vector3(1.42f,1.3f,9.3f));
+   if(Cross(1.68f))Effect61(Next26("Anschlag"),hatchGrip38,.69f,1f,1f,23f);
+   if(Cross(1.99f))Effect61(Next26("Lichtbogen"),hatchGrip38,.59f,1f,1f,23f);
    if(Cross(dragFirst27)||Cross(dragSecond27)){
     WakeLampPose27(out Vector3 contact,out _);
     Foley26("Griff",contact,wakeScrapes27==0?.23f:.30f);

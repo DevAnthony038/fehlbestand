@@ -242,7 +242,7 @@ SubShader {
         base*=1-dirt;
     }
     if(_Probe>.5)return float4(base,1);
-    float3 light=roomLight(p,ns,v,src,1-rough,spec);
+    float3 light=roomLight(p,ns,v,src,1-rough,spec)+Desk61(p,ns);
     float depth=length(v);
     if(_Hand>.5){
         float3 r=normalize(v);

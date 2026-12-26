@@ -92,10 +92,18 @@ public partial class Survey {
      if(kind=="spiegelHand"){hasMirror19=true;EquipMirror19();}
      DrawHands19(1);DrawHands19(1);
      if(kind=="spiegelHand"){
-      if(!handMirror19||!handMirror19.gameObject.activeSelf||!glove.gameObject.activeSelf||torchBody.gameObject.activeSelf||
-         V.Distance(glove.TransformPoint(MirrorPalmSocket19),handMirror19.TransformPoint(MirrorHandleCenter19))>.004f)
+      if(!handMirror19||!handMirror19.gameObject.activeSelf||!mirrorGripHand50||!mirrorGripHand50.gameObject.activeSelf||glove.gameObject.activeSelf||torchBody.gameObject.activeSelf||
+         (mirrorGlove57? mirrorGripHand50.parent!=handMirror19 || mirrorGripHand50.GetComponent<MeshFilter>().sharedMesh!=mirrorGlove57 : V.Distance(mirrorGripHand50.TransformPoint(MirrorPalmSocket19),handMirror19.TransformPoint(MirrorHandleCenter19))>.004f)||
+         V.Distance(handMirror19.lossyScale,mirror19.lossyScale)>.001f||
+         handMirror19.GetComponent<MeshFilter>().sharedMesh!=mirror19.GetComponent<MeshFilter>().sharedMesh)
        throw new InvalidOperationException("Mirror handle missing or not seated in the palm");
-      Debug.Log("FB39 mirror grip seated in palm");
+      if(!mirrorGlove57){
+      V pad=mirrorGripHand50.InverseTransformPoint(mirrorGripHand50.GetChild(4).TransformPoint(ThumbPad55));
+      if(pad.x<.025f||Mathf.Abs(pad.y-MirrorPalmSocket19.y)>.012f||
+         Mathf.Abs(pad.z-MirrorPalmSocket19.z)>.026f)
+       throw new InvalidOperationException("Mirror thumb does not meet the stem above the other fingers");
+      Debug.Log("FB55 mirror control: thumb meets the shaft on the index side; original model and scale");
+      }else Debug.Log("FB57 mirror shares the Blender grip transform, table geometry and scale");
      }
      if(kind.StartsWith("griff")){
       float angle=float.Parse(kind.Substring(5),CultureInfo.InvariantCulture);

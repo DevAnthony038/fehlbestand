@@ -76,9 +76,10 @@ public partial class Survey{
   if(pick>=0&&pick+1<args.Length){captureSet19=","+args[pick+1]+",";images19=Application.isBatchMode;}
   glance19=System.Array.IndexOf(args,"-glance19")>=0;
   if(fast19){Application.targetFrameRate=-1;Time.captureDeltaTime=1f/60;}
+  if(StartCheck61(args))return;
   if(System.Array.IndexOf(args,"-local23")>=0){
     // Interactive QA uses this run's save files and never the player's own slot.
-    running=false;Focus19();return;
+    running=false;Focus19();NativeStart61(args);return;
   }
   if(System.Array.IndexOf(args,"-sweep26")>=0&&Application.isBatchMode){route.Enqueue(("00sweep",V.zero));return;}
   if(System.Array.IndexOf(args,"-field19")>=0&&Application.isBatchMode){route.Enqueue(("00field",V.zero));return;}
@@ -186,6 +187,7 @@ public partial class Survey{
  }
  bool photoDot25;
  void Replay(float dt){
+  if(RunCheck61())return;
   frames++;elapsed+=dt;
   if(route.Count==0){Debug.Log("Game peak="+meter.peak+" input="+meter.inputPeak+" scoreStopped="+!score.isPlaying+" types="+keySeq);meter.Save(folder+"/player.wav");Debug.Log("QA COMPLETE "+frames+" frames "+(Time.realtimeSinceStartup-started)+"s");Quit();return;}
   var (s,p)=route.Peek();
@@ -355,6 +357,11 @@ public partial class Survey{
    }
    bool tryHatch=elapsed>=3.75f&&elapsed-dt<3.75f;
    Control(dt,elapsed>=5.2f?Vector2.down:Vector2.zero,Vector2.zero,tryHatch,false);
+   void Shaft(float at,string id){
+    if(!proof24||elapsed<at||elapsed-dt>=at)return;
+    DrawHands19(0);Shot19(folder+"/"+id+".png");
+   }
+   Shaft(.05f,"einstieg56");Shaft(2.31f,"leiter56");Shaft(3.67f,"luke56");Shaft(4.37f,"griff56");Shaft(6.97f,"abstieg56");
    return;
   }
   if(s=="saumtest"){
@@ -592,7 +599,7 @@ public partial class Survey{
     if(bookId=="Liste22"||bookId=="Ledger")Still19(folder+"/"+(bookId=="Liste22"?"":"unten")+id+".png",1440);
     else if(proof24&&!cancel)Shot19(folder+"/"+(rear?s=="Record"?"Back":s:"")+bookId+id+".png");
    }
-   Frame(.746f,"buch24");Frame(1.397f,"vorsatz26");Frame(1.853f,"blatt24");Frame(2.449f,"offen24");
+   Frame(1.26f,"buch24");Frame(2.33f,"vorsatz26");Frame(3.35f,"blatt24");Frame(4.42f,"offen24");
    if(proof24&&bookId=="Liste22"&&!retreat&&!BookTurning24)Still19(folder+"/Sammelstelle45.png",1440);
    if(!retreat&&!BookTurning24){
     if(s=="carbonAgain39"){

@@ -66,6 +66,7 @@ float3 pool(float3 p,float3 n,float3 src,float3 tint,float strength){
     return tint*NetzLampe27(src)*(.04+.96*saturate(dot(n,d*rsqrt(len2))))*strength/(.79+len2);
 }
 float3 roomLight(float3 p,float3 n,float3 v,float3 src,float smoothness,float3 specular){
+    if(p.y< -60)return float3(.64,.66,.68)+saturate(dot(n,normalize(float3(-.48,.72,-.48))))*1.13;
     float3 vl=normalize(v);
     float3 ll=normalize(src-p);
     float range=length(v);

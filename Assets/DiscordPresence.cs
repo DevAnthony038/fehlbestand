@@ -26,7 +26,10 @@ internal static class DiscordPresence
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Start()
     {
-        if (Application.isBatchMode || Array.IndexOf(Environment.GetCommandLineArgs(), "-surveyQA") >= 0)
+        var args = Environment.GetCommandLineArgs();
+        bool automatedSurvey = Array.IndexOf(args, "-surveyQA") >= 0 &&
+            Array.IndexOf(args, "-local23") < 0;
+        if (Application.isBatchMode || automatedSurvey || Array.IndexOf(args, "-publicPresence") < 0)
             return;
 
         int pid;

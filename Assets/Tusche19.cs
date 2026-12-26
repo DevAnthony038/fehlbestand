@@ -127,7 +127,7 @@ public partial class Survey {
    f.normal.textColor=c;
    GUI.Label(new Rect(centred?x-width*.5f:x,y-fontSize*.86f,width+3,fontSize*1.72f),msg,f);
  }
- bool Pointing19=>page=="Title"||page=="Pause"||page=="Settings"||page=="End"||page=="Verloren"||page=="TorA22"||page=="TorB22"||page=="Zahl22"||page=="Plan"&&aligned;
+ bool Pointing19=>InBook26&&!BookTurning24&&page=="Carbon"&&!copy||AtBench61||page=="Title"||page=="Pause"||page=="Settings"||page=="End"||page=="Verloren"||page=="TorA22"||page=="TorB22"||page=="Zahl22"||page=="Plan"&&aligned;
  void Focus19(){
 
   Cursor.lockState=page==""&&!running?CursorLockMode.Locked:CursorLockMode.None;

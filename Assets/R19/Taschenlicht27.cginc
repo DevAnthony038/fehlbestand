@@ -2,6 +2,15 @@
 #define TASCHENLICHT27_INCLUDED
 float3 _Beam,_TorchOrigin27,_UVLamp,_UVOrigin27;
 float _NetzStufe27;
+float4 _Desk61;
+float3 Desk61(float3 p,float3 n){
+    float3 beamVec = p-_Desk61.xyz;
+    float d2=max(dot(beamVec,beamVec),.0001);
+    float3 dir=beamVec*rsqrt(d2);
+    float beam=smoothstep(.03,.81,dot(dir,normalize(float3(.21,-1,-.38))));
+    float shade=(.12+.88*beam)*(.16+.84*saturate(dot(n,-dir)));
+    return _Desk61.w*float3(1,.731,.395)*shade*2.7*(1-smoothstep(.25,1.3,d2))/(1+10*d2);
+}
 float NetzLampe27(float3 fixture){
     if(fixture.x>30)return 1;
     float stage=fixture.y>4.5?6:fixture.x>7.16?5:
@@ -22,6 +31,7 @@ float FlurSchein27(float3 p){
     return saturate(spread);
 }
 float NetzWand27(float3 p){
+    if(p.y<-60)return 1;
     return lerp(NetzLampe27(p),FlurSchein27(p),FlurEinfluss27(p));
 }
 float Torch27(float3 p,float3 n){

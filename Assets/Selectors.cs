@@ -59,7 +59,8 @@ public partial class Survey {
    int i=target[4]-48;stops[i]=(stops[i]+1)%4;Sound(15,knobs[i].position);return;
   }
   stroke=.5f;
-  if(powerStage<6){Say("Kein Strom am Relais. Der Schalter hängt am Eingang gegenüber der Wache.");return;}
+  if(!parts61.turned){Say("Die Welle unten dreht leer. Der Antrieb fehlt.");return;}
+  if(dimmed||powerStage<6){Say("Kein Strom am Relais. Der Schalter hängt am Eingang gegenüber der Wache.");return;}
   if(stops[0]!=pruefung25[0]||stops[1]!=pruefung25[1]||stops[2]!=pruefung25[2]){
    int seated=0;
    for(int i=0;i<stops.Length;i++)if(stops[i]==pruefung25[i])seated++;

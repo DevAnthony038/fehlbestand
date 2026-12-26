@@ -19,7 +19,7 @@ public partial class Survey{
   public string[] seen;
  }
  string SaveRoot19=>!string.IsNullOrEmpty(folder)?folder:Application.persistentDataPath;
- string StandFile=>Path.Combine(SaveRoot19,"Schutzraum26.json");
+ string StandFile=>Path.Combine(SaveRoot19,"Mechanik61.json");
  bool hasSave19,needSave19;
  float saveDelay19,lastAuto19,saveBadge19;
  string saveError19="";
@@ -46,7 +46,7 @@ public partial class Survey{
     ledger=collected,files=filing,venting=venting,copy=copy,contact=contacts,left=leftStop,right=rightStop,open=reveal==1,
     seen=events19.OrderBy(k=>k,StringComparer.Ordinal).ToArray()
   };
-  StandExtension(s,false);return s;
+  s.mechanisms=parts61;StandExtension(s,false);return s;
  }
  bool ValidFloor23(Stand19 s){
   var p=s.position;
@@ -61,14 +61,12 @@ public partial class Survey{
   return landing||stair;
  }
  Stand19 Read19(){
-  string legacy=Path.Combine(SaveRoot19,"Schacht19.json");
-  string prev=Path.Combine(SaveRoot19,"Schutzraum23.json");
-  foreach(var file in new[]{StandFile,StandFile+".bak",prev,prev+".bak",legacy,legacy+".bak"}){
+  foreach(var file in new[]{StandFile,StandFile+".bak"}){
    if(!File.Exists(file))continue;
    try{
     if(new FileInfo(file).Length>524288)continue;
     var state=JsonUtility.FromJson<Stand19>(File.ReadAllText(file));
-    if(state!=null&&(state.version==19||state.version==23)&&state.doors!=null&&(state.doors.Length==leaves.Length||state.doors.Length==5&&leaves.Length==7)&&
+    if(state!=null&&state.version==23&&state.mechanisms!=null&&state.mechanisms.Valid(state.acquired,state.phase)&&state.doors!=null&&(state.doors.Length==leaves.Length||state.doors.Length==5&&leaves.Length==7)&&
        state.dials!=null&&state.dials.Length==3&&state.water!=null&&state.water.Length==3&&state.angles!=null&&state.angles.Length==3&&
        ValidFloor23(state)&&
        state.phase>=0&&state.phase<=6&&state.phase%2==0&&state.jack>=-1&&state.jack<3&&
@@ -83,7 +81,7 @@ public partial class Survey{
     string path=StandFile;
     Directory.CreateDirectory(Path.GetDirectoryName(path));
     var state=Record19();
-    if(!ValidFloor23(state))return false;
+    if(!ValidFloor23(state)||!parts61.Valid(acquired,phase))return false;
     File.WriteAllText(path+".neu",JsonUtility.ToJson(state,true));
     if(File.Exists(path))File.Replace(path+".neu",path,path+".bak",true);
     else File.Move(path+".neu",path);
@@ -103,7 +101,7 @@ public partial class Survey{
    if(saveDelay19<=0&&!comparing&&motor.isGrounded)Save19();
  }
  void OnApplicationQuit(){
-  if(string.IsNullOrEmpty(folder)&&page!="Title"&&!InTitle&&page!="End"&&clock>5.02f&&!ascending)Save19();
+  if(!running&&page!="Title"&&!InTitle&&page!="End"&&clock>5.02f&&!ascending)Save19();
  }
  void Load19(){
   var s=Read19();
@@ -128,7 +126,7 @@ public partial class Survey{
   panel.position=panelOpen?V.right*.38f+panelRun:V.zero;catchBar.localRotation=Quaternion.Euler(panelOpen?90:0,0,0);
   photo=s.photo;section=s.section;note=s.note;tested=s.tested;reported=s.reported;aligned=s.aligned;located=s.located;
   if(s.acquired){
-    acquired=true;uvLamp.GetComponent<BoxCollider>().enabled=false;uvLamp.SetParent(cam.transform,false);uvLamp.gameObject.SetActive(false);
+    acquired=true;uvLamp.localScale=uvScale61;uvLamp.GetComponent<BoxCollider>().enabled=false;uvLamp.SetParent(cam.transform,false);uvLamp.gameObject.SetActive(false);
     uvOn=s.uv;selectedUV19=s.uvChoice19||uvOn;
   }
   torch=s.light;
@@ -152,7 +150,7 @@ public partial class Survey{
   blind.position=blindHome-V.up*.39f*reveal;liftScreen.position=screenHome+V.left*1.74f*opening;
   ContactPoses();MoveLift(1);
   if(s.seen!=null)foreach(string k in s.seen)events19.Add(k);
-  StandExtension(s,true);
+  StandExtension(s,true);Reset61(s.mechanisms);
   if(s.upper){
     ride=1;PoseLift25(1);SetUpperSky23(8);
     records22=s.upperRecords;count22=s.headCount;stair22=s.serviceOpen;

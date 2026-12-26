@@ -30,8 +30,7 @@ public partial class Survey {
         motor.Move(V.up*(floor-car.position.y));
         PoseLift25(ride);
         Physics.SyncTransforms();
-        if(before<.115f&&ride>=.115f)Sound(7,car.position+new V(20.85f,-1.84f,26.52f));
-        if(before<.885f&&ride>=.885f)Sound(3,car.position+new V(20.85f,-1.84f,28.74f));
+        CarryAudio61(before,ride);
         if(before<.71f&&ride>=.71f)SetUpperSky23(floor);
         if(ride<1)return;
         ascending=false;RequestStand();
