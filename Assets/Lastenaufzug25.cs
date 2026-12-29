@@ -10,7 +10,7 @@ public partial class Survey {
         float height=8*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.121f,.881f,t));
         car.position=V.up*height;
         Shader.SetGlobalFloat("_Korb25",height-3);
-        call25.localPosition=new V(.666f+.022f*Mathf.Sin(Mathf.PI*Mathf.Clamp01(t/.044f)),1.45f,-.08f);
+        call25.localPosition=new V(.666f+.022f*Mathf.Sin(Mathf.PI*Mathf.Clamp01((descending25?1-t:t)/.044f)),1.45f,-.08f);
         for(int j=0;j<2;j++){
             float extent=j==0?Ease24(t,.014f,.113f):1-Ease24(t,.892f,.997f);
             var grid=gateGrid25[j];
@@ -24,16 +24,19 @@ public partial class Survey {
     }
     void Carry25(float dt){
         float before=ride;
-        ride=Mathf.Min(1,ride+dt/7.23f);
+        ride=Mathf.MoveTowards(ride,descending25?0:1,dt/7.23f);
         float floor=8*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.121f,.881f,ride));
-        // Advance the grounded controller before raising its floor. Ordinary walking and looking run afterwards.
-        motor.Move(V.up*(floor-car.position.y));
+        float delta=floor-car.position.y;
+        // On descent, lower the floor before moving the grounded controller.
+        if(!descending25)motor.Move(V.up*delta);
         PoseLift25(ride);
         Physics.SyncTransforms();
-        CarryAudio61(before,ride);
+        if(descending25)motor.Move(V.up*delta);
+        CarryAudio61(descending25?1-before:before,descending25?1-ride:ride);
         if(before<.71f&&ride>=.71f)SetUpperSky23(floor);
-        if(ride<1)return;
-        ascending=false;RequestStand();
-        Sound(12,call25.position);Say("Ein Luftzug. Aber die Treppe ist noch hinter der Schleuse.",5);
+        if(before>=.71f&&ride<.71f){cam.backgroundColor=bunkerSky;cam.clearFlags=bunkerClear;if(cam.TryGetComponent<Skybox>(out var sky)&&sky.material==dawn24)sky.material=null;}
+        if(descending25?ride>0:ride<1)return;
+        bool down=descending25;ascending=descending25=false;RequestStand();
+        Sound(12,call25.position);Say(down?"Wieder unten.":"Ein Luftzug. Aber die Treppe ist noch hinter der Schleuse.",5);
     }
 }

@@ -34,18 +34,38 @@ float NetzWand27(float3 p){
     if(p.y<-60)return 1;
     return lerp(NetzLampe27(p),FlurSchein27(p),FlurEinfluss27(p));
 }
+sampler2D _Range63;
+float4x4 _Cone63;
+float _Cast63;
+float Cone63(float3 p,float3 n,float3 dir){
+    if(_Cast63<.5)return 1;
+    float3 view=mul(_Cone63,float4(p,1)).xyz;
+    float z=-view.z;
+    if(z<=.033)return 0;
+    float2 uv=.5+view.xy/(1.376*z);
+    float bias=.0034+.0019*z*(1+2.4*(1-saturate(dot(-dir,n))));
+    float2 tap=float2(.59375,.59375)/640;
+    float4 block;
+    block.x=tex2D(_Range63,uv+tap).r;
+    block.y=tex2D(_Range63,uv-tap).r;
+    block.z=tex2D(_Range63,uv+float2(-tap.x,tap.y)).r;
+    block.w=tex2D(_Range63,uv+float2(tap.x,-tap.y)).r;
+    return dot(smoothstep(-.004,0,16*block-(z-bias)),.25);
+}
 float Torch27(float3 p,float3 n){
     float3 ray=p-_TorchOrigin27;
     float d2=max(dot(ray,ray),.0001);
     float3 fromLamp=ray*rsqrt(d2);
     float aim=dot(fromLamp,_Beam);
     float spot=.37*smoothstep(.864,.966,aim)+.63*smoothstep(.948,.994,aim);
-    return 2.45*spot*saturate(dot(n,-fromLamp)+.17)/(1+.13*d2);
+    if(aim<.863)return 0;
+    return Cone63(p,n,fromLamp)*2.45*spot*saturate(dot(n,-fromLamp)+.17)/(1+.13*d2);
 }
 float UV27(float3 p,float3 n){
     float3 ray=p-_UVOrigin27;
     float d2=max(dot(ray,ray),.0001);
     float3 fromLamp=ray*rsqrt(d2);
-    return smoothstep(.846,.986,dot(fromLamp,_UVLamp))*saturate(dot(n,-fromLamp)+.14)/(1+.18*d2);
+    if(dot(fromLamp,_UVLamp)<.845)return 0;
+    return Cone63(p,n,fromLamp)*smoothstep(.846,.986,dot(fromLamp,_UVLamp))*saturate(dot(n,-fromLamp)+.14)/(1+.18*d2);
 }
 #endif

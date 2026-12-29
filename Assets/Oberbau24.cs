@@ -16,7 +16,7 @@ public partial class Survey {
         var leaf=watch?false22:exit22;var handle=watch?falseHandle24:exitHandle24;
         if(!leaf||!handle)return;
         var side=watch?-1:1;
-        handle.localRotation=Quaternion.Euler(0,0,(watch?180:0)+side*49*Ease24(t,0,.25f));
+        handle.localRotation=Quaternion.Euler(0,0,!watch&&stair22?-92:(watch?180:0)+side*49*Ease24(t,0,.25f));
         // The stairs rise immediately behind B. Both leaves open out into the vestibule.
         var pivot=new V(1.308f*side,0,-.147f);
         float angle=87*Ease24(t,.19f,.963f)+1.2f*Mathf.Sin(Mathf.PI*Ease24(t,.828f,1));
@@ -41,16 +41,16 @@ public partial class Survey {
         for(int i=0;i<drawers24.Length;i++){
             var slide=drawers24[i];if(!slide)continue;
             var at=slide.localPosition;
-            float z=(i<3?4.444f:8.444f)-(Unlatched24(i)?.385f:0);
+            float z=(i<3?4.444f:8.444f)-(Unlatched24(i)?(i==4?.528f:.385f):0);
             if(at.z==z)continue;
-            at.z=Mathf.MoveTowards(at.z,z,dt*.844f);
+            at.z=Mathf.MoveTowards(at.z,z,dt*(i==4?1.11f:.844f));
             slide.localPosition=at;
             drawerBusy24|=at.z!=z;
         }
     }
     bool ClearDrawer24(int index){
         var p=drawers24[index].InverseTransformPoint(transform.position);
-        if(Mathf.Abs(p.x)>.625f||p.z<-.83f)return true;
+        if(Mathf.Abs(p.x)>.625f||p.z<(index==4?-.939f:-.83f))return true;
         QueueWords19("Zum Aufziehen brauche ich einen Schritt Platz.",2);return false;
     }
     void ToggleDrawer24(int i){

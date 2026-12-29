@@ -47,10 +47,11 @@ public partial class Survey {
       lockerSeven19.localRotation=Quaternion.Euler(0,-98*Mathf.SmoothStep(0,1,letterAngle19),0);
     }
    }
+   if(wheelPick76)wheelPick76.enabled=!parts61.crank&&letterOpen19&&letterAngle19>.9f;
    LaundryTick19(dt);
  }
  string WestPrompt19(){
-   if(target=="Feldpost")return LetterMoving19?"":letterOpen19?"Spind schließen":"Spind 7 öffnen";
+   if(target=="Feldpost")return LetterMoving19?"":letterOpen19?"Spind schließen":parts61.wardOpen?"Spind 7 öffnen":"Schloss von Spind 7 prüfen";
    if(target=="Naht")return "Wäschezeichen prüfen";
    if(target=="Spiegel")return "Taschenspiegel nehmen";
    if(target=="Bettrost")return bedToken19?"":hasMirror19?"Spiegel unter den Rost halten":"Schlüsselhalter prüfen";
@@ -66,6 +67,7 @@ public partial class Survey {
      EquipMirror19();Say("Ein Taschenspiegel. Mit 3 nehme ich ihn in die Hand.");return true;
    }
    if(target=="Feldpost"){
+     if(!parts61.wardOpen){Inspect61(View61.Locker);return true;}
      if(!LetterMoving19){
       var p=lockerSeven19.parent.InverseTransformPoint(transform.position);
       if(p.z<1.17f&&p.x>-.634f&&p.x<.56f){Say("Die Tür schwenkt nach außen.");return true;}
@@ -77,7 +79,7 @@ public partial class Survey {
    if(target=="Naht"){Say("Das Wäschezeichen trägt dieselbe Nummer wie Bett und Spind: 07.");return true;}
    if(target=="Bettrost"){
     if(!bedToken19){
-     if(!hasMirror19)Say("Unter dem Rost sind beschriftete Schlüsselhalter. Von hier kann ich sie nicht lesen. Auf dem Verbandtisch lag ein Spiegel.");
+     if(!hasMirror19)Say("Die Schrift sitzt auf der Unterseite. Von hier sehe ich nichts.");
      else BeginSearch19();
     }
     return true;
@@ -153,7 +155,7 @@ public partial class Survey {
      if(use&&Mathf.Abs(shift19-slot19)+Mathf.Abs(shiftZ19-row19)<.011f){
        if(BedTags19[slot19+1,row19+1]==BedNumber19){
         bedToken19=true;bedKey19.gameObject.SetActive(false);returning19=true;
-        Sound(15,mirror19.position);Say("Halter 07 passt zu Bett 07. Das ist der Schlüssel zur Wäschekammer.");
+        Sound(15,mirror19.position);Say("Auf dem Bart ist noch die Sieben zu sehen.");
        }else{
         reflectionMessage19="Dieser Halter gehört zu einem anderen Bett.";Sound(7,mirror19.position);
        }

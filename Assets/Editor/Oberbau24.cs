@@ -13,7 +13,7 @@ public static partial class Production19 {
             int index=3*i+j+1;
             var drawer=Model(r,"Schalterlade23",P(x+j*.754f,.611f,z+1.444f),0,"Schubkasten "+index);
             Hit(drawer,index==4?"Auszug22":"Lade24"+index,P(0,0,-.041f),P(.693f,.331f,.129f));
-            Sign(drawer,new[]{"Marken","Vordrucke","Rückgabe","Ablage","Kopfzahl","Schlüssel"}[index],P(0,.038f,-.0494f),0,.017f,.18f,"372D21");
+            Sign(drawer,new[]{"Marken","Vordrucke","Rückgabe","Ablage","Stückzahl","Schlüssel"}[index],P(0,.038f,-.0494f),0,.017f,.18f,"372D21");
             game.drawers24[index]=drawer;
             if(index==4)game.slide22=drawer;
             if(index==2||index==5)continue;
@@ -42,7 +42,7 @@ public static partial class Production19 {
             var rack=Model(r,"Hutleiste24",P(x,1.862f,z-2.248f));
             Model(rack,"Wollschal24",P(-.616f,0,0));
             Sign24(r,"Abholung",P(x,1.369f,z-2.222f),180,.79f,.076f);
-            Sign(board,"Wer keine Marke trägt, wird einzeln eingetragen.\n\nKopfzahl ins Abgangsbuch.",P(0,-.115f,-.054f),0,.055f,1.39f,"463729");
+            Sign(board,"Kisten ohne Marke gesondert eintragen.\n\nStückzahl ins Abgangsbuch.",P(0,-.115f,-.054f),0,.055f,1.39f,"463729");
             var book=Model(t,"Abgangsbuch23",P(-.048f,.9032f,.291f),-6);
             game.binding24=Model(book,"Abgangsdeckel23",P(0,.044f,0));
             game.folio24=Model(book,"Abgangsblatt23",P(0,.0416f,0));

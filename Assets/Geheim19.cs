@@ -23,25 +23,25 @@ public partial class Survey {
  }
  string BookPrompt19(){
   if(pin19>=0||ShelfInMotion19)return "";
-  if(target=="Regalzug")return bookOpen19?"Regal schließen":"Regal zurückschieben";
+  if(bookOpen19)return "";
   if(target.Length!=5||!target.StartsWith("Band"))return "";
   int i=target[4]-48;
   if(i<0||i>2||bookPins19==null||i>=bookPins19.Length||!bookPins19[i])return "";
-  if(bookOpen19)return i==2?"Band zurückdrücken":"";
+  if(i==2)return "Leeres Fach untersuchen";
   return new[]{"Wachbuch","Belegung","Fundsachen"}[i]+" vorziehen";
  }
  bool PullBook19(){
   if(BookPrompt19()=="")return false;
-  bool back=target=="Regalzug";
   var p=transform.position;
   if(p.x>15.77f&&p.x<17.16f&&p.z>=12.86f&&p.z<17.28f){
    Say("Hier stehe ich dem Regal im Weg.");return true;
   }
-  pin19=back?2:target[4]-48;
+  if(target=="Band2"){Inspect61(View61.Track);return true;}
+  pin19=target[4]-48;
   pull19=0;
   latch19=bookOpen19;
   Foley26("Griff",eye+cam.transform.forward,.62f);
-  if(!assigned)Say("Der Ring sitzt fest. Unter dem Meldepult läuft ein Draht zum Regal.");
+  if(!assigned)Say("Ein abgegriffener Buchrücken.");
   else if(pin19!=2)Say("Der Einband federt zurück.");
   if(running)Debug.Log("FB19 "+target+" interlock="+assigned+" open="+bookOpen19);
   return true;
@@ -53,7 +53,7 @@ public partial class Survey {
    var tug=Ease24(pull19,.091f,.246f)*(1-Ease24(pull19,.398f,.67f));
    var bail=BookBail26(pin19);
    if(bail)bail.localRotation=Quaternion.Euler(-68*tug+6*Mathf.Sin(2*Mathf.PI*Ease24(pull19,.608f,.78f)),0,0);
-   bool release=assigned&&pin19==2;
+   bool release=assigned&&parts61.track&&pin19==2;
    if(!release)k*=Mathf.SmoothStep(1,0,Mathf.Clamp01((pull19-.43f)/.32f));
    float angle=latch19?22*(1-k):(release?22:assigned?11:3)*k;
    SeatPin29(pin19,angle);
@@ -62,7 +62,7 @@ public partial class Survey {
     Foley26("Marke",bail?bail.position:bookPins19[pin19].position,.379f);
     pin19=-1;
     if(release){
-     bookOpen19=!latch19;
+     bookOpen19=true;
      Sound(12,new V(16.55f,-1.45f,14.4f));
      RequestStand();
     }

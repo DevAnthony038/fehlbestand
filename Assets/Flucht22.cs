@@ -13,8 +13,9 @@ public partial class Survey {
  string Ask22(){
   if(target.StartsWith("Lade24"))return Unlatched24(target[6]-'0')?"Schubfach schließen":"Schubfach aufziehen";
   switch(target){
+   case "Schaltwerk121":return "Schaltkasten der Hofstiege";
    case "Liste22":return "Abgangsliste lesen";
-   case "Auszug22":return (records22&2)==0?"Kopfzahl einstellen":Unlatched24(4)?"Schubfach schließen":"Nachtrag herausziehen";
+   case "Kassette85":case "Auszug22":return Unlatched24(4)?Dossier85?"Schubfach schließen":"Plankassette untersuchen":"Planarchiv aufziehen";
    case "Plan22":return "Grundriss vergleichen";
    case "TorB22":return "Notausgang prüfen";
   }
@@ -25,58 +26,27 @@ public partial class Survey {
   if(target.StartsWith("Lade24")){ToggleDrawer24(target[6]-'0');return true;}
   switch(target){
    case "Liste22":records22|=1;StartList24();break;
-   case "Auszug22":
-    if((records22&1)==0){Say("Eine Zahl fehlt. Ich brauche die Abgangsliste.");break;}
+   case "Kassette85":case "Auszug22":
     if(drawerBusy24)break;
-    if(Unlatched24(4)){ToggleDrawer24(4);break;}
-    if(!ClearDrawer24(4))break;
-    if((records22&2)!=0){ToggleDrawer24(4);Open("Auszug22");}
-    else {rejected24=false;EnterDial26();}
+    if(!Unlatched24(4)||Dossier85)ToggleDrawer24(4);
+    else Inspect61(View61.Archive);
     break;
-   case "Plan22":if((records22&2)!=0)records22|=4;Open("Plan22");break;
+   case "Plan22":
+    if(!Dossier85)Say("Am Brett sind zwei Klemmen frei. Die Pläne liegen im Archivfach darunter.");
+    else Inspect61(View61.Compare);
+    break;
    default:
     if(stair22){QueueWords19("Der Notausgang zur Hofstiege ist frei.",2);break;}
-    if(records22!=7){Say("Erst die Liste, den Nachtrag und den Plan vergleichen.");break;}
-    if(!Save19())QueueWords19("Der letzte Stand ließ sich nicht sichern.",4);
-    Open(target);break;
+    if(records22!=7){Say("Die Unterlagen der Luftwache fehlen mir noch.");break;}
+    if(!Save19()){Say("Den Kontrollpunkt konnte ich nicht sichern. Noch einmal versuchen.",3);break;}
+    Inspect61(View61.Release);break;
   }
   return true;
  }
  bool Choice22(float dt,bool press,bool enter,bool escape){
   if(ReadChoice26(escape,press,enter))return true;
-  if(page=="Zahl22"){
-   if(escape){LeaveDial26(false);return true;}
-   if(!running){
-    float wheel=Input.mouseScrollDelta.y;
-    if(Input.GetKeyDown(KeyCode.LeftArrow)||wheel<0)Dial22(-1);
-    if(Input.GetKeyDown(KeyCode.RightArrow)||wheel>0)Dial22(1);
-   }
-   if(press||enter)CheckTotal24();
-   return true;
-  }
-  if(page=="Verloren"){
-   defeat26+=dt;
-   Shader.SetGlobalFloat("_Loss26",Ease24(defeat26,0,.98f));
-   if((enter||press)&&defeat26>=.64f)Retry23();
-   return true;
-  }
-  if(page!="TorA22"&&page!="TorB22")return false;
-  if(escape||press)Open("");
-  else if(enter){
-   if(page=="TorA22"){
-    Open("");Foley26("Griff",falseHandle24.position,.42f);
-    StartReach26("TorA22",falseHandle24,new V(-.105f,0,-.119f),.52f);
-    Say("A ist nur der Einlass.",1.5f);
-   }else{
-    Sound(7,eye);StartReach26(page,exitHandle24,new V(-.105f,0,-.119f),.674f);
-    stair22=true;gate24=0;Open("");Debug.Log("FB22 service stair");
-   }
-  }
-  return true;
- }
- void Retry23(){
-  entering24=false;gate24=0;SetGate24(true,0);guard22.gameObject.SetActive(false);Open("");
-  Debug.Log("FB22 retry "+transform.position+" records="+records22);
+  if(page=="Verloren"){Epilogue86(dt,enter||press);return true;}
+  return false;
  }
  void Dial22(int n){slideKnob26=.188f*n;rejected24=false;count22=(count22+n+20)%20;Foley26("Marke",eye,.51f,true);}
  bool Paper22(){
@@ -89,7 +59,7 @@ public partial class Survey {
    return true;
   }
   if(!page.EndsWith("22"))return false;
-  if(page.StartsWith("Tor"))GateQuestion24();else ReadRegister24();
+  ReadRegister24();
   return true;
  }
 }

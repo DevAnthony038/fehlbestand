@@ -79,7 +79,8 @@ public partial class Survey{
   if(StartCheck61(args))return;
   if(System.Array.IndexOf(args,"-local23")>=0){
     // Interactive QA uses this run's save files and never the player's own slot.
-    running=false;Focus19();NativeStart61(args);return;
+    running=false;Focus19();NativeStart61(args);
+    artTest79=Application.isBatchMode&&SilentDiagnostics49&&System.Array.IndexOf(args,"-orte79")>=0;return;
   }
   if(System.Array.IndexOf(args,"-sweep26")>=0&&Application.isBatchMode){route.Enqueue(("00sweep",V.zero));return;}
   if(System.Array.IndexOf(args,"-field19")>=0&&Application.isBatchMode){route.Enqueue(("00field",V.zero));return;}
@@ -89,15 +90,15 @@ public partial class Survey{
   void Aim(string s,float x=0,float y=0,float z=0)=>route.Enqueue((s,new V(x,y,z)));
   void Pair(string id,float x,float y,float z){Aim("#"+id,x,y,z);Aim("#"+id+"Lit",x,y,z);}
   void FinalChoice(){
-   Go(20.12f,39);Aim("#choice22",21.2f,6.4f,40.8f);Go(20.12f,40.16f);Aim("sealed22");
-   Go(21.58f,39);Go(21.58f,40.16f);Aim("TorB22",21.58f,6.4f,40.8f);Aim("hof26");Go(21.58f,45.55f);Aim("finish");
+   Go(20.12f,39);Aim("#choice22",21.2f,6.4f,40.8f);Go(20.12f,39.73f);Aim("sealed22");
+   Go(21.58f,39);Go(21.58f,40.16f);Aim("werkEnd86");Aim("hof26");Go(21.58f,47.88f);Aim("stand19");Aim("landing116");Go(21.67f,48.79f);Aim("finish");
   }
   if(System.Array.IndexOf(args,"-resume23")>=0){Aim("resume23");FinalChoice();return;}
-  Aim("settings");Aim("start");Aim("wake");Aim("entry38");
+  Aim("settings");Aim("start");Aim("anlauf89");Aim("wake");Aim("entry38");
   if(System.Array.IndexOf(args,"-pace26")>=0){Aim("pace26");return;}
   if(System.Array.IndexOf(args,"-klang26")>=0){Aim("klang26");return;}
   Aim("taster19");if(glance19){Aim("#stift",-.91f,1.38f,6.18f);Aim("#stiftLit",-.91f,1.38f,6.18f);Aim("lichttest");return;}if(folder.EndsWith("bench")){Aim("#spawnBench",-.95186f,1.4605f,5.62152f);return;}Aim("#spawn",-.95186f,1.4605f,5.62152f);Aim("#intake",-1,1.55f,4);Go(0,2);Pair("planFrame",-1.85f,1.56f,2.77f);Aim("Plan",-1.85f,1.55f,2.77f);
-  Go(0,5);Pair("01hall",-2,1.3f,5.17f);Pair("02seal",2,1.3f,5);Aim("auf26",2.08f,1.12f,5.42f);Go(3.21f,5);Go(4.32f,5);Aim("shutStore",2.73f,1.12f,4.19f);Aim("#closedStore",2,1.24f,5);Aim("openStore",2,1.1f,5);Go(3.21f,5);Aim("#storesWide",6,1.2f,5);Go(4.84f,5);Aim("#stores",6.34f,1.05f,4.2f);Aim("Stores",6.94f,1.56f,5.78f);Aim("Lampenfach",6.23f,1.43f,4.087f);Aim("fach26");Aim("#lamp",6.418f,1.09f,3.86f);Aim("Prueflampe",6.418f,1.09f,3.86f);Go(0,5);Aim("#sign",-1.82f,1.74f,6.53f);Aim("#tag",2,1.44f,5);Aim("auf26",-2.08f,1.12f,5.39f);Go(-4.84f,5);Aim("#watch",-7,1.54f,5);Aim("#frame",-6.94f,1.8f,5.27f);Aim("Photo",-7,1.56f,5);Aim("Record",-6.94f,1.55f,6.94f);Aim("Record",-5.62f,.878f,5.04f);
+  Go(0,5);Pair("01hall",-2,1.3f,5.17f);Pair("02seal",2,1.3f,5);Aim("auf26",2.08f,1.12f,5.42f);Go(3.21f,5);Go(4.32f,5);Aim("shutStore",2.73f,1.12f,4.19f);Aim("#closedStore",2,1.24f,5);Aim("openStore",2,1.1f,5);Go(3.21f,5);Aim("#storesWide",6,1.2f,5);Go(4.84f,5);Aim("#stores",6.34f,1.05f,4.2f);Aim("Stores",6.94f,1.56f,5.78f);Go(4.88f,5);Aim("werkChest");Go(0,5);Aim("#sign",-1.82f,1.74f,6.53f);Aim("#tag",2,1.44f,5);Aim("auf26",-2.08f,1.12f,5.39f);Go(-4.84f,5);Aim("#watch",-7,1.54f,5);Aim("#frame",-6.94f,1.8f,5.27f);Aim("Photo",-7,1.56f,5);Aim("Record",-6.94f,1.55f,6.94f);Aim("Record",-5.62f,.878f,5.04f);
   Go(-4.84f,6.62f);Go(-6.51f,6.62f);Go(-6.51f,5.97f);Aim("watchLamp29");
   Aim("Record",-5.62f,.878f,5.04f);
   if(System.Array.IndexOf(args,"-watchCases29")>=0){
@@ -106,23 +107,11 @@ public partial class Survey{
    Aim("darkRear29",-5.62f,.878f,5.04f);Aim("watchLamp29");
   }
   Go(-6.51f,6.62f);Go(-4.84f,6.62f);Go(-4.84f,5);
+  Go(-4.46f,5.65f);Aim("werkLamp");Aim("werkWatch");Aim("werkPair");Go(-4.84f,5);
   Aim("#wood",-6.5f,.84f,5);Aim("#rack",-4.6f,1.2f,2.7f);
   Go(-4.23f,3.83f);Aim("#watchSide",-6.35f,1.17f,5.25f);Go(-4.23f,5);Pair("01room",-2,1.29f,5.16f);
-  Go(0,3.8f);Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOn46");Aim("#fuse",1.687f,1.34f,3.81f);Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOff46");Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOn46");Go(0,5);if(grain==0){Go(0,19);Aim("auf26",2.08f,1.12f,18.6f);Go(4.84f,19);Aim("early",6.292f,1.2f,18.48f);Go(0,19);Go(0,5);}Aim("pause");Aim("english");Aim("long");Aim("caption");Aim("#wall",-1.92f,1.23f,6.72f);Aim("#hall",.17f,1.3f,13);Aim("blick");Go(0,8.5f);Aim("#bucket",-1.47f,.27f,8.32f);Aim("#bucketLit",-1.47f,.27f,8.32f);Aim("#splashLit",-1.47f,.27f,8.32f);Aim("#leak",-1.47f,2.54f,8.32f);Aim("#surface",-1.91f,1.19f,8.6f);Go(-1.25f,11.55f);Aim("align",2,1.4f,12);Aim("#comparison",2,1.4f,12);Aim("#lockersLit",1.24f,1.32f,12);Go(0,11.67f);Go(0,12);Aim("auf26",-2.08f,1.12f,12.41f);Go(-3.21f,12);Aim("#wardWide",-6,1.2f,12);Go(-4.84f,12);Aim("#infirmary",-6.32f,1.2f,12);Aim("Tag",-6.94f,1.56f,12);Aim("Spiegel",-6.29f,1.009f,12.51f);Go(0,12);Go(0,19);Aim("auf26",-2.08f,1.12f,19.41f);Go(-3.21f,19);Aim("#bunksWide",-6,1.2f,19);Go(-4.84f,19);Aim("#barracks",-6.34f,1.22f,19);Aim("Feldpost",-6.34f,1.24f,19);Aim("stand19");Pair("schrank7",-6.63f,1.13f,19);Aim("Brief",-6.81f,1.22f,19);Aim("Naht",-6.51f,.597f,19);
-  Go(-4.624f,18.55f);Pair("bett7",-4.624f,.54f,17.42f);Aim("Bettrost",-4.624f,.484f,17.49f);
-  Aim("suchen");Aim("stand19");Go(-5.96f,19.86f);Go(-5.94f,20.44f);
-  Aim("Türblatt",-7.23f,1.12f,20.43f);Aim("tuerwest");Go(-9.92f,20.45f);Go(-9.92f,19);Aim("#waesche",-12.23f,1.16f,19);
-  Aim("Wäschekarte",-12.63f,1.71f,20.102f);Aim("Mangeltuch",-11.67f,1.132f,18.863f);
-  Go(-9.92f,12);Go(-10.97f,12);
-  Aim("Hahn0",-12.369f,1.298f,12.647f);Aim("tapBad26");Aim("Hahn1",-12.369f,1.298f,11.894f);Aim("tapGood26");
-  Go(-11.337f,11.91f);Pair("washed26",-12.18f,.691f,11.894f);Aim("stand19");
-  Go(-9.92f,12);Go(-9.92f,18.87f);
-  Go(-9.92f,18.12f);Aim("Mangelrad",-11.917f,.995f,18.123f);Aim("mangelstill");
-  Go(-9.92f,18.87f);Aim("Mangeltuch",-11.67f,1.132f,18.863f);
-  Go(-10.02f,19.86f);Aim("Leinen37",-10.018f,.721f,21.070f);
-  Aim("stand19");Aim("saumtest");
-  Go(-9.92f,12);Aim("#wannen",-11.61f,1.1f,12);Go(-9.76f,13.87f);Aim("Türblatt",-7.29f,1.14f,13.87f);Aim("tuerost");Aim("stand19");
-  Go(-5.95f,13.83f);Go(-5.73f,12);Go(0,12);Go(0,19);Go(0,11.67f);Aim("#marks",.38f,0,11.86f);Aim("#before",1.6f,1.5f,12);Pair("03seal",-2,1.3f,12);
+  Go(0,3.8f);Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOn46");Aim("#fuse",1.687f,1.34f,3.81f);Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOff46");Aim("Toggle",1.687f,1.19f,3.81f);Aim("lightOn46");Go(0,5);if(grain==0){Go(0,19);Aim("auf26",2.08f,1.12f,18.6f);Go(4.84f,19);Aim("early",6.292f,1.2f,18.48f);Go(0,19);Go(0,5);}Aim("pause");Aim("english");Aim("long");Aim("caption");Aim("#wall",-1.92f,1.23f,6.72f);Aim("#hall",.17f,1.3f,13);Aim("blick");Go(0,8.5f);Aim("#bucket",-1.47f,.27f,8.32f);Aim("#bucketLit",-1.47f,.27f,8.32f);Aim("#splashLit",-1.47f,.27f,8.32f);Aim("#leak",-1.47f,2.54f,8.32f);Aim("#surface",-1.91f,1.19f,8.6f);Go(-1.25f,11.55f);Aim("align",2,1.4f,12);Aim("#comparison",2,1.4f,12);Aim("#lockersLit",1.24f,1.32f,12);Go(0,11.67f);Go(0,12);Go(0,19);Go(0,11.67f);Aim("#marks",.38f,0,11.86f);Aim("#before",1.6f,1.5f,12);Pair("03seal",-2,1.3f,12);
+  Go(-.314f,12);Aim("werkDrive");
   Aim("Test",1.013f,.973f,12);Aim("#rejected",1,1.22f,12);
   for(int i=0;i<3;i++)for(int j=0;j<new[]{1,3,2}[i];j++)Aim("Dial"+i,1.045f,1.39f,11.43f+i*.57f);
   Aim("#selectors",1,1.28f,12);Aim("Test",1.013f,.973f,12);Aim("rail");Aim("#after",2,1.4f,12);Aim("Hatch",2,1.3f,12);Aim("#entry",5,1.3f,12);Pair("04hall",2,1.32f,11.88f);
@@ -136,42 +125,45 @@ public partial class Survey{
   Aim("Rueckstellen",5.41f,.786f,14.536f);Aim("pumpeNull");
   for(int j=0;j<3;j++){Tank(j);Aim("fluss");}
   Aim("#gleichLit",3.66f,1.532f,14.2f);Aim("waage");Go(3.66f,12);
-  Go(0,12);Go(0,19);Go(0,20.72f);Aim("#relief",0,1.6f,22.9f);Go(0,22.03f);Pair("beak",-.08f,2.2f,22.77f);Go(0,20.72f);Go(0,19);Pair("05seal",-2,1.3f,19);Pair("06hall",2,1.3f,19);Aim("auf26",2.08f,1.12f,18.6f);Go(4.84f,19);Pair("06room",2,1.3f,19);Go(3.91f,19.5f);Aim("#bank",6.4f,1.44f,19);Go(4.84f,19);Aim("#switch",4.4f,1.5f,17.3f);Aim("Plant",5.478f,1.56f,21.644f);Aim("Fixed",7,1.44f,20.68f);
+  Go(0,12);Aim("auf26",-2.08f,1.12f,12.41f);Go(-3.21f,12);Aim("#wardWide",-6,1.2f,12);Go(-4.84f,12);Aim("#infirmary",-6.32f,1.2f,12);Aim("Tag",-6.94f,1.56f,12);Aim("Spiegel",-6.29f,1.009f,12.51f);Go(0,12);Go(0,19);Aim("auf26",-2.08f,1.12f,19.41f);Go(-3.21f,19);Aim("#bunksWide",-6,1.2f,19);Go(-4.84f,19);Aim("#barracks",-6.34f,1.22f,19);Aim("werkJammed");
+  Go(-4.624f,18.55f);Pair("bett7",-4.624f,.54f,17.42f);Aim("Bettrost",-4.624f,.484f,17.49f);
+  Aim("suchen");Aim("stand19");
+  Go(-4.84f,19);Aim("werkLock");Aim("stand19");Pair("schrank7",-6.63f,1.13f,19);Aim("Brief",-6.81f,1.22f,19);Aim("Naht",-6.51f,.597f,19);
+  Aim("werkCrank");Aim("stand19");Go(-5.96f,19.86f);Go(-5.94f,20.44f);
+  Aim("Türblatt",-7.23f,1.12f,20.43f);Aim("tuerwest");Go(-9.92f,20.45f);Go(-9.92f,19);Aim("#waesche",-12.23f,1.16f,19);
+  Aim("Wäschekarte",-12.63f,1.71f,20.102f);Aim("Mangeltuch",-11.67f,1.132f,18.863f);
+  Go(-9.92f,12);Go(-10.97f,12);
+  Aim("Hahn0",-12.369f,1.298f,12.647f);Aim("tapBad26");Aim("Hahn1",-12.369f,1.298f,11.894f);Aim("tapGood26");
+  Go(-11.337f,11.91f);Pair("washed26",-12.18f,.691f,11.894f);Aim("stand19");
+  Go(-9.92f,12);Go(-9.92f,18.87f);
+  Go(-9.92f,18.12f);Aim("werkRoll");Aim("mangelstill");
+  Go(-9.92f,18.87f);Aim("werkTag");
+  Go(-10.02f,19.86f);Aim("werkIssue");
+  Aim("stand19");Aim("saumtest");
+  Go(-9.92f,12);Aim("#wannen",-11.61f,1.1f,12);Go(-9.76f,13.87f);Aim("Türblatt",-7.29f,1.14f,13.87f);Aim("tuerost");Aim("stand19");
+  Go(-5.95f,13.83f);Go(-5.73f,12);Go(0,12);
+  Go(0,12);Go(0,19);Go(0,20.72f);Aim("#relief",0,1.6f,22.9f);Go(0,22.03f);Pair("beak",-.08f,2.2f,22.77f);Go(0,20.72f);Go(0,19);Pair("05seal",-2,1.3f,19);Pair("06hall",2,1.3f,19);Aim("auf26",2.08f,1.12f,18.6f);Go(4.84f,19);Pair("06room",2,1.3f,19);Go(3.91f,19.5f);Aim("#bank",6.4f,1.44f,19);Go(4.84f,19);Aim("#switch",4.4f,1.5f,17.3f);if(images19)Aim("#pruefblatt78",5.478f,1.56f,21.644f);Aim("Fixed",7,1.44f,20.68f);
   Aim("gridBlock26",6.292f,1.2f,18.48f);Aim("gridInterlock26");
   Go(4.136f,19.1f);
-  foreach(int i in new[]{3,0,2,1,3}){
-   Aim("Kreis"+i,2.86f+.85f*i,1.016f,17.343f);
-   Aim("gridStill26");
-   if(i==2){Aim("stand19");Aim("#gridHalf26",4.135f,1.4f,17.12f);}
-  }
-  Aim("gridCheck26");Aim("#gridFull26",4.135f,1.4f,17.12f);Go(4.84f,19);Aim("#closedSide",6.41f,1.4f,18.47f);Aim("Cover",7,1.45f,19);Aim("noRead38");Aim("Catch",6.292f,1.2f,18.48f);
+  Aim("werkLoad");Aim("gridCheck26");Aim("#gridFull26",4.135f,1.4f,17.12f);Go(4.84f,19);Aim("#closedSide",6.41f,1.4f,18.47f);Aim("Cover",7,1.45f,19);Aim("noRead38");Aim("Catch",6.292f,1.2f,18.48f);
   Aim("#stairs",10,.24f,19);Pair("E2hall",7,1,19);Go(8.35f,19);Pair("E2room",6.6f,1.42f,19);Go(8.35f,19.5f);Aim("shut06",7.088f,1.34f,18.19f);Aim("stand19");Aim("#low06",6.48f,.57f,19);Aim("#jamb06Lit",6.48f,1.11f,18.16f);Aim("#fromStairs",6.48f,1.33f,19);Aim("again06",6.48f,1.34f,19);Aim("stand19");Go(8.35f,19);Aim("#blackoutWide",10,.067f,19.9f);Go(9.92f,19);Aim("#blackoutNear",10,.067f,19.9f);Pair("stairWall",10.25f,.18f,19.94f);Aim("#landing",14.95f,-1.62f,19);Go(14.55f,19);Pair("register",16.77f,-1.34f,19);Aim("#book",16,-1.82f,19);
   Go(4.5f,19);Go(0,19);Go(4.5f,19);Go(14.55f,19);
   Aim("#portal",14.8f,-1,17.08f);Go(14.77f,14.15f);Aim("#dispatch",14.77f,-1.64f,12);Aim("#museumWide",12.62f,-1.42f,14.25f);Go(13.58f,14.25f);Aim("#museumNear",12.62f,-1.42f,14.25f);
   Go(14.77f,14.15f);Aim("#lowShelf",16.6f,-1.38f,14.15f);Aim("#roster",14.77f,-1.48f,11.4f);Aim("Dienst",14.23f,-1.4f,11.38f);Aim("Auftrag",15.29f,-1.4f,11.38f);
-  Aim("Band2",16.26f,-1.55f,14.666f);Aim("bandfest");
-  Aim("Posten0",14.23f,-1.91f,12.59f);Aim("Posten1",14.77f,-1.91f,12.59f);Aim("stand19");
+  Aim("#emptySpine",16.26f,-1.55f,14.666f);
+  Aim("werkDispatch");Aim("stand19");
   Go(15.27f,14.15f);Pair("band",16.26f,-1.57f,14.15f);
-  Aim("Band0",16.26f,-1.55f,13.634f);Aim("bandfest");Aim("Band1",16.26f,-1.55f,14.15f);Aim("bandfest");Aim("Band2",16.26f,-1.55f,14.666f);Aim("#buchzugLit",16.26f,-1.57f,14.666f);Aim("slide1");Aim("stand19");Aim("#phoneOpen",19,-1.4f,14);
-  Go(18.47f,14.15f);Aim("Regalzug",17.16f,-1.62f,13.191f);Aim("bandfest");Aim("stand19");Pair("buchrueck",16.87f,-1.57f,14.15f);Aim("Regalzug",17.16f,-1.62f,13.191f);Aim("slide1");Go(14.77f,14.15f);
+  Aim("werkTrack");Aim("#buchzugLit",16.26f,-1.57f,14.666f);Aim("slide1");Aim("stand19");Aim("#phoneOpen",19,-1.4f,14);
+  Go(18.47f,14.15f);Aim("stand19");Aim("shelfLatched96");Go(14.77f,14.15f);
   Go(19.55f,14.1f);Aim("#wordsWide",21.88f,-1.43f,14.1f);Go(20.9f,14.1f);Aim("#wordsNear",21.88f,-1.43f,14.1f);Go(19.55f,14.1f);
   Aim("#phone",19.55f,-1.7f,16.35f);Aim("Leitung0",19,-1.42f,16.64f);Aim("Stecker",19,-1.99f,16.09f);Aim("Leitung0",19,-1.42f,16.64f);Aim("Ruf",19.55f,-1.82f,16.04f);Aim("wrongline");Aim("Leitung1",19.55f,-1.42f,16.64f);Aim("Ruf",19.55f,-1.82f,16.04f);Aim("localtest");Aim("#melderLit",19.55f,-1.135f,16.72f);Aim("Melder",19.55f,-1.105f,16.72f);
-  Go(19.55f,14.65f);Aim("Bestand",17.98f,-1.43f,16.92f);Aim("#lowDrawer",19.26f,-1.7f,11.94f);
+  Go(19.55f,14.65f);Aim("Lift0",21.68f,-1.46f,15.59f);Aim("stand19");Aim("Bestand",17.98f,-1.43f,16.92f);Aim("#lowDrawer",19.26f,-1.7f,11.94f);
   Aim("#drawer",19.26f,-1.86f,12);Go(19.15f,13.61f);Pair("siegel",18.90f,-1.841f,12.21f);Aim("Vermerk",18.90f,-1.841f,12.21f);
-  Go(19.26f,13.037f);Aim("Fach1",19.26f,-2.17f,12.53f);Aim("eingerastet");Aim("Fach2",19.81f,-2.17f,12.53f);Aim("#schubLit",19.81f,-2.17f,12.64f);Aim("slide2");Aim("stand19");Aim("#storeOpen",19.55f,-1.5f,8);
-  Go(19.26f,11.25f);Go(19.26f,9.81f);Aim("Kistenzug",18.367f,-1.62f,11.1f);Aim("eingerastet");Aim("stand19");Pair("fachRueck",19.26f,-1.64f,11.49f);
-  Aim("Kistenzug",18.367f,-1.62f,11.1f);Aim("slide2");Go(19.26f,13.86f);Go(19.26f,11.25f);Go(19.55f,8.45f);Aim("#socketLit",21.01f,-2.94f,6.42f);Aim("#valveLit",21.01f,-.75f,6.42f);Aim("#utility",20,-1.44f,6.23f);Aim("#coalWide",17.12f,-1.43f,8.45f);Go(18.1f,8.45f);Aim("#coalNear",17.12f,-1.43f,8.45f);Go(19.55f,8.45f);
-  foreach(int i in new[]{0,1,2}){var tag=tagsI[i].position;Aim("Trage"+i,tag.x,tag.y,tag.z);}
-  Aim("tagsWait26");Aim("#marksWrong26",19.519f,-1.455f,6.305f);
-  Aim("Freigabe",19,-1.5f,6.36f);Aim("reject");
-  foreach(int i in new[]{1,3}){var tag=tagsI[i].position;Aim("Trage"+i,tag.x,tag.y,tag.z);}
-  Aim("tagsWait26");Aim("#marksRight26",19.519f,-1.455f,6.305f);Aim("Freigabe",19,-1.5f,6.36f);
-  Aim("#patrol",19.55f,-1.4f,13.2f);Aim("watch");Aim("stand19");Go(19.26f,11.25f);Go(19.55f,14.15f);Go(14.77f,14.15f);Go(14.55f,19);Aim("Ledger",16.13f,-2.04f,19);Aim("#files",14.8f,-1.7f,20.35f);Aim("Index",14.52f,-1.775f,20.32f);Aim("File",14.96f,-1.775f,20.32f);Aim("filing");Go(14.8f,23.72f);Aim("#annex",13.1f,-1.66f,24.5f);Aim("#deskLit",13.21f,-2.11f,23.75f);Aim("Tag",13.18f,-2.059f,23.07f);Aim("Field",13.21f,-2.11f,23.87f);Aim("Gate",16.7f,-1.39f,23.75f);Aim("Exhaust",16.101f,-1.64f,22.17f);Aim("Return",16.101f,-1.64f,25.28f);Aim("venting");Aim("#chamber",19.65f,-1.55f,23.75f);Go(19.34f,23.75f);Aim("#plantRoom",19.22f,-1.48f,21.81f);Aim("#coveredLit",19.94f,-1.58f,25.3f);Aim("Vent",19.13f,-.94f,25.3f);Go(14.8f,23.75f);Go(14.8f,19);Go(14.8f,23.75f);Go(19.34f,23.75f);Aim("cancel",21.12f,-2.057f,23.75f);Aim("Carbon",21.12f,-2.057f,23.75f);Aim("carbonAgain39",21.12f,-2.057f,23.75f);Go(19.13f,24.12f);
-  void Dial(bool left)=>Aim(left?"Supply":"Spare",left?18.8f:19.46f,-1.33f,25.26f);
-  void Pull()=>Aim("Blind",19.13f,-1.985f,25.14f);
-  void Switch(int i)=>Aim("Lift"+i,19.13f+.39f*(i-1),-1.99f,25.25f);
-  Dial(true);Pull();Aim("rejected");Dial(true);Dial(true);Dial(true);Dial(false);Dial(false);Aim("#setLit",19.13f,-1.52f,25.26f);Pull();Aim("exposed");Aim("#contactsLit",19.13f,-1.84f,25.25f);
-  Switch(0);Switch(2);Switch(1);Switch(0);Aim("cleared");Aim("stand19");Aim("#passageLit",20.85f,-1.55f,26.4f);Go(20.38f,24.15f);Go(20.38f,25.44f);Go(20.85f,27.55f);Aim("Ascent",21.67f,-1.55f,27.55f);Aim("fahrprobe25");Go(20.85f,29.4f);Aim("#daylight",20.85f,6.45f,38.9f);Go(20.85f,33);Aim("stand19");Go(17,33);Go(17,33.963f);Aim("down26");Aim("Lade241",17,5.63f,34.444f);Aim("ladestill");Aim("Lade241",17,5.63f,34.059f);Aim("ladestill");Aim("up26");Go(17,33);Aim("Liste22",17,6.51f,35.2f);Go(20.85f,33);Go(20.85f,37);Go(24.7f,37);Go(24.7f,37.942f);Aim("down26");Aim("Auszug22",24.7f,5.60f,38.444f);Aim("Auszug22",24.7f,5.60f,38.059f);Aim("ladestill");Aim("Auszug22",24.7f,5.60f,38.444f);Aim("up26");Go(24.7f,37);Aim("Plan22",24.7f,6.51f,39.2f);Go(20.85f,37);Aim("stand19");FinalChoice();
+  Go(19.26f,13.037f);Aim("werkIssue81");Aim("#schubLit",19.81f,-2.17f,12.64f);Aim("slide2");Aim("stand19");Aim("#storeOpen",19.55f,-1.5f,8);
+  Go(19.26f,11.25f);Go(19.26f,9.81f);Aim("stand19");Aim("drawerLatched96");Go(19.26f,13.86f);Go(19.26f,11.25f);Go(19.55f,8.45f);Aim("#socketLit",21.01f,-2.94f,6.42f);Aim("#valveLit",21.01f,-.75f,6.42f);Aim("#utility",20,-1.44f,6.23f);Aim("#coalWide",17.12f,-1.43f,8.45f);Go(18.1f,8.45f);Aim("#coalNear",17.12f,-1.43f,8.45f);Go(19.55f,8.45f);
+  Aim("werkSend81");Go(19.93f,8.04f);Aim("Lift1",21.66f,-1.432f,7.32f);Aim("stand19");Go(19.55f,8.45f);
+  Aim("#patrol",19.55f,-1.4f,13.2f);Aim("watch");Aim("stand19");Go(19.26f,11.25f);Go(19.55f,14.15f);Go(14.77f,14.15f);Go(14.55f,19);Aim("Ledger",16.13f,-2.04f,19);Aim("#files",14.8f,-1.7f,20.35f);Aim("Index",14.52f,-1.775f,20.32f);Aim("werkFile83");Aim("filing");Go(14.8f,23.72f);Aim("#annex",13.1f,-1.66f,24.5f);Aim("#deskLit",13.21f,-2.11f,23.75f);Aim("Tag",13.18f,-2.059f,23.07f);Aim("Field",13.21f,-2.11f,23.87f);Aim("Gate",16.7f,-1.39f,23.75f);Aim("Exhaust",16.101f,-1.64f,22.17f);Aim("Return",16.101f,-1.64f,25.28f);Aim("venting");Aim("#chamber",19.65f,-1.55f,23.75f);Go(19.34f,23.75f);Aim("#plantRoom",19.22f,-1.48f,21.81f);Aim("#coveredLit",19.94f,-1.58f,25.3f);Go(14.8f,23.75f);Go(14.8f,19);Go(14.8f,23.75f);Go(19.34f,23.75f);Aim("cancel",21.12f,-2.057f,23.75f);Aim("Carbon",21.12f,-2.057f,23.75f);Aim("carbonAgain39",21.12f,-2.057f,23.75f);Go(19.13f,24.12f);
+  Aim("Lift2",17.324f,-1.497f,25.123f);Aim("cleared");Aim("stand19");Aim("#passageLit",20.85f,-1.55f,26.4f);Go(20.38f,24.15f);Go(20.38f,25.44f);Go(20.85f,27.55f);Aim("Ascent",21.67f,-1.55f,27.55f);Aim("fahrprobe25");Go(20.85f,29.4f);Aim("#daylight",20.85f,6.45f,38.9f);Go(20.85f,33);Aim("stand19");Go(17,33);Go(17,33.963f);Aim("down26");Aim("Lade241",17,5.63f,34.444f);Aim("ladestill");Aim("Lade241",17,5.63f,34.059f);Aim("ladestill");Aim("up26");Go(17,33);Aim("Liste22",17,6.51f,35.2f);Go(20.85f,33);Go(20.85f,37);Go(24.7f,37);Go(24.7f,37.34f);Aim("down26");Aim("werkArchive85");Aim("up26");Go(24.7f,37);Aim("werkProof85");Go(20.85f,37);Aim("stand19");FinalChoice();
  }
  int sampleFrames;
  float sampleStart;
@@ -187,6 +179,10 @@ public partial class Survey{
  }
  bool photoDot25;
  void Replay(float dt){
+  try{ReplayStep75(dt);}
+  catch(System.Exception e){running=false;Debug.LogException(e);Quit();}
+ }
+ void ReplayStep75(float dt){
   if(RunCheck61())return;
   frames++;elapsed+=dt;
   if(route.Count==0){Debug.Log("Game peak="+meter.peak+" input="+meter.inputPeak+" scoreStopped="+!score.isPlaying+" types="+keySeq);meter.Save(folder+"/player.wav");Debug.Log("QA COMPLETE "+frames+" frames "+(Time.realtimeSinceStartup-started)+"s");Quit();return;}
@@ -194,7 +190,13 @@ public partial class Survey{
   if(s=="00sweep"){route.Clear();CheckArcs26();return;}
   if(s=="00field"){route.Clear();Field19();return;}
   void Next(){if(meter.capture!=null)Debug.Log("Cue "+s+" "+(meter.used/(float)AudioSettings.outputSampleRate));Debug.Log("Passed "+s+" "+transform.position+" phase "+phase);route.Dequeue();elapsed=0;clean=false;}
-  if(elapsed>9&&s!="#spawnBench"){Debug.LogError("BLOCKED "+s+" at "+transform.position+" target="+target+" phase="+phase);Shot19(folder+"/failed.png");running=false;Invoke(nameof(Quit),1);return;}
+  if(s.StartsWith("werk")){WerkProbe75(s);Next();return;}
+  if(s=="anlauf89"){
+   if(elapsed>32)throw new System.InvalidOperationException("Yard timeout");
+   if(ApproachTest89(dt,false))Next();
+   return;
+  }
+  if(elapsed>(InBook26?14:9)&&s!="#spawnBench"){Debug.LogError("BLOCKED "+s+" at "+transform.position+" target="+target+" phase="+phase);Shot19(folder+"/failed.png");running=false;Invoke(nameof(Quit),1);return;}
   if(s=="down26"||s=="up26"){
    crouch19=s=="down26";
    Control(dt,Vector2.zero,Vector2.zero,false,false);
@@ -220,7 +222,7 @@ public partial class Survey{
   if(s=="resume23"){
    if(elapsed<1)return;
    if(!hasSave19||MenuAction19(0)!=3){Debug.LogError("FB23 Continue missing");Quit();return;}
-   Control(dt,Vector2.zero,Vector2.zero,false,false,false,true);
+   if(page=="Title")Control(dt,Vector2.zero,Vector2.zero,false,false,false,true);
    if(page==""&&records22==7&&ride==1&&!stair22&&car.position==V.up*8&&guard22&&!guard22.gameObject.activeSelf&&motor.enabled){
     Debug.Log("FB23 fresh process Continue passed");Next();
    }
@@ -281,7 +283,7 @@ public partial class Survey{
    Control(dt,Vector2.zero,Vector2.zero,false,false);
    if(s=="tapGood26"&&elapsed>=.58f&&elapsed-dt<.58f)Shot19(folder+"/water26.png");
    if(ServiceBusy26)return;
-   if(s.StartsWith("tap")&&washed26!=(!laundryCloth37&&s=="tapGood26")||s=="gridCheck26"&&gridStep26!=4||s=="gridInterlock26"&&phase!=4)
+   if(s.StartsWith("tap")&&washed26!=(!laundryCloth37&&s=="tapGood26")||s=="gridCheck26"&&!GridReady78||s=="gridInterlock26"&&phase!=4)
       Debug.LogError("FB26 "+s+" failed");
    Next();return;
   }
@@ -371,9 +373,9 @@ public partial class Survey{
    Control(dt,Vector2.zero,Vector2.zero,false,false);
    if(s=="waage"?balanced19:transfer19<=0&&input19<0)Next();return;
   }
-  if(s=="rejected"||s=="exposed"||s=="cleared"){
+  if(s=="cleared"){
    Control(dt,Vector2.zero,Vector2.zero,false,false);
-   if(s=="rejected"?elapsed>.4f&&leftStop==0&&rightStop==0&&reveal==0:s=="exposed"?reveal==1:opening==1)Next();
+   if(opening==1&&cut98==0){Expect61(lines98==7&&shown98,"distributed power and gate cue");Next();}
    return;
   }
   if(s=="blick"){
@@ -404,6 +406,7 @@ public partial class Survey{
     }
     grain=stored;
     Debug.Log("FB28 four grain settings");
+    if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-tabs66")>=0)CheckSettingsTabs66(folder);
     Shot19(folder+"/settings.png");Next();
    }return;
   }
@@ -531,15 +534,42 @@ public partial class Survey{
   if(s=="sealed22"){
    if(!Physics.Raycast(new V(20.12f,6.4f,40.16f),V.forward,out var sealedWall,1.5f)||
       sealedWall.collider.name!="Stillgelegter Einlass")throw new System.InvalidOperationException("Old exit side is still usable");
-   if(!collected||!copy||records22!=7||count22!=12)
+   if(!parts61.peg||!parts61.report||!parts61.map||!copy||records22!=7||count22!=12)
     throw new System.InvalidOperationException("Missing evidence at the airlock");
    if(page!=""||stair22||guard22.gameObject.activeSelf)
     throw new System.InvalidOperationException("Sealed Door A triggered the old guard");
    Debug.Log("FB35 old inlet replaced by solid wall");
-   Debug.Log("FB26 evidence secured: ledger, carbon, 12 departures and exit plan");Next();return;
+   Debug.Log("FB86 evidence secured: actual plans, report, copy and maintenance pin");Next();return;
   }
-  if(s=="TorB22"&&page=="TorB22"){Control(dt,Vector2.zero,Vector2.zero,false,false,false,true);if(stair22)Next();return;}
-  if(s=="finish"){if(page=="End"&&elapsed>.5f&&elapsed<=.5f+dt)Shot19(folder+"/ending.png");if(page!="End"||elapsed<1)return;Debug.Log("Before reset splashes="+splashes+" boot events="+boots+" peak dip="+maxDip);Control(dt,Vector2.zero,Vector2.zero,false,false,false,true);if(!stair22&&records22==0&&count22==0&&exit22.gameObject.activeSelf&&false22.gameObject.activeSelf&&!guard22.gameObject.activeSelf&&!hasPlug&&carriers==0&&!slipRead&&!carbonRead&&!assigned&&!lineLatched&&!releasedH&&!unlockedH&&jackH==-1&&shelfH.position==V.zero&&drawerH.position==V.zero&&!acquired&&!uvOn&&phase==0&&locker.position==V.zero&&panel.position==V.zero&&!collected&&fileRack.position==V.zero&&shutter.position==V.zero&&contacts==0&&opening==0&&ride==0&&reveal==0&&!copy&&liftScreen.position==screenHome&&car.position==V.zero)Next();return;}
+  if(s=="landing116"){
+   if(page!=""||!stair22||transform.position.z<47.72f||Mathf.Abs(transform.position.y-6.84f)>.07f)
+    throw new System.InvalidOperationException("Courtyard save did not restore");
+   var pose=cam.transform.rotation;
+   if(images19){
+    cam.transform.rotation=Quaternion.Euler(4,180,0);Capture61("hoftreppe");
+    cam.transform.rotation=Quaternion.Euler(3,90,0);Capture61("hof-ost");
+    cam.transform.rotation=Quaternion.Euler(3,-90,0);Capture61("hof-west");
+    cam.transform.rotation=pose;
+   }
+   Next();return;
+  }
+  if(s=="finish"){
+   if(page=="End"&&images19){
+    if(ending86<1.26f&&ending86+dt>=1.26f)Capture61("morgen");
+    if(ending86<3.12f&&ending86+dt>=3.12f){
+     if(!file114||!file114.gameObject.activeInHierarchy||file114.childCount!=5||transform.position.z<=48.52f)
+      throw new System.InvalidOperationException("Missing evidence in the courtyard");
+     Capture61("akten");
+    }
+    if(ending86<6.45f&&ending86+dt>=6.45f){
+     if(file114.gameObject.activeSelf)throw new System.InvalidOperationException("Evidence still raised");
+     Capture61("ending");
+    }
+   }
+   if(page!="End"||ending86<7.28f){Control(dt,Vector2.zero,Vector2.zero,false,false);return;}
+   if(!Evidence85||!parts61.report||!copy||!stair22||cam.transform.position.z<51.8f)throw new System.InvalidOperationException("evidence lost on exit");
+   Debug.Log("FB86 dawn report and scout reply complete");
+   Debug.Log("Before reset splashes="+splashes+" boot events="+boots+" peak dip="+maxDip);Control(dt,Vector2.zero,Vector2.zero,false,false,false,true);if(!stair22&&records22==0&&count22==0&&exit22.gameObject.activeSelf&&false22.gameObject.activeSelf&&!guard22.gameObject.activeSelf&&!hasPlug&&carriers==0&&!slipRead&&!carbonRead&&!assigned&&!lineLatched&&!releasedH&&!unlockedH&&jackH==-1&&shelfH.position==V.zero&&drawerH.position==V.zero&&!acquired&&!uvOn&&phase==0&&locker.position==V.zero&&panel.position==V.zero&&!collected&&fileRack.position==V.zero&&shutter.position==V.zero&&contacts==0&&opening==0&&ride==0&&reveal==0&&!copy&&liftScreen.position==screenHome&&car.position==V.zero)Next();return;}
   if(s=="watchLamp29"||s=="watchUv29"||s=="watchOff29"){
    torch=s=="watchLamp29";uvOn=selectedUV19=s=="watchUv29";inspect19=0;
    Control(dt,Vector2.zero,Vector2.zero,false,false);
@@ -602,6 +632,10 @@ public partial class Survey{
    Frame(1.26f,"buch24");Frame(2.33f,"vorsatz26");Frame(3.35f,"blatt24");Frame(4.42f,"offen24");
    if(proof24&&bookId=="Liste22"&&!retreat&&!BookTurning24)Still19(folder+"/Sammelstelle45.png",1440);
    if(!retreat&&!BookTurning24){
+    if(images19){
+     if(!paperReady61)throw new System.InvalidOperationException("Missing handwriting "+bookId);
+     DrawHands19(0);Still19(folder+"/buch-"+bookId+(rear?"-hinten":"")+".png",Screen.width);
+    }
     if(s=="carbonAgain39"){
      if(!copy||carbonSlip26&&carbonSlip26.gameObject.activeSelf)throw new System.InvalidOperationException("Carbon available twice");
      Debug.Log("FB39 reopened Carbon without a second slip");
@@ -626,6 +660,10 @@ public partial class Survey{
     }
     return;
    }
+   if(OnWall63&&images19){
+    if(wallTime63<.42f){Control(dt,Vector2.zero,Vector2.zero,false,false);return;}
+    if(elapsed>.55f){DrawHands19(0);Still19(folder+"/wand-"+page+".png",Screen.width);}
+   }
    if(elapsed>.55f){Control(dt,Vector2.zero,Vector2.zero,true,false);Next();}return;
   }
   if(page=="End"&&s=="walk"){Next();return;}
@@ -649,28 +687,10 @@ public partial class Survey{
   }
   if(s=="rail"){Control(dt,Vector2.zero,Vector2.zero,false,false);if(phase==2)Next();return;}
   if(s=="#rejected"&&phase!=0)Debug.LogError("Incorrect selector accepted");
-  if(s=="eingerastet"){
-    Control(dt,Vector2.zero,Vector2.zero,false,false);
-    if(elapsed>.94f&&activeBin19<0&&!drawerOpen19&&drawerH.position.x==0)Next();
-    return;
-  }
-  if(pin19>=0){
-   var joint=bookPins19[pin19];
-   var bail=BookBail26(pin19);
-   if(!bail||!bail.IsChildOf(joint))throw new System.InvalidOperationException("Detached book ring");
-   var bounds=joint.Find("Zugband").GetComponent<Renderer>().bounds;
-   float floor=joint.parent.position.y;
-   if(bounds.min.y<=floor||bounds.max.y>=floor+.337f||bail.GetComponent<Renderer>().bounds.min.x>=bounds.center.x)
-    throw new System.InvalidOperationException("Book outside shelf opening "+pin19);
-  }
-  if(s=="bandfest"){
-    Control(dt,Vector2.zero,Vector2.zero,false,false);
-    if(elapsed>.84f&&pin19<0&&!bookOpen19&&shelfH.position.z==0){
-      for(int i=0;i<3;i++)if(bookPins19[i].localRotation!=Quaternion.identity||bookPins19[i].localPosition!=V.zero||
-     !BookBail26(i)||BookBail26(i).localRotation!=Quaternion.identity)throw new System.InvalidOperationException("Band reset failed "+i);
-      Next();
-    }
-    return;
+  if(s=="shelfLatched96"||s=="drawerLatched96"){
+    Expect61(bookOpen19&&!ShelfInMotion19&&BookPrompt19()==""&&!GameObject.Find("Innenzug Meldebuch"),"shelf stays open without pull");
+    if(s=="drawerLatched96")Expect61(drawerOpen19&&!ChestMoving19&&BinPrompt19()==""&&!GameObject.Find("Innenzug Ausgabe"),"archive stays open without pull");
+    Next();return;
   }
   if(s=="slide1"||s=="slide2"){Control(dt,Vector2.zero,Vector2.zero,false,false);if(s=="slide1"?shelfH.position.z>1.86f:drawerH.position.x>1.72f)Next();return;}
   bool walk=s=="walk";V delta=p-eye;if(walk)delta.y=0;
@@ -757,7 +777,7 @@ public partial class Survey{
    Debug.Log("FB39 comparison requires aligned sheets");
   }
   if(s=="Note"&&use&&page=="Note"){
-   if(wallPage37!=page||!wallTexture37||!wallCaption37.Contains("MERTEN"))throw new System.InvalidOperationException("Note preview is not the selected wall document");
+   if(!OnWall63||wallParts63.Count==0||!wallCaption37.Contains("MERTEN"))throw new System.InvalidOperationException("Note preview is not the selected wall document");
    Debug.Log("FB37 Note uses original signs, including MERTEN");
   }
   if(page!=""){

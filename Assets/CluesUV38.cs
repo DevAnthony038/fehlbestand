@@ -61,9 +61,9 @@ public partial class Survey{
             if(!line.text.StartsWith("Lagerbuch"))continue;
             var hint=Instantiate(line,line.transform.parent);
             hint.name="Prüfkarte – Hinweis auf UV-Fachmarken";
-            hint.text="Alte Fachmarken nur im Schwarzlicht lesbar.";
-            hint.transform.localPosition=line.transform.localPosition+V.up*.047f;
-            hint.characterSize*=.94f;
+            hint.text="Fachmarken im Prüflicht lesen.";
+            hint.transform.localPosition=line.transform.localPosition+V.up*.048f;
+            hint.characterSize*=.79f;
             break;
         }
     }

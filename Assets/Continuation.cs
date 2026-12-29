@@ -15,13 +15,18 @@ public partial class Survey{
   stuck=0;
  }
  void MoveRecords(float dt){
-  if(!collected)return;
+  if(!collected&&!filing)return;
   Vector3 p=transform.position;
   if(filing&&fileTime<1){
+   if(return100>0){
+    return100=Mathf.Max(0,return100-dt);Position100();
+    if(return100==0)Foley26("Lade",drawer83.position,.56f);
+    return;
+   }
    if(p.z>19.83f&&p.z<21&&p.x<15.9f){Say("Ich muss dem Schrank Platz machen.",1);return;}
    fileTime=Mathf.Min(1,fileTime+dt/2.45f);
    fileRack.position=Vector3.left*1.57f*Mathf.SmoothStep(0,1,fileTime);
-   if(running)CheckTrack(fileRack,fileTime);
+   Roll100();if(running)CheckTrack(fileRack,fileTime);
    if(fileTime==1)Sound(13,fileRack.GetChild(0).position);
   }
   if(venting&&gateTime<1){

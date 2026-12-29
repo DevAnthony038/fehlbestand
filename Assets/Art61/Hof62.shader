@@ -116,6 +116,20 @@ Shader "Bau17/Hof62" {
     ns=normalize(n-clamp(slope*.00125,-.123,.123));
     if(_Slot==2){
      float2 xy=q.xy;
+     // Streaks follow the door, on both painted faces. Worn metal stays at the wheel and dogs.
+     float2 runoffUV=xy*float2(5.3,.46)+float2(.21,.57);
+     float stream=tex2D(_Paint,runoffUV).g;
+     float fleck=tex2D(_Plaster,xy*7.2).r;
+     float rim=abs(length(xy-float2(.032,-.038))-.158);
+     float shoe=abs(abs(xy.x)-.554)+.42*abs(abs(xy.y)-.219);
+     float rub=1-smoothstep(.008,.066,min(rim,shoe));
+     float bottom=1-smoothstep(-1.10,-.62,xy.y);
+     float stain=smoothstep(.48,.81,stream+.14*fleck)*(.19+.45*bottom);
+     float loss=saturate((.54-fleck)*2.1+salt*.46)*saturate(rub+i.edge+.5*bottom);
+     base*=1-.43*stain;
+     base=lerp(base,float3(.36,.195,.093)*(.58+wood),loss*.68);
+     base=lerp(base,scraped,rub*scuff*.49);
+     rough=saturate(rough+.16*stain-.18*rub);
      float2 border=float2(.647,1.117)-abs(xy);
      occ*=.66+.34*smoothstep(0,.112,min(border.x,border.y));
      float ring=length(xy-float2(.032,-.038));

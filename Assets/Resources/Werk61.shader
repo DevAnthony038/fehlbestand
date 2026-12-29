@@ -8,9 +8,9 @@ Pass {
  CGPROGRAM
  #pragma vertex vert
  #pragma fragment frag
- #pragma target 3.0
+ #pragma target 3.5
  #include "UnityCG.cginc"
- #include "../R19/Taschenlicht27.cginc"
+ #include "../R19/Licht19.cginc"
  float4 _Farbe;
  float _Typ;
  struct Data {float4 pos:SV_POSITION;float3 w:TEXCOORD0;float3 n:TEXCOORD1;float3 p:TEXCOORD2;float3 localN:TEXCOORD3;};
@@ -44,16 +44,22 @@ Pass {
     float metal=(_Typ==1||_Typ==2||_Typ==4)?1:.12;
     float patina=smoothstep(.61,.79,m);
     float3 base=_Farbe.rgb*(.756+.46*m);
+    if(_Typ==11){
+        float2 ring=uv*float2(7,215);
+        ring.y+=grain(uv*12)*3.6;
+        base*=.59+.54*grain(ring)+.32*grain(ring*float2(3,5));
+    }
     if(_Typ<4)base=lerp(base,float3(.14,.096,.058),patina*.54);
     base+=etch*float3(.21,.18,.12);
     float glint=pow(saturate(dot(normalize(eye+L),n)),_Typ==2?72:31);
     float strip=smoothstep(.74,.97,ref.y)*.45+smoothstep(.82,.99,ref.x)*.18;
     float3 shine=(glint*.78+strip+pow(grazing,3)*.33)*lerp(float3(.84,.9,1),base*1.5,metal*.45)*(.23+.77*metal);
     float3 light=studio?float3(.43,.412,.398)+float3(1,.854,.696)*saturate(dot(n,L))*.92+float3(.57,.72,.83)*saturate(dot(n,rim))*.71:
-       float3(.81,.758,.639)*NetzWand27(i.w)*(.33+.61*saturate(dot(n,L)))+Torch27(i.w,n)*.72+float3(.55,.22,1)*UV27(i.w,n)+Desk61(i.w,n);
+       roomLight(i.w,n,_WorldSpaceCameraPos-i.w,roomLamp(i.w),.34+.17*metal,.12*metal*_Farbe.rgb)+Desk61(i.w,n);
+    if(!studio)light*=.91/(1+.61*max(0,max(light.r,max(light.g,light.b))-.29));
     if(_Typ==5)return float4(lerp(float3(.69,.66,.55)*light,float3(1.43,1.17,.79),_Desk61.w),1);
     if(_Typ==6)return float4(base*light,1);
-    return float4(base*light+shine*(studio?1:saturate(light.r)),1);
+    return float4(base*light+shine*(studio?1:.16*saturate(light.r)),1);
  }
  ENDCG
 }

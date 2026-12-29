@@ -22,7 +22,7 @@ public partial class Survey {
         }else if(target=="File"&&collected&&!filing){
             if(at.z<=19.668f||at.z>20.3f)return true;
             z=19.495f;
-        }else if(target=="TorA22"||target=="TorB22"){
+        }else if(target=="TorA22"||target=="TorB22"||target=="Schaltwerk121"){
             if(stair22||records22!=7||at.z<=38.985f||at.z>=40.912f)return true;
             z=38.897f;
         }else return true;

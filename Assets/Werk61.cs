@@ -4,13 +4,13 @@ using V=UnityEngine.Vector3;
 using Q=UnityEngine.Quaternion;
 
 // The desk and inspection view share the same moving parts and geometry.
-static class Werk61 {
-    static readonly Material[] paint=new Material[11];
-    const int Enamel=0,Brass=1,Steel=2,Black=3,Gold=4,Bulb=5,Felt=6,Rag=7,Red=8,Green=9,Ink=10;
+static partial class Werk61 {
+    static readonly Material[] paint=new Material[12];
+    const int Enamel=0,Brass=1,Steel=2,Black=3,Gold=4,Bulb=5,Felt=6,Rag=7,Red=8,Green=9,Ink=10,Oak=11;
     static readonly Color32[] color={
         new(45,76,68,255),new(178,122,53,255),new(114,119,114,255),new(32,34,32,255),
         new(224,175,89,255),new(255,235,191,255),new(71,63,45,255),new(42,40,31,255),
-        new(129,48,31,255),new(64,78,59,255),new(200,190,153,255)
+        new(129,48,31,255),new(64,78,59,255),new(200,190,153,255),new(140,91,52,255)
     };
     public static Transform Part(Transform parent,string name,V p=default,Q r=default){
         var t=new GameObject(name).transform;
@@ -24,7 +24,7 @@ static class Werk61 {
         t.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
         if(!paint[surface]){
             var m=new Material(Resources.Load<Shader>("Werk61")){name="Patina "+surface};
-            m.SetColor("_Farbe",color[surface]);m.SetFloat("_Typ",surface>7?0:surface);
+            m.SetColor("_Farbe",color[surface]);m.SetFloat("_Typ",surface==Oak?11:surface>7?0:surface);
             paint[surface]=m;
         }
         t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=paint[surface];
@@ -108,107 +108,21 @@ static class Werk61 {
     public static Transform Backdrop(){
         return Plate(null,"Leinen",new V(0,-80,1.9f),new V(12,9,.03f),Rag);
     }
-    public static Transform Lamp(){
-        var t=Part(null,"Gelenkleuchte · 01");
-        Turned(t,"Gussfuß",new V(0,-.483f,0),Enamel,Up,(.004f,-.044f),(.239f,-.044f),(.263f,-.03f),(.263f,-.013f),(.249f,0),(.235f,.033f),(.154f,.056f),(.069f,.066f),(.004f,.067f));
-        Disc(t,"Fußring",new V(0,-.499f,0),.264f,.014f,Brass,Up);
-        Disc(t,"Sockel",new V(0,-.403f,0),.113f,.045f,Black,Up);
-        var sw=Part(t,"Druckschalter",new V(.092f,-.439f,-.157f),Q.Euler(-16,0,0));
-        Disc(sw,"Fassung",V.zero,.054f,.026f,Brass,Up);
-        Disc(sw,"Bakelit",new V(0,.026f,0),.042f,.037f,Black,Up);
-        Disc(sw,"Punkt",new V(0,.046f,0),.012f,.002f,Ink,Up);
-        Disc(t,"Gelenk unten",new V(0,-.349f,0),.087f,.093f,Brass,Up);
-        Plate(t,"Hohlschaft",new V(0,-.068f,.026f),new V(.159f,.471f,.097f),Enamel,.033f);
-        Plate(t,"Schacht",new V(0,-.077f,-.026f),new V(.122f,.348f,.009f),Black,.019f);
-        foreach(int s in new[]{-1,1}){
-            Plate(t,"Schiene",new V(s*.071f,-.057f,-.049f),new V(.019f,.449f,.058f),Brass,.006f);
-            Screw(t,s*.069f,.135f,-.078f,.008f);Screw(t,s*.069f,-.268f,-.078f,.008f);
-        }
-        // Hinge runs along the vertical stem, above the sliding sleeve.
-        var hinge=Part(t,"Schaftklappe",new V(-.072f,-.049f,-.081f));
-        Plate(hinge,"Deckel",new V(.072f,0,0),new V(.143f,.324f,.014f),Enamel,.012f);
-        Plate(hinge,"Messingrand",new V(.122f,0,-.011f),new V(.014f,.239f,.008f),Brass,.004f);
-        for(int j=0;j<3;j++)Disc(hinge,"Scharnier",new V(0,-.103f+j*.103f,0),.0105f,.088f,Steel,Up);
-        var collar=Part(t,"Hülse",new V(0,-.222f,0));
-        Plate(collar,"Spange",new V(0,0,-.077f),new V(.194f,.067f,.059f),Brass,.014f);
-        for(int j=-3;j<=3;j++)Plate(collar,"Rändel",new V(.018f*j,0,-.108f),new V(.006f,.049f,.006f),Steel);
-        Score(t,new V(.071f,-.295f,-.077f),.085f,true);
-        Disc(t,"Gelenk oben",new V(0,.209f,0),.069f,.136f,Black);
-        Disc(t,"Flügelmutter",new V(0,.209f,-.084f),.048f,.028f,Brass);
-        Screw(t,0,.209f,-.101f,.027f);
-        Rod(t,"Bügel",new V(0,.214f,0),new V(-.23f,.522f,.041f),.032f,Brass);
-        Rod(t,"Bügel",new V(-.23f,.522f,.041f),new V(-.346f,.483f,.025f),.031f,Black);
-        var shade=Part(t,"Reflektor",new V(-.343f,.435f,.012f),Q.Euler(-77,0,-23));
-        Turned(shade,"Schirm",V.zero,Enamel,Q.identity,(.287f,-.143f),(.297f,-.139f),(.294f,-.118f),(.235f,.029f),(.175f,.104f),(.109f,.124f),(.002f,.125f));
-        Turned(shade,"Porzellan",V.zero,Ink,Q.identity,(.002f,.115f),(.105f,.114f),(.165f,.095f),(.224f,.021f),(.283f,-.123f),(.286f,-.141f));
-        Disc(shade,"Rand",new V(0,0,-.139f),.296f,.016f,Brass,Q.identity,.282f);
-        Disc(shade,"Hals",new V(0,0,.14f),.078f,.063f,Black);
-        Turned(shade,"Glühbirne",new V(0,0,-.03f),Bulb,Q.identity,(.001f,-.114f),(.055f,-.092f),(.081f,-.05f),(.081f,0),(.058f,.049f),(.039f,.074f),(.037f,.133f));
-        return t;
+    public static Transform Cast(Transform parent,string name,V offset,Mesh mesh,Material surface){
+        var part=Part(parent,name,offset);
+        part.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
+        part.gameObject.AddComponent<MeshRenderer>().sharedMaterial=surface;
+        return part;
     }
-    public static Transform Box(){
-        var t=Part(null,"Werkzeugkasten · 02");
-        Plate(t,"Boden",new V(0,-.224f,0),new V(1.23f,.053f,.63f),Black,.018f);
-        Plate(t,"Filz",new V(0,-.191f,0),new V(1.16f,.027f,.59f),Felt);
-        for(int s=-1;s<2;s+=2){
-            Plate(t,"Seitenblech",new V(s*.598f,-.044f,0),new V(.037f,.367f,.602f),Green);
-            Plate(t,"Stirnblech",new V(0,-.044f,s*.297f),new V(1.19f,.368f,.034f),Green);
-            Plate(t,"Falz",new V(0,.122f,s*.302f),new V(1.224f,.024f,.044f),Steel);
-            foreach(int k in new[]{-1,1}){
-                Plate(t,"Kantenschutz",new V(s*.561f,-.05f,k*.312f),new V(.102f,.333f,.021f),Black,.012f);
-                if(k<0)foreach(float y in new[]{-.172f,.075f})Screw(t,s*.559f,y,-.327f);
-            }
-            Disc(t,"Band",new V(s*.381f,.146f,.314f),.03f,.25f,Steel,Q.Euler(0,90,0));
-        }
-        Plate(t,"Trennsteg",new V(-.133f,-.092f,0),new V(.026f,.183f,.551f),Felt);
-        var lid=Part(t,"Deckel",new V(0,.14f,.311f));
-        Plate(lid,"Deckplatte",new V(0,.115f,-.31f),new V(1.241f,.045f,.636f),Green,.019f);
-        Plate(lid,"Innenseite",new V(0,.089f,-.31f),new V(1.178f,.021f,.553f),Black,.009f);
-        for(int s=-1;s<2;s+=2){
-            Plate(lid,"Sturz",new V(0,.06f,-.31f+s*.30f),new V(1.22f,.112f,.035f),Green);
-            Plate(lid,"Wange",new V(s*.602f,.06f,-.31f),new V(.039f,.112f,.62f),Green);
-            Plate(lid,"Grifflasche",new V(s*.217f,.165f,-.31f),new V(.071f,.054f,.117f),Brass);
-            Rod(lid,"Klammer",new V(s*.217f,.168f,-.31f),new V(s*.198f,.259f,-.31f),.024f,Steel);
-            Plate(lid,"Sicke",new V(0,.14f,-.31f+s*.184f),new V(1.033f,.021f,.043f),Green,.01f);
-            Plate(lid,"Zunge",new V(s*.119f,-.046f,-.643f),new V(.104f,.206f,.029f),Steel);
-            Plate(lid,"Auge",new V(s*.119f,-.095f,-.661f),new V(.093f,.079f,.026f),Black);
-            Screw(lid,s*.119f,.059f,-.66f);
-        }
-        Rod(lid,"Tragegriff",new V(-.204f,.259f,-.31f),new V(.204f,.259f,-.31f),.041f,Black);
-        Plate(t,"Beschlag",new V(0,-.056f,-.333f),new V(.942f,.237f,.035f),Black,.024f);
-        for(int s=-1;s<2;s+=2){
-            var catchT=Part(t,s<0?"Riegel links":"Riegel rechts",new V(s*.228f,-.005f,-.38f));
-            Plate(catchT,"Schubstange",V.zero,new V(.345f,.055f,.033f),Brass);
-            Plate(catchT,"Daumen",new V(-s*.044f,0,-.026f),new V(.09f,.098f,.034f),Steel,.016f);
-            for(int j=-2;j<3;j++)Plate(catchT,"Grat",new V(-s*.044f+.014f*j,0,-.044f),new V(.006f,.071f,.006f),Brass);
-            Plate(t,"Führung",new V(s*.399f,-.005f,-.391f),new V(.068f,.128f,.042f),Steel);
-            foreach(float y in new[]{-.049f,.041f})Screw(t,s*.399f,y,-.416f,.009f);
-            Score(t,new V(s*.243f,-.081f,-.353f),.137f);
-        }
-        var stop=Part(t,"Sperrstift",new V(0,-.026f,-.392f));
-        Plate(stop,"Nase",V.zero,new V(.101f,.169f,.048f),Brass,.011f);
-        foreach(int s in new[]{-1,1}){
-            Plate(stop,"Sperrlasche",new V(s*.061f,.029f,-.025f),new V(.122f,.026f,.028f),Brass);
-            Plate(stop,"Bund",new V(s*.117f,.029f,-.002f),new V(.023f,.038f,.035f),Black);
-        }
-        Disc(stop,"Kopf",new V(0,-.036f,-.037f),.044f,.058f,Red);
-        Score(t,new V(.019f,-.145f,-.353f),.079f,true);
-        return t;
-    }
-    public static Transform Socket(){
-        var t=Part(null,"Regleraufnahme · 04");
-        Plate(t,"Gussplatte",new V(0,0,.118f),new V(1.097f,1.09f,.109f),Green,.064f);
-        Disc(t,"Bohrung",new V(0,0,.043f),.444f,.056f,Black);
-        Disc(t,"Buchse",new V(0,0,.029f),.483f,.083f,Brass,Q.identity,.423f);
-        Disc(t,"Fassung",new V(0,0,.012f),.131f,.045f,Steel,Q.identity,.088f);
-        Disc(t,"Lager",new V(0,0,.013f),.086f,.006f,Black);
-        Plate(t,"Passnut",new V(0,.091f,-.013f),new V(.043f,.054f,.008f),Black);
-        for(int i=0;i<20;i++){
-            float a=i*18*Mathf.Deg2Rad;
-            Plate(t,"Rastmarke",new V(.451f*Mathf.Sin(a),.451f*Mathf.Cos(a),-.014f),
-                 new V(.013f,i%5==0?.045f:.023f,.005f),i==0?Red:Black,.002f,Q.Euler(0,0,-i*18));
-        }
-        foreach(int i in new[]{-1,1})foreach(int j in new[]{-1,1})Screw(t,.449f*i,.444f*j,.06f,.034f);
+    public static Transform Box(Mesh[] shapes,Material surface){
+        var t=Part(null,"Feldkoffer · 02");
+        Transform Piece(int index,Transform parent,string name,V offset)=>Cast(parent,name,offset,shapes[index],surface);
+        Piece(0,t,"Korpus",V.zero);
+        var lid=Piece(1,t,"Deckel",new V(0,.14f,.311f));
+        Piece(2,lid,"Bügel",new V(0,.173f,-.36f));
+        Piece(3,t,"Riegel links",new V(-.228f,-.005f,-.38f));
+        Piece(4,t,"Riegel rechts",new V(.228f,-.005f,-.38f));
+        Piece(5,t,"Sperrstift",new V(0,-.026f,-.392f));
         return t;
     }
     public static Transform Fastener(Transform p){

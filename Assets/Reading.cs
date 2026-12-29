@@ -22,6 +22,7 @@ public partial class Survey {
  void Curtain(){Wash25(false,.916f);}
  Vector2 lastMouse;
  void OnGUI(){
+  if(Loading105){Cover105();return;}
   try{ReadFrame19();}finally{if(style!=null&&!clean&&!preview26)Pointer19();}
  }
  void ReadFrame19(){
@@ -29,6 +30,7 @@ public partial class Survey {
   float k=Mathf.Min(Screen.width/1280f,Screen.height/720f);
   GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-k*1280)/2,(Screen.height-k*720)/2,0),Quaternion.identity,new Vector3(k,k,1));
   if(preview26){DrawPreview26();return;}
+  if(outside89&&page==""){Hud89();return;}
   if(page==""&&dusk19>.01f)
    Box(-3000,-3000,8000,8000,new Color(0,0,0,dusk19*(flicker?1:.27f)));
   if(blackout>0&&page==""){Box(-3000,-3000,8000,8000,Color.black);return;}if(clean)return;
@@ -50,6 +52,7 @@ public partial class Survey {
    if(saveBadge19>0)Text("Gesichert",1183,51,17,new Color(.87f,.82f,.7f,Mathf.Min(.86f,saveBadge19*2)),false,true,146);
    InkLamp19();
    AimDot19();PocketHud61();
+   if(Listening90){ListenHud90();return;}
    if(ttl>0){
     style.fontSize=29;style.fontStyle=FontStyle.Normal;style.wordWrap=true;style.alignment=TextAnchor.UpperCenter;
     float h=style.CalcHeight(new GUIContent(caption),956)+8;
@@ -61,17 +64,7 @@ public partial class Survey {
    }
    return;
   }
-  if(page=="End"){
-   Curtain();
-   Letterhead19("Im Freien",104,132,67,485,ivory);
-   Box(107,201,393,1.3f,new Color(.787f,.669f,.456f,.619f));
-   Text("Die Luft riecht nach nasser Kohle.\nÜber dem Hof wird es hell.",107,241,24,ivory,false,false,477);
-   Text(found24?"Zwölf Gefangene. Elf Marken.\n»Bett 7« stand noch im Saum der Decke.":"Zwölf Gefangene. Elf Marken.\nUnd amtlich war Bau 17 leer.",107,331,23,ivory,false,false,494);
-   Text("Bestandsbuch und Durchschlag sind bei mir.\nZurück zur Einheit.",107,419,24,ivory,false,false,473);
-   if(Button("Neu beginnen",107,561,209))ResetGame();
-   if(Button("Beenden",331,561,152))Quit();
-   return;
-  }
+  if(page=="End"){Dawn86();return;}
   Box(-3000,-3000,7200,7200,new Color(.01f,.018f,.015f,.68f));
   if(SheetH()||PressureSheet())return;bool map=page=="Plan"||page=="Section";
   GUI.DrawTexture(new Rect(140,32,1000,640),page=="Plan"?revision:folio);
@@ -97,18 +90,18 @@ public partial class Survey {
    Text("PLOMBE UNVERSEHRT",221,559,19,new Color(.325f,.248f,.158f),true);
   }else if(page=="Field"||page=="Tag"||page=="Carbon"){
    Text(page=="Tag"?"Behandlungsschein     /     20. April 1945":page=="Field"?"Montagezettel     /     21. April 1945":"Zweite Liste     /     Durchschlag",222,164,32,ink,true);
-   Text(page=="Tag"?"Raum 13     /     Bett 7     /     ohne Marke\n\nVerband gewechselt. Die Tür bleibt von außen verschlossen.\nFür die Behandlung ist der Schlüssel in der Wache zu holen.\n\nKein Eintrag im öffentlichen Belegungsbuch.\nDie zweite Liste führt die Nachtwache.    J. R.":
+   Text(page=="Tag"?"Raum 13     /     Lagerkarte\n\nAuf der alten Karte geht der Weg bis zum Steinbruch.\nDer neue Druck endet am Zaun.\n\nDie Nummer ist dieselbe.     J. Reuter":
     page=="Field"?"Die Abluft ist seit dem Umbau verschweißt.\nDas Seil des Schiebers läuft auf der Spindel RÜCKLUFT.\n\nDie zweite Liste habe ich am Luftverteiler gelassen.\n\nDie Leitung sitzt unter Spannung.\nDie Kurbel nicht mit Gewalt ansetzen.":
-    "21. April 1945     04.05 Uhr     Versorgungsschacht\nGefangene aus Raum 13 zur Lastenbühne gebracht.\nBett 7 ohne Marke. Original zur Vernichtung.    J. R.\n\nPrüfung R 17     /     Vermerk des Maschinisten\nZULUFT     Fünf Zweige, zwei gesperrt. Nur offene einstellen.\nRESERVE     Je gesperrtem Zweig eine Stellung. Bügel ziehen.\n\nErst Kupplung einrücken, dann Motor anlassen, Bremse lösen.",222,234,22,ink);
+    "21. April 1945     04.05 Uhr     Versorgungsschacht\nElf Kisten aus Raum 13 auf die Bühne geladen.\nEine weitere ohne Marke. Ziel Steinbruch.     J. R.\n\nBühnenstrom     /     Vermerk des Maschinisten\nDie drei Trennschalter sitzen beim Fernsprecher,\nan der Verladung und in der Luftwache.",222,234,22,ink);
   }else if(page=="Brief"){
    Text("Spind 7     /     20. April 1945",222,170,32,ink,true);
-   Text("Johanna,\n\nzu jedem Bett gehört ein nummerierter Halter.\nDer Ersatzschlüssel der Wäschekammer hängt am Halter für Bett 7.\n\nDie Nummern stehen auf der Unterseite. Nimm den Spiegel\nvom Verbandtisch, wenn du sie vom Gang aus nicht siehst.\n\nDie Ausgabeliste liegt im Fach mit dem Wäschestempel.\n\nRoth",222,217,21,ink);
+   Text("20. April 1945\n\nDie Anhänger am Bettgestell sind schon wieder verkehrt herum.\nIch kann die Nummern nur von unten lesen.\n\nDer Wäschedienst hat heute die Sieben.\n\nRoth",222,217,21,ink);
   }else if(page=="Record"){
    Text("Wachablösung     /     Nacht zum 21. April 1945",222,170,32,ink,true);
-   Text("18.00     Bau 17. Öffentlicher Luftschutzraum.\n             Keine Belegung gemeldet.\n\n22.00     Raum 13 unter Verschluss. Die Gefangenen\n             werden auf einer gesonderten Liste geführt.\n\n04.15     Letzter Transport abgefertigt. Wache abgezogen.\n\n04.20     Haupteingang versiegelt. Dienstbuch vernichten.",222,247,22,ink);
+   Text("18.00     Bau 17. Öffentlicher Luftschutzraum.\n             Keine Belegung gemeldet.\n\n22.00     Am Wachpult brennt wieder Licht.\n             Die Hülse am Schaft sitzt noch lose.\n\n04.15     Letzter Transport abgefertigt. Wache abgezogen.\n\n04.20     Haupteingang versiegelt. Dienstbuch vernichten.",222,247,22,ink);
   }else if(page=="Plant"){
    Text("Schaltfolge bei Notbetrieb     /     06",222,173,32,ink,true);
-   Text("Tür 04 offen halten. Das Gegengewicht muss entlastet sein.\n\nZuerst Licht auf die Treppe geben. Bevor die Lüftung anläuft,\ndas Wasser aus dem Schacht pumpen. Der Aufzug kommt zuletzt.\n\nBei Überlast fallen alle vier Schalter zurück.\nErst wenn alle Zeiger ausschlagen, den Riegel an V / 2 ziehen.",222,249,23,ink);
+   Text("Zuerst Licht, dann Pumpen.\nLüftung vor dem Aufzug einschalten.\n\nSchalthebel zur Reinigung abgegeben.\n\n18. IV. 45     Reuter",222,249,23,ink);
   }else if(page=="Photo"){
    // Enlarge the original print in place, keeping the three actual handles together.
    float close=Mathf.SmoothStep(0,1,photoFocus25),span=1-.713f*close;
@@ -120,8 +113,8 @@ public partial class Survey {
    Text("gez. K. MERTEN     /     Ausfertigung C",223,558,21,new Color(.325f,.248f,.158f),true);
   }else{
    Text("Bestandsbuch     /     Untergeschoss",222,166,34,ink,true);
-   Text("18. April 1945     Zwölf Betten, zwölf Decken, Raum leer.\n                          Abgang bestätigt.     K. Merten",222,241,24,ink);
-   Text("20. April 1945     Verbandszeug an Bett 7 ausgegeben.\n                          Ausgabe auf gesondertem Blatt geführt.\n                          Durchschrift in Fach 13.     J. R.",222,393,23,ink);
+   Text("18. April 1945     Alle Kisten abgefahren, Raum leer.\n                          Abgang bestätigt.     K. Merten",222,241,24,ink);
+   Text("20. April 1945     Alle zwölf Kisten stehen noch hier.\n                          Elf haben eine Marke.\n                          Durchschrift in Fach 13.     J. R.",222,393,23,ink);
    Text("Nordwand   /   Fach 13 mit der Rückenklammer ziehen.",222,544,23,new Color(.325f,.248f,.158f),true);
   }
   if(!map)Text(page=="Carbon"&&!copy?"E    Durchschlag mitnehmen       Esc    Liegen lassen":page=="Photo"?"E    Schließen       Rechte Maustaste    Näher ansehen       P    Im Gang hochhalten":page=="Ledger"?"E    Bestandsbuch mitnehmen":"E    /    Schließen",640,678,18,ivory,true,true);

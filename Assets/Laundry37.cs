@@ -94,9 +94,9 @@ public partial class Survey {
         if(!laundryCloth37)return false;
         switch(target){
             case "Wäschekarte": action="Anweisung lesen"; break;
-            case "Mangelrad": action=hem24!=2?"Tuch aus der Mangel kurbeln":""; break;
-            case "Mangeltuch": action=arc24>0?"":LinenReady37?"Wäschestempel lesen":"Tuch prüfen"; break;
-            case "Leinen37": action=LinenReady37?(found24?"Ausgabeliste lesen":"Fach 07 / L prüfen"):""; break;
+            case "Mangelrad": action=hem24!=2?"Walzenlager untersuchen":""; break;
+            case "Mangeltuch": action=arc24>0?"":LinenReady37?(parts61.tag?"Wäschestempel lesen":"Ausgabemarke nehmen"):"Tuch prüfen"; break;
+            case "Leinen37": action=found24?"Ausgabeliste lesen":"Leinenfach prüfen"; break;
             default: return false;
         }
         return true;
@@ -107,16 +107,22 @@ public partial class Survey {
         switch(target){
             case "Wäschekarte": QueueWords19("Eingeklemmtes Tuch herauskurbeln. Stempel lesen. Im Leinenregal das Fach mit demselben Zeichen suchen.",5); break;
             case "Mangelrad":
-                if(arc24==0&&hem24!=2){hem24=2;arc24=180;Sound(7,crank24.position);}
+                if(arc24==0&&hem24!=2){
+                    Inspect61(View61.Mangle);
+                    if(!parts61.crank)Note61("Der Vierkant liegt blank.");
+                }
                 break;
             case "Mangeltuch":
-                if(arc24==0)QueueWords19(LinenReady37?"07 / L. Das gleiche Zeichen müsste am Leinenregal stehen.":"Das Tuch klemmt zwischen den Walzen. Mit der Kurbel bekomme ich es heraus.",4);
+                if(arc24!=0)break;
+                if(!LinenReady37){QueueWords19("Der Stoff sitzt zwischen den Walzen fest.",3);break;}
+                if(!parts61.tag){
+                    parts61.tag=true;Foley26("Griff",stamp24.position,.51f);
+                    Inspect61(View61.Tag);RequestStand();
+                }else QueueWords19("07 / L. Dasselbe Zeichen wie auf der Marke.",2);
                 break;
             case "Leinen37":
-                if(LinenReady37){
-                    if(!found24){found24=true;Sound(12,stamp24.position);RequestStand();}
-                    Open("Saum24");
-                }
+                if(found24)Open("Saum24");
+                else Inspect61(View61.Issue);
                 break;
             default: return false;
         }

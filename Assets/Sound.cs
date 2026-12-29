@@ -40,7 +40,7 @@ public partial class Survey{
  bool InTitle=>page=="Title"||page=="Settings"&&back=="Title";
  void Mix(float dt){
   if(AudioListener.pause)return;
-  mix=Mathf.MoveTowards(mix,InTitle?1:0,dt*.72f);
+  mix=Mathf.MoveTowards(mix,InTitle&&!Loading105?1:0,dt*(InTitle&&Loading105?1.9f:.72f));
   if(!InTitle&&wake>=5&&!ambient.isPlaying){ambient.Play();Debug.Log("R18 score playing="+ambient.isPlaying);}
   float quiet=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.86f,.38f,Mathf.Cos(clock*.047f)));
   float gain=InTitle||wake<5||powerTime>=0&&powerTime<6?0:page!=""||ttl>0?.052f:.091f+.179f*quiet;
@@ -73,8 +73,8 @@ public partial class Survey{
  }
  void CarryAudio61(float before,float now){
   bool Cross(float t)=>before<t&&now>=t;
-  if(Cross(.014f)||Cross(.892f))Foley26("Schieber",gateEdge25[now<.5f?0:1].position,.58f);
-  if(Cross(.113f)||Cross(.997f))Foley26("Anschlag",gateEdge25[now<.5f?0:1].position,.48f);
+  if(Cross(.014f)||Cross(.892f))Foley26("Schieber",gateEdge25[(now<.5f?0:1)^(descending25?1:0)].position,.58f);
+  if(Cross(.113f)||Cross(.997f))Foley26("Anschlag",gateEdge25[(now<.5f?0:1)^(descending25?1:0)].position,.48f);
   var p=car.position+new Vector3(20.85f,-.76f,27.28f);
   motor61.transform.position=p;
   if(Cross(.121f)){

@@ -11,7 +11,7 @@ SubShader {
         #pragma vertex vert
         #pragma fragment frag
         #include "UnityCG.cginc"
-        #include "../R19/Taschenlicht27.cginc"
+        #include "../R19/Licht19.cginc"
         sampler2D _MainTex;
         float _InWorld;
         struct Point {
@@ -77,16 +77,9 @@ SubShader {
             float shine=pow(saturate(finish),2);
             float3 colour;
             if (_InWorld>.5) {
-                float3 source=float3(sign(i.p.x)*4.5,2.64,i.p.z<8?5:i.p.z<15?12:19);
-                float3 toLight=source-i.p;
-                float3 light=normalize(toLight);
-                float on=NetzWand27(i.p), torch=Torch27(i.p,n);
-                float diffuse=(.1+.9*saturate(dot(n,light)))*2.65/(.9+dot(toLight,toLight));
-                float spec=pow(saturate(dot(n,normalize(view+light))),32);
-                colour=albedo*((float3(.11,.12,.117)+diffuse*float3(1,.79,.57))*on+.75*torch);
-                colour+=albedo*Desk61(i.p,n);
-                colour+=shine*(spec*.42*on+.15*torch*pow(saturate(dot(n,view)),27));
-                colour+=float3(.54,.16,1.26)*UV27(i.p,n)*max(.12,albedo);
+                float3 light=roomLight(i.p,n,_WorldSpaceCameraPos-i.p,roomLamp(i.p),.47,.24*shine)+Desk61(i.p,n);
+                // The torch is two stops hotter than the ceiling lamp. Keep the engraved edges below clipping.
+                colour=albedo*light*(.91/(1+.61*max(0,max(light.r,max(light.g,light.b))-.29)));
             } else {
                 // Reflected broad sources travel across turned edges as the player turns the object.
                 float3 N=mul((float3x3)UNITY_MATRIX_V,n);

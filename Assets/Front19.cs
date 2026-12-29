@@ -107,7 +107,7 @@ public partial class Survey{
   var here=Event.current.mousePosition;
   bool moved=(here-lastMouse).sqrMagnitude>.01f;
   int first=newConfirm19||hasSave19?0:1, rows=newConfirm19?2:4;
-  if(!running&&Event.current.type==EventType.Repaint&&titleExitAt27<0){
+  if(!running&&!Loading105&&Event.current.type==EventType.Repaint&&titleExitAt27<0){
    int rowUnder=-1;
    if(menuPointerInside27)for(int row=first;row<rows;row++)if(TitleHit27(row).Contains(here)){rowUnder=row;break;}
    if(rowUnder>=0&&(moved||rowUnder!=titleMouseRow27)){

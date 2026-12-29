@@ -69,17 +69,17 @@ public static partial class Production19 {
         if(upper){
             Header(left,-.115f,.00098f,"Sammelstelle","21. IV. 1945     /     Blatt 7");
             Row(true,0,"04.05     Abgang",faded);
-            Row(true,2,"Elf Gefangene",ink,.016f);
+            Row(true,2,"Elf Kisten",ink,.016f);
             Row(true,3,"mit Marke abgegangen.");
             Row(true,5,"04.10     Nachgetragen",rust);
-            Row(true,6,"Ein Gefangener",rust,.0167f);
-            Row(true,7,"Bett 7, ohne Marke",rust,.0143f);
+            Row(true,6,"Eine Kiste",rust,.0167f);
+            Row(true,7,"ohne Marke",rust,.0143f);
             Foot(true,"NACHTDIENST     ·     7");
             Header(block,.123f,.04068f,"Berichtigung","21. IV. 1945     /     04.10");
             Row(false,0,"Amtlich ist der Raum");
             Row(false,1,"seit dem 18. April");
             Row(false,2,"leer.");
-            Row(false,4,"Jeden Kopf zählen.",rust,.015f);
+            Row(false,4,"Alle mitzählen.",rust,.015f);
             Row(false,5,"Die Marken reichen nicht aus.");
             Row(false,7,"Mittleres Schubfach");
             Row(false,8,"der Leitung.     J. Reuter");
@@ -94,7 +94,7 @@ public static partial class Production19 {
             Row(true,8,"K. Merten",ink,.0146f);
             Foot(true,"BESTAND     ·     BAND II");
             Header(block,.123f,.04068f,"Ausgabe","20. IV. 1945     /     Nachtrag");
-            Row(false,0,"Verbandszeug an Bett 7");
+            Row(false,0,"Die Kisten sind da,");
             Row(false,1,"ausgegeben.     J. R.");
             Row(false,3,"Gesondertes Blatt");
             Row(false,4,"Durchschrift in Fach 13",rust,.015f);

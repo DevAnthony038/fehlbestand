@@ -71,7 +71,7 @@ public static partial class Construct{
    for(int j=0;j<4;j++)B("Ink",-6.338f,1.7f+.052f*j,z,.018f,.024f,.31f);
   }
   B("Paper",-6.306f,1.24f,19,.02f,.173f,.25f,false).localRotation=Quaternion.Euler(9,0,0);
-  Label("Emilie",-6.29f,1.24f,19,-90,.041f,"352C1F");
+  Label("Wäsche",-6.29f,1.24f,19,-90,.041f,"352C1F");
   if(!EditorSceneManager.SaveScene(scene,"Assets/Wing18.unity",true))throw new System.Exception("Save failed");
   var report=BuildPipeline.BuildPlayer(new[]{"Assets/Wing18.unity"},"../Windows-R18-F/FEHLBESTAND.exe",BuildTarget.StandaloneWindows64,BuildOptions.None);
   if(report.summary.result!=BuildResult.Succeeded)throw new System.Exception(report.summary.result.ToString());

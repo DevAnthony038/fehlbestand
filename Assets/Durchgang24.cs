@@ -17,12 +17,12 @@ public partial class Survey {
             Box(215,271,846,2,ink);
             Box(362,225,1.4f,198,ink);
             Text("04.05",235,287,25,ink);
-            Text("Elf Gefangene mit Marke abgegangen.",401,287,25,ink);
+            Text("Elf Kisten mit Marke verladen.",401,287,25,ink);
             Box(215,336,846,1,new Color(.18f,.12f,.089f,.5f));
             Text("04.10",235,351,25,pencil24);
-            Text("Nachtrag     /     Ein Gefangener aus Bett 7, ohne Marke",401,351,24,pencil24);
+            Text("Nachtrag     /     Eine weitere Kiste ohne Marke",401,351,24,pencil24);
             Box(215,421,846,2,ink);
-            Text("Im Belegungsbuch steht »Raum leer«. Ich habe alle gezählt.\nBei der Abgabe zählt jeder Kopf. Die Marken reichen nicht aus.",231,445,24,ink);
+            Text("Im Lagerbuch steht »Raum leer«. Ich habe alle gezählt.\nAuf dem Wagen stand eine mehr als auf dem Schein.",231,445,24,ink);
             Text("Berichtigung im mittleren Schubfach der Leitung.",231,556,22,ink);
             Text("J. Reuter",891,550,27,pencil24);
         }else if(plan){
@@ -49,7 +49,7 @@ public partial class Survey {
             Text("Einlass",235,418,25,ink,true);
             Text("Stillgelegt und zugemauert.",506,418,25,ink);
             Box(231,475,814,2,pencil24);
-            Text("Haupteingang versiegelt. Sämtliche Haftlisten vernichten.",235,527,24,pencil24);
+            Text("Haupteingang versiegelt. Sämtliche Ladelisten vernichten.",235,527,24,pencil24);
         }
         Text("E    /    Schließen",640,676,19,ivory,true,true);
     }
@@ -72,8 +72,8 @@ public partial class Survey {
     void CounterDial24(){
         ReadyInk19();
         Wash25(true,.91f);
-        Letterhead19("Kopfzahl bei Abgang",640,555,41,588,ivory,true);
-        Text(rejected24?"Das Schloss hakt. Wer ging ohne Marke mit?":"Pfeiltasten oder Mausrad zum Drehen",640,592,22,rejected24?paleGold25:ivory,false,true,620);
+        Letterhead19("Stückzahl bei Abgang",640,555,41,588,ivory,true);
+        Text(rejected24?"Das Schloss hakt. Was fehlt auf dem Schein?":"Pfeiltasten oder Mausrad zum Drehen",640,592,22,rejected24?paleGold25:ivory,false,true,620);
         // Keep the brass controls clickable at all supported aspect ratios.
         for(int i=-1;i<=1;i+=2){
             var v=cam.WorldToScreenPoint(lock26.TransformPoint(new Vector3(i*.137f,0,-.119f)));

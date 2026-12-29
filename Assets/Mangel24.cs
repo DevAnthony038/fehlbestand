@@ -8,7 +8,8 @@ public partial class Survey {
     void SeatMangle24(){
         if(!crank24)return;
         float angle=hem24*90-arc24;
-        lowerRoll24.localRotation=crank24.localRotation=Quaternion.Euler(angle,0,0);
+        lowerRoll24.localRotation=Quaternion.Euler(angle,0,0);
+        if(parts61.crankFitted&&view61!=View61.Mangle)crank24.localRotation=crankAxis76*lowerRoll24.localRotation;
         upperRoll24.localRotation=Quaternion.Euler(-angle,0,0);
         if(laundryCloth37)PoseLaundry37(); else stamp24.gameObject.SetActive(found24);
     }
@@ -55,9 +56,9 @@ public partial class Survey {
     void HemCard24(){
         GUI.DrawTexture(new Rect(140,32,1000,640),folio);
         Letterhead19(laundryCloth37?"Ausgabeliste 07 / L":"Wäschezeichen",640,142,47,670,ink,true);
-        Text("Raum 13   /   Bett 7                                     21. April, 03.50 Uhr",241,214,24,ink);
+        Text("Wäscherei   /   07                                     21. April, 03.50 Uhr",241,214,24,ink);
         Box(241,266,785,2,ink);
-        Text("Eine Marke fehlt. Die Decke trägt noch die Nummer.\nIch habe die Abgänge der Gefangenen abgeschrieben.\nDas Blatt liegt beim Luftverteiler.\n\nFalls sie den Eingang versiegeln, nimm die Hofstiege.\nUnter dem Schild sitzen zwei Stifte.\n\nJohanna",241,294,24,ink);
+        Text("Der Fahrer hat eine Kiste ohne Marke zugeladen.\nIch habe den Durchschlag aufbewahrt.\n\nDie Unterschrift fehlt.\n\nJ. Reuter",241,294,24,ink);
         Text("E    /    Schließen",640,676,19,ivory,true,true);
     }
 }

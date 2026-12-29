@@ -118,7 +118,7 @@ public partial class Survey{
  }
  void CollectLamp(){
   mirrorEquipped19=false;lampBadge25=2;acquired=selectedUV19=true;torch=false;inspect19=1.25f;uvLamp.GetComponent<BoxCollider>().enabled=false;
-  uvLamp.SetParent(cam.transform,false);uvLamp.localPosition=new V(.19f,-.145f,.33f);
+  uvLamp.SetParent(cam.transform,false);if(uvScale61!=V.zero)uvLamp.localScale=uvScale61;uvLamp.localPosition=new V(.19f,-.145f,.33f);
   uvLamp.localRotation=Quaternion.Euler(82,-16,0);
   uvLamp.gameObject.SetActive(false);Foley26("Griff",eye,.82f,true);Say("Prüflampe. Mit dem Mausrad wechseln. F schaltet das Filterlicht ein.");
  }

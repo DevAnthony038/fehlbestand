@@ -142,7 +142,8 @@ public partial class Survey {
   Tint19(new Rect(628,348,24,24),sightFree19,use?new Color(1,.104f,.069f):Color.white);
  }
  void Pointer19(){
-  if(Cursor.lockState==CursorLockMode.Locked||!Pointing19||Event.current.type!=EventType.Repaint||
+  if(page=="Verloren"&&defeat26<retryAt86)return;
+if(Cursor.lockState==CursorLockMode.Locked||!Pointing19||Event.current.type!=EventType.Repaint||
      (!running&&!menuPointerInside27))return;
   ReadyInk19();
   var pos=Event.current.mousePosition;

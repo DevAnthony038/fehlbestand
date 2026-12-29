@@ -65,6 +65,7 @@ float3 pool(float3 p,float3 n,float3 src,float3 tint,float strength){
     float len2=max(.001,dot(d,d));
     return tint*NetzLampe27(src)*(.04+.96*saturate(dot(n,d*rsqrt(len2))))*strength/(.79+len2);
 }
+float _Red99;
 float3 roomLight(float3 p,float3 n,float3 v,float3 src,float smoothness,float3 specular){
     if(p.y< -60)return float3(.64,.66,.68)+saturate(dot(n,normalize(float3(-.48,.72,-.48))))*1.13;
     float3 vl=normalize(v);
@@ -170,6 +171,12 @@ float3 roomLight(float3 p,float3 n,float3 v,float3 src,float smoothness,float3 s
     float3 lighting=ambient+l*intensity+specular*highlight*(1.9*smoothness*intensity*shade*lerp(NetzLampe27(src),0,flur))/(.78+dot(src-p,src-p));
     lighting+=focus*(float3(.98,.94,.82)+specular*.53*glint*smoothness);
     lighting+=float3(.58,.17,1.34)*UV27(p,n);
+    if(_Red99>0 && p.z>36.0 && p.y>4){
+        float3 source99=float3(21.54,7.20,39.52);
+        float fade99=saturate(1-length(p-source99)*.22)*_Red99;
+        lighting*=lerp(float3(1,1,1),float3(.85,.23,.19),fade99);
+        lighting+=pool(p,n,source99,float3(1,.041,.012),4.4)*fade99;
+    }
     return lighting;
 }
 #endif

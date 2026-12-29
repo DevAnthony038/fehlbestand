@@ -6,28 +6,22 @@ public partial class Survey {
     public Transform washMark26;
     sealed partial class Stand19 { public bool rinsed; public int switchCount; }
 
-    static readonly int[] circuits26={0,2,1,3};
+    bool legacyLoad78;
     static readonly string[] loads26={"Licht","Lüftung","Pumpen","Aufzug"};
     static readonly int[] dialStops26={-14,18,33,-29,52,29,-45,49};
     readonly float[] knifePose26=new float[4];
-    int runningTap26=-1,gridStep26,trip26=-1;
-    float washTime26,tripHold26,gridTime26;
+    int runningTap26=-1;
+    float washTime26;
     bool washed26;
-    bool ServiceBusy26=>runningTap26>=0||gridTime26>0;
-    bool Energised26(int i){
-        for(int j=0;j<gridStep26;j++)if(circuits26[j]==i)return true;
-        return false;
-    }
+    bool ServiceBusy26=>runningTap26>=0;
+    bool Energised26(int i)=>(parts61.circuits&(1<<i))!=0;
     void ResetService26(){
-        washed26=false;gridStep26=0;trip26=runningTap26=-1;
-        gridTime26=tripHold26=washTime26=0;
-        PoseService26(1);
+        washed26=false;runningTap26=-1;washTime26=0;legacyLoad78=false;
     }
     void StoreService26(Stand19 s,bool restore){
-        if(!restore){s.rinsed=washed26;s.switchCount=gridStep26;return;}
+        if(!restore){s.rinsed=washed26;s.switchCount=GridReady78?4:0;return;}
         washed26=s.rinsed||!laundryCloth37&&s.mangle;
-        gridStep26=s.phase>=6?4:Mathf.Clamp(s.switchCount,0,4);
-        PoseService26(1);
+        legacyLoad78=s.switchCount==4&&!s.mechanisms.loaded;
     }
     void PoseService26(float dt){
         if(!washMark26)return;
@@ -44,8 +38,8 @@ public partial class Survey {
         }
         for(int i=0;i<4;i++){
             bool on=Energised26(i);
-            float next=on?1:trip26==i?.79f:0;
-            float f=knifePose26[i]=Mathf.MoveTowards(knifePose26[i],next,dt*(on?2.54f:3.26f));
+            bool held=grab61==Grab61.Knife&&activeKnife78==i;
+            float f=knifePose26[i]=held?(on?1-travel61:travel61):Mathf.MoveTowards(knifePose26[i],on?1:0,dt*5.21f);
             var u=Ease24(f,0,1);
             knives26[i].localRotation=Quaternion.Euler(-100*u,0,0);
             flags26[i].gameObject.SetActive(on&&f>.832f);
@@ -67,20 +61,6 @@ public partial class Survey {
             }
             if(washTime26>=1.05f){runningTap26=-1;RequestStand();}
         }
-        if(gridTime26>0){
-            gridTime26=Mathf.Max(0,gridTime26-dt);
-            if(trip26>=0&&(tripHold26-=dt)<=0){
-                Foley26("Last",knives26[trip26].position,.58f);
-                trip26=-1;gridStep26=0;
-            }
-            if(gridTime26==0){
-                if(gridStep26==4){
-                    Sound(12,catchBar.position);
-                    QueueWords19("Vier Zeigerpaare. Der Riegel an der Rückleitung hat angezogen.",4);
-                }
-                RequestStand();
-            }
-        }
         PoseService26(dt);
     }
     string ServicePrompt26(){
@@ -91,7 +71,7 @@ public partial class Survey {
         }
         if(target.StartsWith("Kreis")&&target.Length==6){
             int i=target[5]-48;
-            return gridTime26>0||i<0||i>=4||gridStep26>=4?"":loads26[i]+(Energised26(i)?"   /   eingeschaltet":" zuschalten");
+            return i<0||i>=4||GridReady78?"":"Schaltwand prüfen";
         }
         return "";
     }
@@ -102,16 +82,8 @@ public partial class Survey {
             Foley26("Hahn",taps26[runningTap26].position,.72f);
             return true;
         }
-        int i=target[5]-48;
-        if(Energised26(i)){QueueWords19("Der Schalter hält.",1.4f);return true;}
-        Foley26("Last",knives26[i].position,.63f);
-        if(circuits26[gridStep26]==i){
-            gridStep26++;gridTime26=.45f;
-        }else{
-            trip26=i;tripHold26=.27f;gridTime26=.666f;
-            QueueWords19("Die Sicherung fällt. Auf der Prüfkarte gegenüber steht, was zuerst Strom braucht.",3.5f);
-        }
-        if(running)Debug.Log("FB26 "+loads26[i]+" step="+gridStep26+" trip="+(trip26>=0));
+        Inspect61(View61.Panel);
+        if(!HasLever78&&!parts61.serviceFit)Note61("In der Mitte fehlt der Hebel.");
         return true;
     }
 }

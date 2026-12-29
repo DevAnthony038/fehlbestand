@@ -16,19 +16,18 @@ public partial class Survey {
  }
  string BinPrompt19(){
    if(activeBin19!=-1||ChestMoving19||patrolTime>0)return "";
-   if(target=="Kistenzug")return drawerOpen19?"Durchgang schließen":"Schrank zurückschieben";
+   if(drawerOpen19)return "";
    if(!target.StartsWith("Fach")||target.Length!=5)return "";
-   if(drawerOpen19)return target=="Fach2"?"Durchgang schließen":"";
-   return "Fach "+binNumbers38[target[4]-48]+" ziehen";
+   return "Fach "+binNumbers38[target[4]-48]+(lineLatched&&!unlockedH?" untersuchen":" ziehen");
  }
  void PullBin19(){
   var p=transform.position;
   if(p.x>18.018f&&p.x<22.15f&&p.z>=11.02f&&p.z<13.25f){
    Say("Der Schrank braucht Platz.");return;
   }
-  if(target=="Kistenzug"){
-   if(unlockedH){drawerOpen19=!drawerOpen19;Sound(12,new V(19.2f,-1.34f,11.56f));}
-   return;
+  if(lineLatched&&!unlockedH){
+   selected81=target[4]-48;
+   Inspect61(View61.Store);return;
   }
   activeBin19=target[4]-48;handover19=-.126f;
   Foley26("Lade",bins19[activeBin19].position,.58f);
@@ -46,7 +45,7 @@ public partial class Survey {
     if(t>=.91f){
       activeBin19=-1;Sound(7,new V(19.18f,-2.16f,12.4f));
       if(ok){
-       unlockedH=true;drawerOpen19=!drawerOpen19;
+       unlockedH=true;drawerOpen19=true;
        Sound(12,new V(19.2f,-1.34f,11.56f));RequestStand();
       }
     }

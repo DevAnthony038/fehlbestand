@@ -61,6 +61,16 @@ public static class Watch61 {
         axle.localRotation=Quaternion.Euler(0,90,0);
         return body;
     }
+    public static Transform Countershaft77(Transform parent) => Part(parent,"Vorgelege",g=>{
+        // Module and offset match the 28-tooth removable gear. Half a pitch separates the two crowns.
+        g.Turn(default,Tau/20,()=>Teeth(g,default,.102f,.140f,.072f,-.036f,.036f,10,Iron));
+        g.Rim(default,.03f,.078f,-.042f,.042f,Steel,40);
+        g.Rim(default,.061f,.074f,-.045f,-.042f,Patina,40);
+        g.Stud(default,.032f,-.117f,.11f,Bronze,32);
+        Teeth(g,default,.059f,.079f,.029f,-.112f,-.055f,12,Steel);
+        g.Stud(default,.041f,-.121f,-.111f,Iron,24);
+        g.Bar(default,.048f,.008f,-.123f,-.121f,.002f,Nickel);
+    },new V(0,.463f,-.084f));
     public static Transform Gear(Transform parent) => Part(parent,"Gear",Wheel);
     public static Transform Axle(Transform parent) => Part(parent,"Axle",Spindle);
     public static Transform Key(Transform parent) => Part(parent,"Key",Winder);

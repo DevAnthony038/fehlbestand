@@ -57,13 +57,16 @@ public partial class Survey{
   if(!mirrorGripHand50){
    mirrorGripHand50=new GameObject("Handschuh mit Feldjacke").transform;
    mirrorGripHand50.SetParent(handMirror19,false);
-   mirrorGripHand50.gameObject.AddComponent<MeshFilter>().sharedMesh=mirrorGlove57;
+   mirror112=Palm112(mirrorGlove57,V.back,-.116f);
+   mirrorGripHand50.gameObject.AddComponent<MeshFilter>().sharedMesh=mirror112;
    mirrorGripHand50.gameObject.AddComponent<MeshRenderer>().sharedMaterial=mirror19.GetComponent<Renderer>().sharedMaterial;
   }
   V shaft=new V(-.23f,.94f,.18f).normalized;
   V arm=V.ProjectOnPlane(new V(-.10f,-.06f,.99f),shaft).normalized;
   var oldPose=Quaternion.LookRotation(arm,V.Cross(arm,shaft));
-  var grip=pos+new V(.035f,-.075f,.040f)+oldPose*MirrorStartSocket19;
+  float tuck=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.28f,.9f,compression19));
+  var grip=pos+new V(.035f,-.075f,.040f)+oldPose*MirrorStartSocket19-new V(.041f,.15f,.084f)*tuck+new V(-.038f,.093f,.029f)*tuck*duck19*(1-fold25);
+  shaft=V.Slerp(shaft,new V(-.36f,.898f,.18f),tuck);
   var pose=Quaternion.LookRotation(-arm,shaft);
   handMirror19.localScale=mirror19.lossyScale;
   handMirror19.SetLocalPositionAndRotation(grip-pose*V.Scale(handMirror19.localScale,new V(0,-.207f,0)),pose);

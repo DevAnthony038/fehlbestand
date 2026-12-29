@@ -28,7 +28,7 @@ public partial class Survey{
  partial void IsMoving19(ref bool busy);
  Fluegel[] AllDoors()=>leaves.OrderBy(x=>Mathf.Round(x.Station26*100)).ThenBy(x=>x.transform.position.x).ToArray();
  bool Settled19(){
-  bool busy=Stepping26||TransportBusy26||LockerBusy26||moving||transfer19>0||barStroke>0||wake<5||ride>0&&ride<1||blackout>0||patrolTime>0||pass19>0||stroke>0||ring19>0||ascending||switchTime26>0||!dimmed&&powerTime>=0&&powerStage<6||
+  bool busy=cut98>0||Stepping26||TransportBusy26||LockerBusy26||moving||transfer19>0||barStroke>0||wake<5||ride>0&&ride<1||blackout>0||patrolTime>0||pass19>0||stroke>0||ring19>0||ascending||switchTime26>0||!dimmed&&powerTime>=0&&powerStage<6||
     pin19>=0||ShelfInMotion19||pulled19>=0||activeBin19>=0||ChestMoving19||filing&&fileTime<1||venting&&gateTime<1||reveal>0&&reveal<1||contacts==3&&opening<1||
     leaves.Any(d=>d.Busy)||duck19>.01f&&duck19<.99f;
   IsMoving19(ref busy);
@@ -43,7 +43,7 @@ public partial class Survey{
     acquired=acquired,uv=uvOn&&!mirrorEquipped19,uvChoice19=selectedUV19,light=torch&&!mirrorEquipped19,balanced=balanced19,source=input19,
     dials=stops,water=level19,angles=wheelAngle,assigned=assigned,buch=bookOpen19,plug=hasPlug,jack=jackH,line=lineLatched,card=cardRead19,
     drawer=unlockedH,schrank=drawerOpen19,slip=slipRead,carbon=carbonRead,trage=carriers,released=releasedH,crossed=crossed,
-    ledger=collected,files=filing,venting=venting,copy=copy,contact=contacts,left=leftStop,right=rightStop,open=reveal==1,
+    ledger=collected,files=filing,venting=venting,copy=copy,contact=contacts,supply98=lines98,left=leftStop,right=rightStop,open=reveal==1,
     seen=events19.OrderBy(k=>k,StringComparer.Ordinal).ToArray()
   };
   s.mechanisms=parts61;StandExtension(s,false);return s;
@@ -51,14 +51,16 @@ public partial class Survey{
  bool ValidFloor23(Stand19 s){
   var p=s.position;
   if(!float.IsFinite(s.yaw)||!float.IsFinite(s.pitch)||!(s.duck>=0&&s.duck<=1))return false;
-  if(!s.upper)return !s.serviceOpen&&s.upperRecords==0&&s.headCount==0&&p.sqrMagnitude<2300&&p.y>=-3.23f&&p.y<2;
+  bool lower=p.sqrMagnitude<2300&&p.y>=-3.23f&&p.y<2;
+  if(!s.upper&&!s.serviceOpen&&s.upperRecords==0&&s.headCount==0)return lower;
   if(!exit22||s.version!=23||s.phase!=6||s.contact!=3||!s.open||!s.released||!s.copy)return false;
   if(s.upperRecords!=0&&s.upperRecords!=1&&s.upperRecords!=3&&s.upperRecords!=7)return false;
   if(s.headCount<0||s.headCount>19||s.upperRecords>=3&&s.headCount!=12||s.serviceOpen&&s.upperRecords!=7)return false;
   // Only a stationary car, the finished landing and the open stair are safe to restore.
   bool landing=p.y>=4.94f&&p.y<=5.12f&&p.x>15.43f&&p.x<26.28f&&p.z>=26&&p.z<40.95f;
   bool stair=s.serviceOpen&&p.x>20.84f&&p.x<22.42f&&p.z>=40.4f&&p.z<45.6f&&p.y>=4.94f&&p.y<6.96f;
-  return landing||stair;
+  bool yard=s.serviceOpen&&p.x>20.46f&&p.x<22.72f&&p.z>=45.5f&&p.z<48.65f&&p.y>=6.76f&&p.y<6.96f;
+  return s.upper?landing||stair||yard:lower;
  }
  Stand19 Read19(){
   foreach(var file in new[]{StandFile,StandFile+".bak"}){
@@ -76,7 +78,7 @@ public partial class Survey{
   return null;
  }
  bool Save19(bool manual=false){
-   if(!Settled19()||!motor||!motor.enabled||page=="Title"||page=="End"||page=="Wache22"||page=="Verloren")return false;
+   if(Loading105||sealed86||!Settled19()||!motor||!motor.enabled||page=="Title"||page=="End"||page=="Wache22"||page=="Verloren")return false;
    try{
     string path=StandFile;
     Directory.CreateDirectory(Path.GetDirectoryName(path));
@@ -134,28 +136,28 @@ public partial class Survey{
   for(int j=0;j<3;j++){stops[j]=s.dials[j];level19[j]=s.water[j];shown19[j]=s.water[j];wheelAngle[j]=s.angles[j];}
   TurnControls(2);MoveWater19(2);
   assigned=s.assigned;PullPost(1,assigned?1:0);hasPlug=s.plug;jackH=s.jack;lineLatched=s.line;cardRead19=s.card;
-  bookOpen19=s.buch;SeatBooks19();
+  bookOpen19=s.buch||s.mechanisms.track||s.line;SeatBooks19();
   plugH.GetComponent<BoxCollider>().enabled=!hasPlug;
   plugH.gameObject.SetActive(!hasPlug||jackH>=0);
   if(jackH>=0)plugH.position=new V(19+.55f*jackH,-1.47f,16.666f);
   MovePhone19(2);
-  unlockedH=s.drawer;drawerOpen19=s.schrank;SeatBins19();
+  unlockedH=s.drawer;drawerOpen19=s.schrank||unlockedH;SeatBins19();
   slipRead=s.slip;carbonRead=s.carbon;carriers=s.trage;releasedH=s.released;crossed=s.crossed;
   SeatTransport26();
   collected=s.ledger;if(ledger26)ledger26.gameObject.SetActive(!collected);filing=s.files;venting=s.venting;copy=s.copy;
   fileTime=filing?1:0;gateTime=venting?1:0;
   fileRack.position=V.left*1.57f*fileTime;shutter.position=V.back*1.71f*gateTime;
   valve.rotation=Quaternion.Euler(135*gateTime,0,0);
-  contacts=s.contact;leftStop=s.left;rightStop=s.right;reveal=s.open?1:0;opening=contacts==3?1:0;
+  Restore98(s.supply98,s.contact);leftStop=s.left;rightStop=s.right;opening=contacts==3?1:0;
   blind.position=blindHome-V.up*.39f*reveal;liftScreen.position=screenHome+V.left*1.74f*opening;
   ContactPoses();MoveLift(1);
   if(s.seen!=null)foreach(string k in s.seen)events19.Add(k);
   StandExtension(s,true);Reset61(s.mechanisms);
-  if(s.upper){
-    ride=1;PoseLift25(1);SetUpperSky23(8);
+  if(s.upper||s.contact==3){
+    if(s.upper){ride=1;PoseLift25(1);SetUpperSky23(8);}
     records22=s.upperRecords;count22=s.headCount;stair22=s.serviceOpen;
-    openMask24=s.drawers&((records22&2)!=0?63:47);
-    Fit24(true);
+    openMask24=s.drawers&63;
+    Fit24(true);Reset85();Animate61(0);
     Debug.Log("FB23 restored landing "+transform.position+" records="+records22+" stair="+stair22);
   }
   Physics.SyncTransforms();motor.enabled=true;Physics.SyncTransforms();

@@ -27,7 +27,7 @@ public partial class Survey {
   var prior=RenderTexture.active;var target19=cam.targetTexture;
   var image=new Texture2D(width,height,TextureFormat.RGB24,false);
   try{
-   cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;
+   cam.targetTexture=rt;CastCone63();cam.Render();RenderTexture.active=rt;
    image.ReadPixels(new Rect(0,0,width,height),0,0,false);
    File.WriteAllBytes(path,image.EncodeToPNG());
   }finally{cam.targetTexture=target19;RenderTexture.active=prior;RenderTexture.ReleaseTemporary(rt);DestroyImmediate(image);}
@@ -58,14 +58,16 @@ public partial class Survey {
       PoseLift25(kind=="ober"?1:kind=="fahrt"?.5f:0);
       liftScreen.position=screenHome+V.left*1.74f;
      }
-     torch=kind=="licht"||kind.StartsWith("griff");uvOn=kind=="filter";
-     if(kind.StartsWith("fuss")){
-      bool low=kind=="fussTief";
+     torch=kind=="licht"||kind=="netzLampe"||kind.StartsWith("griff");uvOn=kind=="filter";
+     // Held tools solve from the player's shoulder. A detached camera would cast from spawn.
+     bool lampView=kind=="licht"||kind=="netzLampe";
+     if(kind.StartsWith("fuss")||kind=="spiegelHand"||kind=="filter"||lampView){
+      bool low=kind=="fussTief"||((kind=="spiegelHand"||kind=="filter")&&a.y>.6f&&a.y<.8f);
       motor.enabled=false;
       transform.SetPositionAndRotation(a-V.up*(low?.73f:1.59f),Quaternion.Euler(0,Quaternion.LookRotation(b-a).eulerAngles.y,0));
       cam.transform.SetPositionAndRotation(a,Quaternion.LookRotation(b-a));
       duck19=low?1:0;stride24=kind=="fussSchritt"?V.forward:V.zero;travel=.218f;
-      torch=Num(7)==1;
+      torch=Num(7)==1||lampView;
      }
      if(kind=="filter"){CollectLamp();uvOn=true;inspect19=0;}
      if(kind=="waeschemangel47"){hem24=2;arc24=0;PoseLaundry37();}
@@ -91,9 +93,20 @@ public partial class Survey {
      mirrorEquipped19=false;
      if(kind=="spiegelHand"){hasMirror19=true;EquipMirror19();}
      DrawHands19(1);DrawHands19(1);
+     if(kind=="spiegelHand"||kind=="filter"||lampView||kind.StartsWith("fuss")&&Num(7)==1){
+      var tool=drawn19==3?handMirror19:drawn19==2?uvLamp:torchBody;
+      var wrist=tool.TransformPoint(drawn19==3?new V(-.007f,-.237f,.108f):new V(.043f,-.069f,-.096f));
+      var elbow=cuff25[1].position;
+      if(V.Distance(wrist,cam.transform.position)>1.12f)
+       throw new InvalidOperationException("Held tool detached from field camera "+id);
+      if(!tool.gameObject.activeInHierarchy||!cuff25[1].gameObject.activeInHierarchy||
+         Mathf.Abs(V.Distance(elbow,wrist)-.25f)>.001f||Mathf.Abs(V.Distance(elbow,sleeve25[1].position)-.282f)>.001f||
+         V.Distance(cuff25[1].TransformPoint(0,-.281f,0),wrist)>.001f)
+       throw new InvalidOperationException("Held tool arm length or wrist alignment "+kind);
+     }
      if(kind=="spiegelHand"){
       if(!handMirror19||!handMirror19.gameObject.activeSelf||!mirrorGripHand50||!mirrorGripHand50.gameObject.activeSelf||glove.gameObject.activeSelf||torchBody.gameObject.activeSelf||
-         (mirrorGlove57? mirrorGripHand50.parent!=handMirror19 || mirrorGripHand50.GetComponent<MeshFilter>().sharedMesh!=mirrorGlove57 : V.Distance(mirrorGripHand50.TransformPoint(MirrorPalmSocket19),handMirror19.TransformPoint(MirrorHandleCenter19))>.004f)||
+         (mirrorGlove57? mirrorGripHand50.parent!=handMirror19 || !mirror112 || mirrorGripHand50.GetComponent<MeshFilter>().sharedMesh!=mirror112 : V.Distance(mirrorGripHand50.TransformPoint(MirrorPalmSocket19),handMirror19.TransformPoint(MirrorHandleCenter19))>.004f)||
          V.Distance(handMirror19.lossyScale,mirror19.lossyScale)>.001f||
          handMirror19.GetComponent<MeshFilter>().sharedMesh!=mirror19.GetComponent<MeshFilter>().sharedMesh)
        throw new InvalidOperationException("Mirror handle missing or not seated in the palm");
@@ -126,8 +139,11 @@ public partial class Survey {
         !sleeve25[0].gameObject.activeSelf||!sleeve25[1].gameObject.activeSelf||
         wakeGrip27.gameObject.activeSelf!=(wake>=grasp27)||wakeFinger27.gameObject.activeSelf!=(wake<grasp27))
       throw new InvalidOperationException("Wake pose missing hand or shoulder connection");
-     var leftWrist=cuff25[0].TransformPoint(0,-.24f,0);
-     if((leftWrist-wakeLeft27.position).sqrMagnitude>.00004f)
+     // Test contact at the gathered cuff against the palm mesh, not its animation pivot.
+     var palm=wakeLeft27.GetComponent<MeshFilter>().sharedMesh.bounds;
+     var cuffToPalm=wakeLeft27.worldToLocalMatrix*cuff25[0].localToWorldMatrix;
+     if(!Array.Exists(cuff25[0].GetComponent<MeshFilter>().sharedMesh.vertices,
+         v=>v.y<-.24f && palm.Contains(cuffToPalm.MultiplyPoint3x4(v))))
       throw new InvalidOperationException("Left sleeve is detached from the wrist");
      if(wake>=grasp27&&(torchBody.position-wakeGrip27.position).sqrMagnitude>.0001f)
       throw new InvalidOperationException("Wake grip detached");
@@ -145,7 +161,7 @@ public partial class Survey {
        (Shader.GetGlobalVector("_Beam")!=Vector4.zero||Shader.GetGlobalVector("_UVLamp")!=Vector4.zero||
         torchBody.gameObject.activeSelf||glove.gameObject.activeSelf||kind=="titelLampeUV"&&uvLamp.gameObject.activeSelf))
      throw new InvalidOperationException("Gameplay lamp leaked into title");
-    if(Num(7)==1&&!kind.StartsWith("auge")&&!InTitle)Shader.SetGlobalVector("_Beam",cam.transform.forward);
+    if(Num(7)==1&&!torch&&!kind.StartsWith("auge")&&!InTitle)Shader.SetGlobalVector("_Beam",cam.transform.forward);
     int stage=kind.StartsWith("strom")?int.Parse(kind.Substring(5)):off?0:6;
     if(kind.StartsWith("auge"))stage=0;
     Shader.SetGlobalFloat("_NetzStufe27",stage);

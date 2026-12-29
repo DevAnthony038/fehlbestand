@@ -34,6 +34,21 @@ SubShader {
         if(cat==1)base=albedo*(.53+wood*.97);
         if(cat==2||cat==3){base=albedo*(.44+rust*.85+grain*.14);spec=.238;}
         if(cat==8){base=albedo*(.98+grain*.16);spec=.506;}
+        if(cat==11||cat==14||(cat==7&&p.z>=53.&&abs(n.y)<.15)){
+            float2 uvWall=float2(abs(n.z)>.65?p.x:p.z,p.y);
+            float wet=tex2D(_Paint,uvWall*float2(.95,.11)).r;
+            float patina=tex2D(_Ground,uvWall*1.68).g;
+            base=albedo*(.51+.61*patina+.58*wet);
+            if(cat==14||cat==7){
+                float2 row=uvWall*float2(3.82,12.5);
+                row.x+=.5*fmod(floor(row.y),2.);
+                float2 joint=abs(frac(row)-.5);
+                float lime=smoothstep(.416,.496,max(joint.x,joint.y));
+                base*=.94+.091*sin(floor(row.x)*8.34+floor(row.y)*4.76);
+                base=lerp(base,float3(.405,.357,.293)*(.58+.62*grain),lime*.60);
+            }
+            base*=.69+.31*smoothstep(6.78,7.36,p.y);
+        }
         float3 fog=float3(.694,.702,.674)+float3(.164,.084,.022)*saturate(-dot(sun,d));
         float3 irradiance=float3(.454,.534,.607)*(.896+.46*n.y)+float3(1,.713,.396)*saturate(dot(n,sun))*1.104;
         float light=pow(saturate(dot(normalize(sun+d),n)),34);
@@ -51,6 +66,12 @@ SubShader {
             float posts=abs(frac((dx+1.63)/2.61+.5)-.5);
             col*=1-.212*(1-smoothstep(.017,.039,posts))*saturate(1+fenceDistance*.168)*step(fenceDistance,0);
             col*=.76+.24*smoothstep(.03,.31,abs(fenceDistance));
+        }
+        if(p.y<6.87&&n.y>.75&&p.z>=45.18&&p.z<50.1){
+            float edge=min(abs(abs(ground.x)-1.21),abs(p.z-45.28));
+            col*=.57+.43*smoothstep(.06,.32,edge);
+            float shade=abs(ground.y-2.67);
+            col*=1.-.26*(1.-smoothstep(.004,.045,abs(abs(ground.x+.27)-1.21)))*(1.-smoothstep(1.47,1.94,shade));
         }
         col*=clamp(v.edge.y,.56,1);
         float mist=1-exp(-max(0,r-1)*(.0406+.0161*saturate(9-p.y)));

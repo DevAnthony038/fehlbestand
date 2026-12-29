@@ -46,13 +46,13 @@ public static partial class Production19 {
             if((c.name=="Tag"||c.name=="Carbon")&&c.bounds.center.y< -1.9f)c.enabled=false;
         }
         DeskBook29("Record","Wachbuch","Wache 01",P(-5.635f,.842f,5.04f),-95,1.19f,
-          "Nacht zum 21. April|18.00   Bau 17|Öffentlicher|Luftschutzraum|Keine Belegung.||22.00   Raum 13|Gefangene nur auf|gesonderter Liste.",
+          "Nacht zum 21. April|18.00   Bau 17|Öffentlicher|Luftschutzraum|Keine Belegung.||22.00   Raum 13|Kisten nur auf|gesonderter Liste.",
           "Dienstschluss|04.15   Letzter|Transport abgefertigt.|Wache abgezogen.||04.20   Haupteingang|versiegelt.||Dienstbuch vernichten.");
         DeskBook29("Tag","Registratur","Raum 13",P(13.18f,-2.1208f,23.07f),-90,1.29f,
-          "Nachtwache|20. April 1945||Bett 7|Ohne Marke.|Verband gewechselt.||Tür bleibt von außen|verschlossen.",
-          "Vermerk|Schlüssel für die|Behandlung in der|Wache holen.||Kein Eintrag ins|Belegungsbuch.|Zweite Liste bei|der Nachtwache.");
+          "Nachtwache|20. April 1945||Bett 7|Ohne Marke.|Plan korrigiert.||Weg endet am Zaun,|laut neuer Karte.",
+          "Vermerk|Schlüssel für die|Ausgabe in der|Wache holen.||Kein Eintrag ins|Belegungsbuch.|Zweite Liste bei|der Nachtwache.");
         DeskBook29("Carbon","Luftwache","Nachtschicht",P(21.12f,-2.1208f,23.75f),90,1.29f,
-          "Durchschlag|21. April   04.05 Uhr||Gefangene aus|Raum 13 zur|Lastenbühne gebracht.|Bett 7 ohne Marke.||Original vernichten.",
+          "Durchschlag|21. April   04.05 Uhr||Elf Kisten aus|Raum 13 zur|Lastenbühne gebracht.|Eine ohne Marke.||Original vernichten.",
           "Prüfung R 17|Zuluft   Fünf Zweige,|zwei gesperrt.|Nur offene einstellen.|Reserve   Je gesperrtem|Zweig eine Stellung.|Prüfbügel ziehen.|Kupplung, Motor,|dann Bremse lösen.");
 
         var ring=RingMesh29();

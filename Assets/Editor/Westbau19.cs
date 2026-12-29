@@ -76,7 +76,7 @@ public static partial class Production19 {
    Model(locker,"Buendel",P(0,1.591f,.024f)).localScale=P(.835f,1,.714f);
    Model(locker,"Umschlag",P(0,1.774f,.062f),8).localScale=V.one*.866f;
    var sheet=Box(locker,"Papier",P(0,1.22f,-.207f),P(.312f,.189f,.006f),"Brief");
-   Sign(locker,"Für Emilie",P(0,1.223f,-.201f),180,.042f,.254f,"4C2D17");
+   Sign(locker,"Spind 7",P(0,1.223f,-.201f),180,.042f,.254f,"4C2D17");
    Hit(locker,"Brief",P(0,1.173f,-.179f),P(.424f,.525f,.028f));
    game.lockerSeven19=leaf;
    Hit(leaf,"Feldpost",P(.241f,0,.026f),P(.485f,1.781f,.092f));

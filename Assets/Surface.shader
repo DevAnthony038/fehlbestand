@@ -201,6 +201,14 @@ fixed4 frag(A i):SV_Target {
    float3 reflected=reflect(-normalize(v),surf);
    l+=mains*water*(.29+1.6*pow(saturate(dot(reflected,normalize(float3(0,2.65,8)-p))),23));
  }
+ // The inspection camera sits below the playable floors. Scene wood and metal
+ // brought to the bench use the same warm key as their moving neighbours.
+ if(p.y< -75){
+   float3 key=normalize(float3(-.36,.68,-.9));
+   float diffuse=.36+.94*saturate(dot(key,surf));
+   float spec=pow(saturate(dot(surf,normalize(key+normalize(v)))),27);
+   return float4(base*diffuse*float3(1,.947,.848)+gloss*spec*.19,1);
+ }
  float3 col=base*l*ao*lerp(.54,1,power);
  if(_Kind==15){
    float3 halfV=normalize(normalize(v)+normalize(float3(19.13,-.65,24.76)-p));

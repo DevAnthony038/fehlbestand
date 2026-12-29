@@ -6,6 +6,7 @@ public partial class Survey{
  int pulled19=-1;
  float spring19;
  void PullPost(int i,float value){
+  if(desk80)return;
   if(posts19==null||i>=posts19.Length||i<0||!posts19[i])return;
   posts19[i].localPosition=new V((i-1)*.54f,1.057f,.438f+value*.066f);
  }
@@ -43,40 +44,36 @@ public partial class Survey{
  }
  string PromptH(){
   if(BookPrompt19()!="")return BookPrompt19();
-  if(target.StartsWith("Trage")&&!releasedH)return "Transportmarke wenden";
+  if(target.StartsWith("Trage")&&!releasedH)return "Transporttafel prüfen";
   switch(target){case "Schein":return "Krankenschein lesen";
    case "Vermerk":case "Dienst":case "Auftrag":case "Bestand":case "Abzug":return "Blatt lesen";
    case "Stecker":return hasPlug?"":"Stecker nehmen";
-   case "Ruf":return lineLatched?"Kontakt eingerastet":"Prüfkurbel drehen";
+   case "Ruf":return !lineLatched?"Prüfkurbel drehen":Listening90?"Verbindung trennen":events19.Contains(heard90)?"":"Leitung mithören";
    case "Melder":return lineLatched?"Prüfkarte lesen":"";
-   case "Freigabe":return releasedH?"Aufzug freigegeben":"Hebel ziehen";
+   case "Freigabe":return releasedH?"Aufzug freigegeben":"Lastwerk prüfen";
   }
-  if(target.StartsWith("Posten")&&!assigned)return "Posten zuteilen";
+  if(target=="Nacht97")return "Schlüsselbrett prüfen";
+  if(target.StartsWith("Posten"))return "Schreibtischlade prüfen";
   if(target.StartsWith("Leitung")&&!lineLatched)return "Stecker setzen";
   if(BinPrompt19()!="")return BinPrompt19();
   return "";
  }
  bool UseH(){
+  if(target=="Nacht97"){Inspect61(View61.NightBoard);return true;}
   if(PullBook19())return true;
   if(PromptH()=="")return false;
-  if(target=="Ruf"&&(ring19>0||lineLatched))return true;
-  if(target=="Freigabe"){
-   if(releasedH||leverTime26>0)return true;
-   leverTime26=.68f;Foley26("Last",tripH.position,.61f);
-  }else if(!target.StartsWith("Trage"))Sound(7,eye+cam.transform.forward);
+  if(target=="Ruf"&&(ring19>0||lineLatched)){if(ring19==0&&lineLatched)Listen90();return true;}
+  if(target=="Freigabe"||target.StartsWith("Trage")){
+   if(releasedH)return true;
+   if(!unlockedH||!lineLatched||!assigned||!HasTicket81&&!parts61.stamped){Say("Am Lastwerk fehlt die Fahrmarke.");return true;}
+   Inspect61(View61.Transport);return true;
+  }
+  Sound(7,eye+cam.transform.forward);
   if(target=="Abzug")carbonRead=true;
   if(target=="Schein")slipRead=true;
-  if(target.StartsWith("Trage")){
-   if(leverTime26>0)return true;
-   int i=target[5]-48;carriers^=1<<i;transportTime26=.4f;
-   Foley26("Marke",tagsI[i].position,.58f);
-   return true;
-  }
   if(target=="Stecker"){hasPlug=true;plugH.GetComponent<BoxCollider>().enabled=false;plugH.gameObject.SetActive(false);Say("Fernsprechstecker aufgenommen.");}
   else if(target.StartsWith("Posten")){
-   PullPost(pulled19,0);pulled19=target[6]-48;spring19=0;
-   assigned=target=="Posten1";
-   if(assigned){Sound(7,new V(16,-2,14));Say("Hinter den Büchern hat etwas nachgegeben.");}else Say("Doppelt belegt. Der Riegel springt zurück.");
+   Inspect61(View61.Dispatch);
   }else if(target.StartsWith("Leitung")){
    if(!hasPlug){Say("Die Buchse ist leer. Wo liegt der Stecker?");return true;}
    jackH=target[7]-48;plugH.gameObject.SetActive(true);plugH.position=new V(19+.55f*jackH,-1.47f,16.666f);
@@ -88,16 +85,12 @@ public partial class Survey{
      lineLatched=true;
      Sound(15,new V(19.55f,-1.47f,16.71f));
      Say("Ein Relais klickt. Oben ist eine Karte zum Vorschein gekommen.");
-     if(running)Debug.Log("FB19 local relay latched, no speech source");
+     if(running)Debug.Log("FB19 relay latched, optional monitor available");
    }
   }else if(target=="Melder"){
    cardRead19=true;Open(target);
   }else if(BinPrompt19()!=""){
    PullBin19();
-  }else if(target=="Freigabe"){
-   if(!unlockedH||!lineLatched||!assigned){Say("Der Sperrkontakt ist offen.");return true;}
-   if(!releasedH&&patrol){Reconcile();}
-   else if(!releasedH){releasedH=true;Say("Aufzug freigegeben. Zurück zur Registratur.");}
   }else Open(target);
   if(running)Debug.Log("U1 "+target+" assigned="+assigned+" connected="+lineLatched+" card="+cardRead19+" archive="+unlockedH+" released="+releasedH);
   return true;
@@ -108,8 +101,8 @@ public partial class Survey{
    case "Vermerk":title="Verschlußsache    /    Beschlagnahmte Unterlagen";body="18. April 1945      17.45 Uhr\n\nNach Dienstschluß sind alle Abgänge unter Null zu führen.\nDurchschläge und Übergabescheine einziehen.\nDie Sonderfahrt bleibt außer Ansatz.\n\nSS-Unterscharführer Merten\n\n[Am Rand, mit Bleistift]   Ich habe die zweite Lage behalten.    R.";break;
    case "Schein":title="Krankenschein   /   Station U 1";body="Amtsmeldung ab 18 Uhr: Kein Abgang.\n\nA   18.20    Klein      zum Aufzug\nB   19.05    Lenz       zurück auf Station\nC   21.30    Maas      zum Aufzug\nD   00.40    Ebert      zum Aufzug\n\nJe Trage eine Decke. Abgleich mit Durchschrift.";break;
    case "Melder":title="Prüfkarte    /    Ausgabe bei Leitungsstörung";body="Fernleitung unterbrochen. Ortsprüfung über Kurbel.\nDie Amtsleitung bleibt bis auf Weiteres gesperrt.\n\nFreigabe am Materialschrank\nLagerbuch und letzte Durchschrift vergleichen.\nNur das Fach mit dem Fehlbestand ziehen.\n\n18. April 1945      gez. Reuter";break;
-   case "Dienst":title="Dienstplan   /   Nacht zum 19. April";body="Küche                  Kesselhaus             M. Dietz\nLazarett               Station U 1             E. Roth\nWache                 Tor Nord                 F. Rehm\n\nPrüfstecker an den Dienstort der fehlenden Kraft setzen.";break;
-   case "Auftrag":title="Laufzettel   /   Ablösung";body="22.10 Uhr      Dietz übernimmt den Kessel.\n22.15 Uhr      Rehm am Nordtor eingetroffen.\n22.20 Uhr      [ Eintrag gestrichen ]\n\nFehlenden Posten am Verteiler nachtragen.\n\nRoth, der Schlüssel liegt bei den abgegebenen Sachen.\nWie früher. Den Ring am Buchrücken vorziehen.   E.";break;
+   case "Dienst":title="Dienstplan   /   Nacht zum 21. April";body="M. Dietz        Kesselhaus\nF. Rehm        Tor Nord\nE. Roth          Nachtdienst U 1\n\nDen Schlüssel am Haken beim Namen lassen.";break;
+   case "Auftrag":title="Laufzettel   /   Ablösung";body="Roth,\nBand III liegt noch beim Verladeschein in der Mittellade.\nBitte zu den Fundsachen zurückstellen.\n\nRehm";break;
    case "Bestand":title="Lagerbuch    /    18. April, 18 Uhr";body="Mull                        14 Rollen\nSchienen                  6 Paar\nDecken                   11 Stück\n\nUntergeschoss geräumt. Keine Ausgabe mehr.";break;
    case "Abzug":title="Durchschrift    /    19. April, 1 Uhr";body="Mull                        17 Rollen\nSchienen                  6 Paar\nDecken                     8 Stück\n\nDrei für die Tragen. Roth wartet unten.    E.";break;
    default:return false;

@@ -89,6 +89,18 @@ public partial class Survey {
         var focus=cam.transform.InverseTransformPoint(point);
         // Keep the glove on the same sight line when reading or pointing to a distant fitting.
         float depth=Mathf.Min(.625f,Mathf.Max(.226f,focus.z-.012f));
+        if(!InBook26&&focus.z>.08f){
+            // Include the back of the glove and knuckles in the reach, even if the camera
+            // can see over the lip of a shelf. Never move the hand through an earlier solid.
+            var ray=point-cam.transform.position;
+            int hits=Physics.SphereCastNonAlloc(cam.transform.position,.051f,ray.normalized,wallRays37,Mathf.Min(.774f,ray.magnitude),~0,QueryTriggerInteraction.Ignore);
+            for(int i=0;i<hits;i++){
+                var h=wallRays37[i];
+                if(h.collider==motor||h.transform.IsChildOf(transform))continue;
+                var limit=h.distance*focus.z/Mathf.Max(.01f,ray.magnitude);
+                depth=Mathf.Min(depth,Mathf.Max(.091f,limit+.014f));
+            }
+        }
         focus*=depth/Mathf.Max(.19f,focus.z);
         focus.x=Mathf.Clamp(focus.x,-depth*.47f,depth*.53f);
         focus.y=Mathf.Clamp(focus.y,-depth*.334f,depth*.29f);

@@ -148,9 +148,9 @@ public static partial class Production19 {
                 Aged26(game.exit22.parent,"Torangel26",P(s*1.308f,y,-.147f));
         }
         var drawer=game.drawers24[4];
-        foreach(var type in drawer.GetComponentsInChildren<TextMesh>())if(type.text=="Kopfzahl")type.gameObject.SetActive(false);
+        foreach(var type in drawer.GetComponentsInChildren<TextMesh>())if(type.text=="Stückzahl")type.gameObject.SetActive(false);
         var lockBody=game.lock26=Aged26(drawer,"Sperrwerk26",P(0,.06f,-.052f));
-        Sign(lockBody,"Kopfzahl",P(0,.054f,-.108f),0,.0175f,.113f);
+        Sign(lockBody,"Stückzahl",P(0,.054f,-.108f),0,.0175f,.113f);
         Sign(lockBody,"Nr. 17    •    1943",P(0,-.055f,-.108f),0,.0096f,.103f,"CBBA8F");
         game.keys26=new Transform[2];
         foreach(var s in new[]{-1,1}){

@@ -7,7 +7,7 @@ public static partial class Production19 {
         var parts=Import56("Schrankschloss58");
         var body=game.lock26;
         if(!body||game.keys26.Length!=2||game.wheels26.Length!=2)
-            throw new System.InvalidOperationException("Kopfzahl assembly not found.");
+            throw new System.InvalidOperationException("Stückzahl assembly not found.");
         // Preserve the animated pivots, number text and click positions.
         foreach(var old in body.GetComponentsInChildren<MeshRenderer>(true))
             if(!old.GetComponent<TextMesh>())old.enabled=false;
